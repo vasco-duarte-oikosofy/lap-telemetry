@@ -1,0 +1,143 @@
+{
+  "schema_version": "1",
+  "track_id": "grand-prix-of-long-beach",
+  "layout_id": "lmu-default",
+  "reference_lap": {
+    "path": "product/data/reference-laps/grand-prix-of-long-beach_dkr-engineering-4-elms25_time_01.19.501.parquet",
+    "car_id": "dkr-engineering-4-elms25",
+    "lap_time_s": 79.501,
+    "detection_method": "throttle_brake_v1"
+  },
+  "lap_length_m": 3185.3,
+  "corners": [
+    {
+      "id": "t1",
+      "name": "Turn 1",
+      "s_start_m": 557.0,
+      "apex_s_m": 730.0,
+      "s_end_m": 754.0,
+      "apex_side": "left",
+      "apex_side_source": "manual",
+      "short_name": "1"
+    },
+    {
+      "id": "t2",
+      "name": "Turn 2",
+      "s_start_m": 820.0,
+      "apex_s_m": 913.0,
+      "s_end_m": 924.0,
+      "apex_side": "right",
+      "apex_side_source": "manual",
+      "short_name": "2"
+    },
+    {
+      "s_start_m": 940.0,
+      "apex_s_m": 950.0,
+      "s_end_m": 990.0,
+      "target_throttle_pct": 100,
+      "id": "t3",
+      "name": "Turn 3",
+      "short_name": "3",
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t4",
+      "name": "Turn 4",
+      "s_start_m": 1006.0,
+      "apex_s_m": 1069.0,
+      "s_end_m": 1072.0,
+      "apex_side": "right",
+      "apex_side_source": "manual",
+      "short_name": "4"
+    },
+    {
+      "id": "t5",
+      "name": "Turn 5",
+      "s_start_m": 1147.0,
+      "apex_s_m": 1209.0,
+      "s_end_m": 1222.0,
+      "apex_side": "right",
+      "apex_side_source": "manual",
+      "short_name": "5"
+    },
+    {
+      "id": "t6",
+      "name": "Turn 6",
+      "s_start_m": 1498.0,
+      "apex_s_m": 1617.0,
+      "s_end_m": 1649.0,
+      "apex_side": "left",
+      "apex_side_source": "manual",
+      "short_name": "6"
+    },
+    {
+      "s_start_m": 1680.0,
+      "apex_s_m": 1725.0,
+      "s_end_m": 1760.0,
+      "target_throttle_pct": 100,
+      "id": "t7",
+      "name": "Turn 7",
+      "short_name": "7",
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t8",
+      "name": "Turn 8",
+      "s_start_m": 1814.0,
+      "apex_s_m": 1913.0,
+      "s_end_m": 1933.0,
+      "apex_side": "right",
+      "apex_side_source": "manual",
+      "short_name": "8"
+    },
+    {
+      "id": "t9",
+      "name": "Turn 9",
+      "s_start_m": 2397.0,
+      "apex_s_m": 2547.0,
+      "s_end_m": 2583.0,
+      "apex_side": "right",
+      "apex_side_source": "manual",
+      "short_name": "9"
+    },
+    {
+      "s_start_m": 2617.0,
+      "apex_s_m": 2742.0,
+      "s_end_m": 2770.0,
+      "id": "t10",
+      "name": "Turn 10",
+      "short_name": "Ten",
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t11",
+      "name": "Turn 11",
+      "s_start_m": 2770.0,
+      "apex_s_m": 2824.0,
+      "s_end_m": 2834.0,
+      "apex_side": "right",
+      "apex_side_source": "manual",
+      "short_name": "Eleven"
+    }
+  ],
+  "straight_zones": [
+    {
+      "id": "after-hairpin",
+      "s_start_m": 2900.0,
+      "s_end_m": 3180.0
+    },
+    {
+      "id": "shoreline",
+      "s_start_m": 0.0,
+      "s_end_m": 450.0
+    },
+    {
+      "id": "seaside",
+      "s_start_m": 2000.0,
+      "s_end_m": 2320.0
+    }
+  ]
+}
