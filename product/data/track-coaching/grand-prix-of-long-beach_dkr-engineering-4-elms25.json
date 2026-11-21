@@ -3,9 +3,9 @@
   "track_id": "grand-prix-of-long-beach",
   "layout_id": "lmu-default",
   "reference_lap": {
-    "path": "product/data/reference-laps/grand-prix-of-long-beach_dkr-engineering-4-elms25_time_01.19.501.parquet",
+    "path": "product/data/reference-laps/grand-prix-of-long-beach_dkr-engineering-4-elms25_time_01.18.376.parquet",
     "car_id": "dkr-engineering-4-elms25",
-    "lap_time_s": 79.501,
+    "lap_time_s": 78.376,
     "detection_method": "throttle_brake_v1"
   },
   "lap_length_m": 3185.3,
@@ -13,9 +13,9 @@
     {
       "id": "t1",
       "name": "Turn 1",
-      "s_start_m": 557.0,
-      "apex_s_m": 730.0,
-      "s_end_m": 754.0,
+      "s_start_m": 566.0,
+      "apex_s_m": 728.0,
+      "s_end_m": 772.0,
       "apex_side": "left",
       "apex_side_source": "manual",
       "short_name": "1"
@@ -23,9 +23,9 @@
     {
       "id": "t2",
       "name": "Turn 2",
-      "s_start_m": 820.0,
-      "apex_s_m": 913.0,
-      "s_end_m": 924.0,
+      "s_start_m": 825.0,
+      "apex_s_m": 916.0,
+      "s_end_m": 935.0,
       "apex_side": "right",
       "apex_side_source": "manual",
       "short_name": "2"
@@ -44,9 +44,9 @@
     {
       "id": "t4",
       "name": "Turn 4",
-      "s_start_m": 1006.0,
-      "apex_s_m": 1069.0,
-      "s_end_m": 1072.0,
+      "s_start_m": 999.0,
+      "apex_s_m": 1054.0,
+      "s_end_m": 1081.0,
       "apex_side": "right",
       "apex_side_source": "manual",
       "short_name": "4"
@@ -54,9 +54,9 @@
     {
       "id": "t5",
       "name": "Turn 5",
-      "s_start_m": 1147.0,
-      "apex_s_m": 1209.0,
-      "s_end_m": 1222.0,
+      "s_start_m": 1142.0,
+      "apex_s_m": 1210.0,
+      "s_end_m": 1225.0,
       "apex_side": "right",
       "apex_side_source": "manual",
       "short_name": "5"
@@ -64,9 +64,9 @@
     {
       "id": "t6",
       "name": "Turn 6",
-      "s_start_m": 1498.0,
-      "apex_s_m": 1617.0,
-      "s_end_m": 1649.0,
+      "s_start_m": 1488.0,
+      "apex_s_m": 1615.0,
+      "s_end_m": 1641.0,
       "apex_side": "left",
       "apex_side_source": "manual",
       "short_name": "6"
@@ -85,9 +85,9 @@
     {
       "id": "t8",
       "name": "Turn 8",
-      "s_start_m": 1814.0,
-      "apex_s_m": 1913.0,
-      "s_end_m": 1933.0,
+      "s_start_m": 1799.0,
+      "apex_s_m": 1907.0,
+      "s_end_m": 1937.0,
       "apex_side": "right",
       "apex_side_source": "manual",
       "short_name": "8"
@@ -95,9 +95,9 @@
     {
       "id": "t9",
       "name": "Turn 9",
-      "s_start_m": 2397.0,
-      "apex_s_m": 2547.0,
-      "s_end_m": 2583.0,
+      "s_start_m": 2395.0,
+      "apex_s_m": 2556.0,
+      "s_end_m": 2595.0,
       "apex_side": "right",
       "apex_side_source": "manual",
       "short_name": "9"
@@ -115,8 +115,8 @@
     {
       "id": "t11",
       "name": "Turn 11",
-      "s_start_m": 2770.0,
-      "apex_s_m": 2824.0,
+      "s_start_m": 2622.0,
+      "apex_s_m": 2813.0,
       "s_end_m": 2834.0,
       "apex_side": "right",
       "apex_side_source": "manual",
