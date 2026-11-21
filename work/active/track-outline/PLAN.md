@@ -285,6 +285,7 @@ Other "extra layouts" are **genuinely different track configurations** and need 
 
 - **Barcelona layout mismatch** — TUMFTM `Catalunya.csv` is the wrong layout. If correct-layout TUMFTM-quality data is found in the future, Barcelona can be upgraded from trajectory to real outline.
 - **Width estimation for trajectory-only tracks** — no per-corner width heuristics; constant width is acceptable.
+| [`58-cota-tinypedal-turns`](58-cota-tinypedal-turns/prompt.md) | Circuit of the Americas / Ginetta P3 | Turn names + first baked map | COTA model curated (Big Red / Esses / Bobby Pin / Carousel / The Andretti, correct sides, ids t15 + t16-18 fixed, official numbers added), first `turns` block baked (14 corners) and packaged into TinyPedal; bake now honours a curated `number` so labels read T11 Bobby Pin, not T8. P3 reference refresh blocked: updater aborts on `turn 4` / `turn 9` | ✅ `8f6537b` (bake `fb0f6e6`; TinyPedal `ac98256e`) |
 - **OSM centerline extraction** — not used. Trajectory outlines from driving data are simpler and equally useful when TUMFTM is unavailable.
 - **bacinger/f1-circuits** — explicitly excluded. WGS84 lon/lat requires coordinate transform, and no width data means it's no better than a trajectory outline.
 - **Apex proximity analysis** for trajectory outlines — by definition not possible (constant offset).
