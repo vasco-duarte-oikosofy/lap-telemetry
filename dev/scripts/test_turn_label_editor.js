@@ -103,7 +103,7 @@ function staticContract() {
   return slugs.length;
 }
 
-async function browserContract() {
+async function browserContract(expectedTracks) {
   console.log('\n# browser run');
   const { server, port } = await startServer(TOOLS);
   const browser = await chromium.launch();
@@ -119,7 +119,8 @@ async function browserContract() {
     check(errors.length === 0, 'page loads with no console errors', errors.join(' | '));
 
     const options = await page.evaluate(() => document.querySelectorAll('#track option').length);
-    check(options === 19, 'track picker lists every track with baked turn anchors', `${options} options`);
+    check(options === expectedTracks, 'track picker lists every track with baked turn anchors',
+      `${options} options, expected ${expectedTracks}`);
 
     // --- the shipped Imola placement (the driver's own, exported pre-fix) ---
     await page.selectOption('#track', 'autodromo-enzo-e-dino-ferrari');
@@ -354,7 +355,7 @@ async function browserContract() {
   }
 }
 
-async function fileUrlSmoke() {
+async function fileUrlSmoke(expectedTracks) {
   console.log('\n# file:// smoke (double-click)');
   const browser = await chromium.launch();
   try {
@@ -368,7 +369,7 @@ async function fileUrlSmoke() {
       labels: window.__turnLabelEditor.state.placed.length,
       slug: window.__turnLabelEditor.state.slug,
     }));
-    check(booted.options === 19 && booted.labels > 0,
+    check(booted.options === expectedTracks && booted.labels > 0,
       'the page boots straight from file:// with its data and labels',
       JSON.stringify(booted));
     check(errors.length === 0, 'no page errors loading from file://', errors.join(' | '));
@@ -380,8 +381,8 @@ async function fileUrlSmoke() {
 (async () => {
   const tracks = staticContract();
   if (tracks) {
-    await browserContract();
-    await fileUrlSmoke();
+    await browserContract(tracks);
+    await fileUrlSmoke(tracks);
   }
   console.log(failures ? `\nFAILED — ${failures} failure(s)` : '\nALL PASS');
   if (failures) process.exitCode = 1;
