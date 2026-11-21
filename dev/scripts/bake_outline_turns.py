@@ -18,6 +18,11 @@ corner name are baked. A model whose corner names are all placeholders
 ("turn 1", "turn 2", ...) is over-segmented or uncurated, and baking it would
 put a wrongly numbered `T1..Tn` on the map. `--all` reports those as skipped.
 
+A corner may also carry an explicit `number` (its official turn number). When
+present it becomes the map label number, so a track that only brakes for turns
+1, 4, 5, 6 ... does not tell the driver "Turn 2" at the esses. Corners without
+it fall back to their 1-based position in the model.
+
 When several models exist for one track (one per car), the one with the most
 curated names wins; ties go to the model with more corners, then to the
 alphabetically first file so the choice is deterministic. Disagreement between
@@ -193,7 +198,11 @@ def bake_turns(slug: str, outline: dict, model_info: dict, ref_path: Path) -> li
         short = corner.get("short_name")
         turns.append({
             "id": str(corner.get("id", number)),
-            "number": number,
+            # The map label is `T<number>`; a curated `number` lets a track keep
+            # its official turn numbering (COTA 1/4/5/6/7/8/9/11/...), instead of
+            # renumbering corners 1..n and pointing the driver at the wrong turn.
+            # Models without it keep the historical positional numbering.
+            "number": int(corner["number"]) if corner.get("number") else number,
             "name": name,
             "short_name": str(short) if short else None,
             "apex_s_m": round(apex, 1),

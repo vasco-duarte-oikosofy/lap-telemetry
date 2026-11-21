@@ -8,7 +8,8 @@
  * 1. `withPreservedTurns` carries curated turns across outline regeneration.
  * 2. Every outline writer wires that helper — a writer that forgets it would
  *    silently delete every curated turn name (bug-24 discipline).
- * 3. Baked `turns` blocks are well-formed: unique 1-based numbers, finite
+ * 3. Baked `turns` blocks are well-formed: unique positive numbers that
+ *    increase along the lap (a track may keep its official numbering), finite
  *    anchors inside the outline bbox, unit normal/tangent vectors, names that
  *    are never the generator's placeholders.
  * 4. The static ES module carries the same turns as the source JSON.
@@ -154,8 +155,13 @@ function validateTurns(outline, slug) {
     const dot = t.outward[0] * t.tangent[0] + t.outward[1] * t.tangent[1];
     assert(Math.abs(dot) < 0.05, `${slug}: outward/tangent not perpendicular (${dot})`);
   }
-  const numbers = turns.map(t => t.number).sort((a, b) => a - b);
-  numbers.forEach((n, i) => assert.strictEqual(n, i + 1, `${slug}: numbers not 1..n`));
+  // Map labels read `T<number>`. A track may keep its official numbering (COTA
+  // brakes for 1, 4, 5, 6, 7, 8, 9, 11, ...), so the guard is that numbers are
+  // positive, unique (checked above) and increasing along the lap -- not 1..n.
+  const numbers = turns.map(t => t.number);
+  numbers.forEach((n, i) => {
+    if (i > 0) assert(n > numbers[i - 1], `${slug}: numbers not increasing along the lap`);
+  });
   return turns;
 }
 
