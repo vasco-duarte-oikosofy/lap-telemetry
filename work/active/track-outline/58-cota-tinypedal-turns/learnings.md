@@ -16,3 +16,11 @@
 - COTA is anticlockwise and the model had every apex side set to `right`
   (auto-generated default). Sides are track geometry, not car data — a
   never-curated model should be treated as wrong until each side is verified.
+- An open recording lies twice: its shards produced a 2:00.189 "fastest" that
+  became 2:02.437 once merged, and the shards carry no vehicle metadata, so the
+  updater refuses with `sessions span vehicles ['']`. Check the sidecar's
+  `in_progress` before running the gate.
+- Preserving geometry is not free: a refreshed neighbour's zone can grow over
+  the preserved one (Turn 7's entry moved 173 m earlier, into Turn 6). Report the
+  resulting overlaps explicitly — the exit detector hides the problem, but entry
+  detection reads each corner's own `s_start_m`.

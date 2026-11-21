@@ -34,30 +34,31 @@ docs commit that adds this folder; TinyPedal `ac98256e`.
   241/245 at 400 px, all tracks inked, no overlaps.
 - `npm run build`: passes, `dist/compare.html` unchanged.
 
-## Blocked: the P3/COTA reference + model refresh
+## Reference + model refresh (finished)
 
-Gate says FASTER (2:03.733 → 2:03.492, 2026-06-07 race lap 6), but the guarded
-updater aborts:
+Gate on the finalised race: FASTER 2:03.733 → **2:02.437** (lap 14). The plain
+updater aborted (the esses brake once where the model has two corners), so the
+driver chose `--preserve-geometry t4 t6 t9`. Commits: lap-telemetry `7279ee9`,
+TinyPedal `3c20d9a1`.
 
-```
-ABORTED - curated corners not reproduced on this lap: turn 4, turn 9
-Corner check: model has 14, lap yields 12 (12 matched, 0 geometry preserved)
-```
-
-On that lap the esses give **one** light braking event (apex 1365 m, 1118–1374)
-instead of two, so `t5` claims it (74 m) and `t4` (1209 m, 156 m away) has
-nothing within the 150 m match window. Same story for `t8`/`t9`: a single event
-at 1881 m is claimed by `t8` (26 m) and `t9` (1968 m, 87 m) is left over.
-
-Options, none taken yet: leave it as is (current reference stays 2:03.733);
-`--preserve-geometry t4 t9` (refreshes the other 12 and the reference, but `t5`
-and `t8` zones would then overlap the preserved `t4`/`t9`); or
-`--allow-unmatched` with explicit approval. If the model is refreshed later, the
-COTA turns must be re-baked (`bake_outline_turns.py circuit-of-the-americas`)
-and its TinyPedal payload re-exported, because anchors follow the apices.
+- Reference: `..._time_02.02.437.parquet` added, `..._02.03.733.parquet` removed.
+- Model: names/ids/sides preserved (Big Red, Esses ×3, Bobby Pin, Carousel, The
+  Andretti, Turn 7/8/9/12/13/15/19); eleven corners refreshed.
+- Outline turns re-baked and COTA's TinyPedal payload re-exported, because the
+  map anchors follow the apices (`--check` clean for both).
+- Zone overlaps left in place by the choice: `t4/t5` 89 m, `t6/t7` 122 m,
+  `t8/t9` 49 m. The exit detector is order-driven, but `entry_detection` reads
+  `s_start_m` directly, so a preserved corner's neighbour can report an entry
+  from the other corner's braking. Trimming the refreshed neighbours'
+  `s_start_m` (t5 → 1250, t7 → 1594, t8 → 1957) or splitting the esses events
+  properly is a curation decision, not taken here.
 
 ## Notes for the next agent
 
 - The map label is `T<number>`. Fuji, Sebring and the other pre-existing
   outlines still use positional numbering; giving them correct prefixes is now a
   data change (add `number` to their models) plus a re-export, not a tool change.
+- Never run update_coach against a recording that is still open. Its `.partN`
+  shards gave a bogus "2:00.189" fastest lap and no vehicle metadata at all
+  (`ERROR: sessions span vehicles ['']`); after the merge the same session
+  reported 2:02.437. Wait for `in_progress: false`.
