@@ -19,7 +19,10 @@ Placements are track/layout-wide, not car-specific.
 
 ## 1. Inspect and preserve the input
 
-1. Archive the supplied JSON in the slice's `artifacts/` folder.
+1. Archive the supplied JSON in the slice's `artifacts/` folder, and later the
+   review images next to it (`artifacts/widget/` for the real widget,
+   `artifacts/editor-preview/` for the editor's own preview) so the next agent
+   can see exactly what was approved.
 2. Check `tool: turn-label-editor`, track slug, layout, `display_orientation`,
    label IDs and finite `dx_m`/`dy_m` values against the outline's turn IDs.
    Do not transfer offsets between layouts or silently drop unknown IDs.
@@ -38,9 +41,13 @@ Placements are track/layout-wide, not car-specific.
 
 Add assertions before changing data: compare every input offset and orientation
 against the stored preset and exported payload. The existing contract lives in
-`dev/scripts/test_shipped_turn_label_placements.js`; browser coverage is in
+`dev/scripts/test_shipped_turn_label_placements.js` — append one entry to its
+`SHIPPED` list (slice folder, preset slug, exact TinyPedal map name, turn count),
+which pins the archived `artifacts/driver-placement.json`, the preset and the
+packaged payload in one place. Browser coverage is in
 `dev/scripts/test_turn_label_editor.js`. Add the track to sibling
-`tests/test_shipped_placements.py` for real-widget QA.
+`tests/test_shipped_placements.py` (`TRACKS`, plus `REVIEWED` for per-turn
+review of its labels) for real-widget QA.
 
 In `dev/tools/turn-label-presets.json`, add/replace **only** the requested slug:
 
@@ -110,8 +117,16 @@ their chosen direction before automatic fallback. A screenshot can therefore
 look slightly different despite exact packaged offsets. If QA fails, ask for a
 re-tuned placement rather than silently changing driver data or planner rules.
 
-For Barcelona, setting `BARCELONA_PLACEMENT_ARTIFACTS` to an absolute directory
-when running the shipped-placement wrapper also saves 400/600 px real-widget review images.
+Setting `PLACEMENT_ARTIFACTS` to an absolute directory when running the
+shipped-placement wrapper also saves 400/600 px real-widget review images for
+every track in the test's `REVIEWED` map (Barcelona, Interlagos).
+
+After the run, also print each label's realised offset, not just "placed":
+`label centre - anchor` divided by the packaged offset gives the stretch the
+planner applied. `1.00` everywhere means every label landed exactly where the
+driver put it; a `1.12` means one label slid one nudge step outward because it
+would have overlapped at that size (Interlagos `t9` at 400 px). That is the
+documented planner behaviour — report it, do not retune the driver's data.
 
 ## 5. Activate, audit and commit
 

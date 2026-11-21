@@ -1,0 +1,14 @@
+lap-telemetry status:
+ M docs/HOW_TO_UPDATE_TINYPEDAL_MAP.md
+ M work/active/turn-label-editor/PLAN.md
+?? coach-race.log
+?? work/active/turn-label-editor/07-interlagos-placement/
+
+tinypedal status:
+?? .venv/
+?? var/
+
+tinypedal changed files vs HEAD~1:
+ tests/test_shipped_placements.py                   | 21 ++++++++------
+ ...03\263dromo Jos\303\251 Carlos Pace.turns.json" | 33 +++++++++++-----------
+ 2 files changed, 30 insertions(+), 24 deletions(-)

@@ -1,0 +1,73 @@
+{
+  "tool": "turn-label-editor",
+  "version": 3,
+  "track": "autodromo-jose-carlos-pace",
+  "track_name": "Autódromo José Carlos Pace",
+  "layout": "default",
+  "lap_length_m": 4299.7,
+  "display_orientation": 0,
+  "label_text": "number-name",
+  "font_px": 13,
+  "labels": {
+    "t1": {
+      "dx_m": -98.9,
+      "dy_m": 34.7
+    },
+    "t2": {
+      "dx_m": 44.4,
+      "dy_m": -54.4
+    },
+    "t3": {
+      "dx_m": 155.5,
+      "dy_m": -15.5
+    },
+    "t4": {
+      "dx_m": 131.5,
+      "dy_m": 19.7
+    },
+    "t5": {
+      "dx_m": 38.2,
+      "dy_m": 38.9
+    },
+    "t6": {
+      "dx_m": 174.4,
+      "dy_m": 20.3
+    },
+    "t7": {
+      "dx_m": -18.5,
+      "dy_m": -43.2
+    },
+    "t8": {
+      "dx_m": -106.4,
+      "dy_m": 4.9
+    },
+    "t9": {
+      "dx_m": 102.3,
+      "dy_m": 35.4
+    },
+    "t10": {
+      "dx_m": 48.7,
+      "dy_m": 29.6
+    },
+    "t11": {
+      "dx_m": 33.4,
+      "dy_m": -21.9
+    },
+    "t12": {
+      "dx_m": 119.1,
+      "dy_m": 25.1
+    },
+    "t13": {
+      "dx_m": -3.2,
+      "dy_m": 25.6
+    },
+    "t14": {
+      "dx_m": -95.9,
+      "dy_m": 10.4
+    },
+    "t15": {
+      "dx_m": -138.5,
+      "dy_m": -46.1
+    }
+  }
+}
