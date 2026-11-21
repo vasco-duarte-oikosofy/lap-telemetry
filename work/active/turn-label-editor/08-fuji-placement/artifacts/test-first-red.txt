@@ -1,0 +1,16 @@
+Re-running: dev/scripts/test_shipped_turn_label_placements.js
+FAIL — dev/scripts/test_shipped_turn_label_placements.js (14 failures)
+[FAIL] Fuji Speedway preset preserves every driver offset exactly
+[FAIL] Fuji Speedway preset preserves the driver rotation
+[FAIL] Fuji Speedway packaged rotation matches the driver input
+[FAIL] Fuji Speedway 1: packaged offset matches the driver input
+[FAIL] Fuji Speedway 3: packaged offset matches the driver input
+[FAIL] Fuji Speedway 100r: packaged offset matches the driver input
+[FAIL] Fuji Speedway hairpin: packaged offset matches the driver input
+[FAIL] Fuji Speedway dunlop_bypass: packaged offset matches the driver input
+[FAIL] Fuji Speedway 11: packaged offset matches the driver input
+[FAIL] Fuji Speedway 12: packaged offset matches the driver input
+[FAIL] Fuji Speedway 13th_corner: packaged offset matches the driver input
+[FAIL] Fuji Speedway netz: packaged offset matches the driver input
+[FAIL] Fuji Speedway netz_hairpin: packaged offset matches the driver input
+[FAIL] Fuji Speedway panasonic: packaged offset matches the driver

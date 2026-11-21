@@ -1,0 +1,13 @@
+lap-telemetry status:
+ M work/active/turn-label-editor/PLAN.md
+?? coach-race.log
+?? work/active/turn-label-editor/08-fuji-placement/
+
+tinypedal status:
+?? .venv/
+?? var/
+
+tinypedal diff vs HEAD~1:
+ tests/test_shipped_placements.py                   |  7 ++++--
+ .../data/turn_labels/Fuji Speedway.turns.json      | 25 +++++++++++-----------
+ 2 files changed, 18 insertions(+), 14 deletions(-)
