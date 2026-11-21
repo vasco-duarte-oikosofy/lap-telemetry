@@ -21,6 +21,12 @@ docs commit that adds this folder; TinyPedal `ac98256e`.
 - Sibling `tinypedal/data/turn_labels/Circuit of the Americas.turns.json`: new
   packaged payload, `number` = official turn number.
 
+- `dev/tools/turn-label-data.js` rebuilt (commit `146a628`): the editor now
+  lists Circuit of the Americas (20 tracks, was 19) and its TinyPedal preview
+  renders the 14 COTA labels on the real `Circuit of the Americas.svg` at 400 and
+  600 px, 0 dropped. The editor test's hard-coded option count was replaced by
+  the count the static contract computes, so adding a track no longer fails it.
+
 ## Verification
 
 - `bake_outline_turns.py circuit-of-the-americas --check`: clean.
