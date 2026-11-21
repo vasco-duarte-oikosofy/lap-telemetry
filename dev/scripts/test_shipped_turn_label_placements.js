@@ -25,29 +25,39 @@ function ok(value, label) {
   if (!value) failed = true;
 }
 
-// Pin the actual driver input, not a second hand-written set of offsets.
-const supplied = JSON.parse(fs.readFileSync(path.join(ROOT,
-  'work/active/turn-label-editor/06-barcelona-placement/artifacts/driver-placement.json'), 'utf8'));
+// Pin the actual driver input of every shipped placement slice, not a second
+// hand-written set of offsets. `map` is the sibling TinyPedal track-map name.
+const SHIPPED = [
+  { slice: '06-barcelona-placement', slug: 'circuit-de-barcelona',
+    map: 'Circuit de Barcelona', turns: 14 },
+];
 const presets = JSON.parse(fs.readFileSync(path.join(ROOT, 'dev/tools/turn-label-presets.json'), 'utf8'));
-const preset = presets[supplied.track];
-ok(supplied.version === 3 && supplied.display_orientation === 0 &&
-  Object.keys(supplied.labels).length === 14, 'Barcelona input is v3, 0 degrees, 14 labels');
-ok(JSON.stringify(preset?.labels) === JSON.stringify(supplied.labels),
-  'Barcelona preset preserves every driver offset exactly');
-ok(preset?.display_orientation === supplied.display_orientation,
-  'Barcelona preset preserves the driver rotation');
-const packagedPath = path.join(TINY, 'tinypedal/data/turn_labels/Circuit de Barcelona.turns.json');
-if (fs.existsSync(packagedPath)) {
+
+for (const ship of SHIPPED) {
+  const label = ship.map;
+  const supplied = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/active/turn-label-editor',
+    ship.slice, 'artifacts/driver-placement.json'), 'utf8'));
+  const preset = presets[ship.slug];
+  ok(supplied.track === ship.slug && supplied.version === 3 &&
+    Number.isInteger(supplied.display_orientation) &&
+    Object.keys(supplied.labels).length === ship.turns,
+    `${label} input is v3, ${ship.turns} labels`);
+  ok(JSON.stringify(preset?.labels) === JSON.stringify(supplied.labels),
+    `${label} preset preserves every driver offset exactly`);
+  ok(preset?.display_orientation === supplied.display_orientation,
+    `${label} preset preserves the driver rotation`);
+  const packagedPath = path.join(TINY, 'tinypedal/data/turn_labels', `${ship.map}.turns.json`);
+  if (!fs.existsSync(packagedPath)) continue;
   const packaged = JSON.parse(fs.readFileSync(packagedPath, 'utf8'));
   const outline = JSON.parse(fs.readFileSync(path.join(ROOT,
-    'product/data/track-outlines/circuit-de-barcelona.json'), 'utf8'));
+    'product/data/track-outlines', `${ship.slug}.json`), 'utf8'));
   ok(packaged.display_orientation === supplied.display_orientation,
-    'Barcelona packaged rotation matches the driver input');
-  ok(packaged.turns.length === 14, 'Barcelona packages all 14 turns');
+    `${label} packaged rotation matches the driver input`);
+  ok(packaged.turns.length === ship.turns, `${label} packages all ${ship.turns} turns`);
   outline.turns.forEach((turn, i) => {
     const offset = supplied.labels[turn.id];
     ok(JSON.stringify(packaged.turns[i]?.label_offset_m) === JSON.stringify([offset.dx_m, offset.dy_m]),
-      `Barcelona ${turn.id}: packaged offset matches the driver input`);
+      `${label} ${turn.id}: packaged offset matches the driver input`);
   });
 }
 
