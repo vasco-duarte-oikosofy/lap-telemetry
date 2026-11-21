@@ -32,7 +32,7 @@
     "notes": "Generated from provided laps - verify in manual_outline_align.html"
   },
   "caveats": [
-    "Width is constant \u00b15m estimate.",
+    "Width is constant ±5m estimate.",
     "Median racing line - may not match any single driver's exact line.",
     "Visual context only, not authoritative track-limits data."
   ],
@@ -6040,6 +6040,246 @@
     {
       "x": -644.8431435810583,
       "y": -254.41643390429994
+    }
+  ],
+  "turns": [
+    {
+      "id": "t1",
+      "number": 1,
+      "name": "Turn 1 — Big Red",
+      "short_name": "Big Red",
+      "apex_s_m": 662.0,
+      "x": -122.296,
+      "y": -619.511,
+      "outward": [
+        0.8457,
+        -0.5337
+      ],
+      "tangent": [
+        0.5337,
+        0.8457
+      ]
+    },
+    {
+      "id": "t4",
+      "number": 4,
+      "name": "Turn 4 — Esses",
+      "short_name": "Esses",
+      "apex_s_m": 1209.0,
+      "x": 60.49,
+      "y": -197.694,
+      "outward": [
+        0.8865,
+        -0.4628
+      ],
+      "tangent": [
+        0.4628,
+        0.8865
+      ]
+    },
+    {
+      "id": "t5",
+      "number": 5,
+      "name": "Turn 5 — Esses",
+      "short_name": "Esses",
+      "apex_s_m": 1291.0,
+      "x": 106.731,
+      "y": -134.21,
+      "outward": [
+        0.6293,
+        -0.7771
+      ],
+      "tangent": [
+        0.7771,
+        0.6293
+      ]
+    },
+    {
+      "id": "t6",
+      "number": 6,
+      "name": "Turn 6 — Esses",
+      "short_name": "Esses",
+      "apex_s_m": 1512.0,
+      "x": 229.918,
+      "y": 36.405,
+      "outward": [
+        0.5384,
+        -0.8427
+      ],
+      "tangent": [
+        0.8427,
+        0.5384
+      ]
+    },
+    {
+      "id": "t7",
+      "number": 7,
+      "name": null,
+      "short_name": null,
+      "apex_s_m": 1711.0,
+      "x": 414.614,
+      "y": 13.875,
+      "outward": [
+        0.0421,
+        -0.9991
+      ],
+      "tangent": [
+        0.9991,
+        0.0421
+      ]
+    },
+    {
+      "id": "t8",
+      "number": 8,
+      "name": null,
+      "short_name": null,
+      "apex_s_m": 1907.0,
+      "x": 569.221,
+      "y": 101.374,
+      "outward": [
+        -0.3052,
+        -0.9523
+      ],
+      "tangent": [
+        0.9523,
+        -0.3052
+      ]
+    },
+    {
+      "id": "t9",
+      "number": 9,
+      "name": null,
+      "short_name": null,
+      "apex_s_m": 1968.0,
+      "x": 616.396,
+      "y": 68.96,
+      "outward": [
+        -0.4904,
+        -0.8715
+      ],
+      "tangent": [
+        0.8715,
+        -0.4904
+      ]
+    },
+    {
+      "id": "t11",
+      "number": 11,
+      "name": "Turn 11 — Bobby Pin",
+      "short_name": "Bobby Pin",
+      "apex_s_m": 2589.0,
+      "x": 1047.82,
+      "y": 417.041,
+      "outward": [
+        0.6798,
+        0.7334
+      ],
+      "tangent": [
+        -0.7334,
+        0.6798
+      ]
+    },
+    {
+      "id": "t12",
+      "number": 12,
+      "name": null,
+      "short_name": null,
+      "apex_s_m": 3793.0,
+      "x": -102.001,
+      "y": 164.453,
+      "outward": [
+        -0.998,
+        0.0634
+      ],
+      "tangent": [
+        -0.0634,
+        -0.998
+      ]
+    },
+    {
+      "id": "t13",
+      "number": 13,
+      "name": null,
+      "short_name": null,
+      "apex_s_m": 4006.0,
+      "x": -1.148,
+      "y": -9.577,
+      "outward": [
+        -0.8175,
+        0.5759
+      ],
+      "tangent": [
+        -0.5759,
+        -0.8175
+      ]
+    },
+    {
+      "id": "t15",
+      "number": 15,
+      "name": null,
+      "short_name": null,
+      "apex_s_m": 4292.0,
+      "x": -212.839,
+      "y": 82.2,
+      "outward": [
+        -0.8867,
+        0.4624
+      ],
+      "tangent": [
+        -0.4624,
+        -0.8867
+      ]
+    },
+    {
+      "id": "t16-18",
+      "number": 16,
+      "name": "Turn 16-18 — Carousel",
+      "short_name": "Carousel",
+      "apex_s_m": 4642.0,
+      "x": -189.499,
+      "y": -215.37,
+      "outward": [
+        -0.4834,
+        0.8754
+      ],
+      "tangent": [
+        -0.8754,
+        -0.4834
+      ]
+    },
+    {
+      "id": "t19",
+      "number": 19,
+      "name": null,
+      "short_name": null,
+      "apex_s_m": 5033.0,
+      "x": -489.736,
+      "y": -34.114,
+      "outward": [
+        0.312,
+        0.9501
+      ],
+      "tangent": [
+        -0.9501,
+        0.312
+      ]
+    },
+    {
+      "id": "t20",
+      "number": 20,
+      "name": "Turn 20 — The Andretti",
+      "short_name": "Andretti",
+      "apex_s_m": 5356.0,
+      "x": -753.049,
+      "y": -160.056,
+      "outward": [
+        -0.9746,
+        -0.2238
+      ],
+      "tangent": [
+        0.2238,
+        -0.9746
+      ]
     }
   ]
 }
