@@ -12,84 +12,93 @@
   "corners": [
     {
       "id": "t1",
-      "name": "First Corner",
+      "name": "Turn 1 — 1st Corner",
       "s_start_m": 578.0,
       "apex_s_m": 761.0,
       "s_end_m": 784.0,
       "apex_side": "right",
-      "apex_side_source": "manual"
+      "apex_side_source": "manual",
+      "short_name": "1st Corner"
     },
     {
-      "id": "t2",
-      "name": "Coca-Cola",
+      "id": "t3",
+      "name": "Turn 3 — Coca Cola",
       "s_start_m": 1197.0,
       "apex_s_m": 1323.0,
       "s_end_m": 1326.0,
       "apex_side": "left",
-      "apex_side_source": "manual"
+      "apex_side_source": "manual",
+      "short_name": "Coca Cola"
     },
     {
-      "id": "t3",
-      "name": "100R",
+      "id": "t4",
+      "name": "Turn 4 — 100 R",
       "s_start_m": 1540.0,
       "apex_s_m": 1699.0,
       "s_end_m": 1702.0,
       "apex_side": "right",
-      "apex_side_source": "manual"
+      "apex_side_source": "manual",
+      "short_name": "100 R"
     },
     {
-      "id": "t4",
-      "name": "Hairpin",
+      "id": "t6",
+      "name": "Turn 6 — Hairpin",
       "s_start_m": 1895.0,
       "apex_s_m": 2014.0,
       "s_end_m": 2057.0,
       "apex_side": "left",
-      "apex_side_source": "manual"
+      "apex_side_source": "manual",
+      "short_name": "Hairpin"
     },
     {
-      "id": "t5",
-      "name": "Dunlop Bypass",
+      "id": "t10",
+      "name": "Turn 10 — Dunlop",
       "s_start_m": 2693.0,
       "apex_s_m": 2838.0,
       "s_end_m": 2854.0,
       "apex_side": "right",
-      "apex_side_source": "manual"
+      "apex_side_source": "manual",
+      "short_name": "Dunlop"
     },
     {
-      "id": "t6",
+      "id": "t11",
       "name": "Turn 11",
       "s_start_m": 2877.0,
       "apex_s_m": 2921.0,
       "s_end_m": 2926.0,
       "apex_side": "right",
-      "apex_side_source": "manual"
+      "apex_side_source": "manual",
+      "short_name": "11"
     },
     {
-      "id": "t7",
-      "name": "Turn 12 / 13th Corner",
+      "id": "t13",
+      "name": "Turn 13 — 13th",
       "s_start_m": 3064.0,
       "apex_s_m": 3141.0,
       "s_end_m": 3175.0,
       "apex_side": "right",
-      "apex_side_source": "manual"
+      "apex_side_source": "manual",
+      "short_name": "13th"
     },
     {
-      "id": "t8",
-      "name": "Netz Hairpin",
+      "id": "t15",
+      "name": "Turn 15 — Netz",
       "s_start_m": 3286.0,
       "apex_s_m": 3417.0,
       "s_end_m": 3436.0,
       "apex_side": "left",
-      "apex_side_source": "manual"
+      "apex_side_source": "manual",
+      "short_name": "Netz"
     },
     {
-      "id": "t9",
-      "name": "Panasonic",
+      "id": "t16",
+      "name": "Turn 16 — Panasonic",
       "s_start_m": 3585.0,
       "apex_s_m": 3658.0,
       "s_end_m": 3715.0,
       "apex_side": "right",
-      "apex_side_source": "manual"
+      "apex_side_source": "manual",
+      "short_name": "Panasonic"
     }
   ],
   "straight_zones": []
