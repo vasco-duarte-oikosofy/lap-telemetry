@@ -1,0 +1,95 @@
+{
+  "schema_version": "1",
+  "track_id": "autodromo-jose-carlos-pace",
+  "layout_id": "lmu-default",
+  "reference_lap": {
+    "path": "product/data/reference-laps/autodromo-jose-carlos-pace_vista-af-corse-2026-21-lm_time_01.36.063.parquet",
+    "car_id": "vista-af-corse-2026-21-lm",
+    "lap_time_s": 96.063,
+    "detection_method": "throttle_brake_v1"
+  },
+  "lap_length_m": 4272.4,
+  "corners": [
+    {
+      "id": "t1",
+      "name": "Turn 1 — Senna S 1",
+      "s_start_m": 214.0,
+      "apex_s_m": 393.0,
+      "s_end_m": 417.0,
+      "apex_side": "left",
+      "apex_side_source": "manual",
+      "short_name": "Senna 1"
+    },
+    {
+      "id": "t4",
+      "name": "Turn 4 — Descida do Lago 1",
+      "s_start_m": 1255.0,
+      "apex_s_m": 1429.0,
+      "s_end_m": 1433.0,
+      "apex_side": "left",
+      "apex_side_source": "manual",
+      "short_name": "Lago 1"
+    },
+    {
+      "id": "t6",
+      "name": "Turn 6 — Ferradura 1",
+      "s_start_m": 1939.0,
+      "apex_s_m": 2125.0,
+      "s_end_m": 2130.0,
+      "apex_side": "right",
+      "apex_side_source": "manual",
+      "short_name": "Ferradura 1"
+    },
+    {
+      "id": "t8",
+      "name": "Turn 8 — Laranjinha",
+      "s_start_m": 2246.0,
+      "apex_s_m": 2363.0,
+      "s_end_m": 2378.0,
+      "apex_side": "right",
+      "apex_side_source": "manual",
+      "short_name": "Laranjinha"
+    },
+    {
+      "id": "t9",
+      "name": "Turn 9 — Pinheirinho",
+      "s_start_m": 2409.0,
+      "apex_s_m": 2485.0,
+      "s_end_m": 2505.0,
+      "apex_side": "left",
+      "apex_side_source": "manual",
+      "short_name": "Pinheirinho"
+    },
+    {
+      "id": "t10",
+      "name": "Turn 10 — Bico de Pato",
+      "s_start_m": 2659.0,
+      "apex_s_m": 2758.0,
+      "s_end_m": 2791.0,
+      "apex_side": "right",
+      "apex_side_source": "manual",
+      "short_name": "Bico"
+    },
+    {
+      "id": "t11",
+      "name": "Turn 11 — Mergulho",
+      "s_start_m": 2919.0,
+      "apex_s_m": 2958.0,
+      "s_end_m": 2962.0,
+      "apex_side": "left",
+      "apex_side_source": "manual",
+      "short_name": "Mergulho"
+    },
+    {
+      "id": "t12",
+      "name": "Turn 12 — Junção",
+      "s_start_m": 3143.0,
+      "apex_s_m": 3254.0,
+      "s_end_m": 3286.0,
+      "apex_side": "left",
+      "apex_side_source": "manual",
+      "short_name": "Junção"
+    }
+  ],
+  "straight_zones": []
+}
