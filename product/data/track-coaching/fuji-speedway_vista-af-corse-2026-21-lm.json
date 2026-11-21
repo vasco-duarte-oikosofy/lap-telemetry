@@ -1,0 +1,96 @@
+{
+  "schema_version": "1",
+  "track_id": "fuji-speedway",
+  "layout_id": "lmu-default",
+  "reference_lap": {
+    "path": "product/data/reference-laps/fuji-speedway_vista-af-corse-2026-21-lm_time_01.42.881.parquet",
+    "car_id": "vista-af-corse-2026-21-lm",
+    "lap_time_s": 102.881,
+    "detection_method": "throttle_brake_v1"
+  },
+  "lap_length_m": 4544.1,
+  "corners": [
+    {
+      "id": "t1",
+      "name": "First Corner",
+      "s_start_m": 578.0,
+      "apex_s_m": 761.0,
+      "s_end_m": 784.0,
+      "apex_side": "right",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t2",
+      "name": "Coca-Cola",
+      "s_start_m": 1197.0,
+      "apex_s_m": 1323.0,
+      "s_end_m": 1326.0,
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t3",
+      "name": "100R",
+      "s_start_m": 1540.0,
+      "apex_s_m": 1699.0,
+      "s_end_m": 1702.0,
+      "apex_side": "right",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t4",
+      "name": "Hairpin",
+      "s_start_m": 1895.0,
+      "apex_s_m": 2014.0,
+      "s_end_m": 2057.0,
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t5",
+      "name": "Dunlop Bypass",
+      "s_start_m": 2693.0,
+      "apex_s_m": 2838.0,
+      "s_end_m": 2854.0,
+      "apex_side": "right",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t6",
+      "name": "Turn 11",
+      "s_start_m": 2877.0,
+      "apex_s_m": 2921.0,
+      "s_end_m": 2926.0,
+      "apex_side": "right",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t7",
+      "name": "Turn 12 / 13th Corner",
+      "s_start_m": 3064.0,
+      "apex_s_m": 3141.0,
+      "s_end_m": 3175.0,
+      "apex_side": "right",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t8",
+      "name": "Netz Hairpin",
+      "s_start_m": 3286.0,
+      "apex_s_m": 3417.0,
+      "s_end_m": 3436.0,
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t9",
+      "name": "Panasonic",
+      "s_start_m": 3585.0,
+      "apex_s_m": 3658.0,
+      "s_end_m": 3715.0,
+      "apex_side": "right",
+      "apex_side_source": "manual"
+    }
+  ],
+  "straight_zones": []
+}
