@@ -1,0 +1,15 @@
+Re-running: dev/scripts/test_shipped_turn_label_placements.js
+FAIL — dev/scripts/test_shipped_turn_label_placements.js (17 failures)
+[FAIL] Circuit of the Americas preset preserves every driver offset exactly
+[FAIL] Circuit of the Americas preset preserves the driver rotation
+[FAIL] Circuit of the Americas packaged rotation matches the driver input
+[FAIL] Circuit of the Americas t1: packaged offset matches the driver input
+[FAIL] Circuit of the Americas t4: packaged offset matches the driver input
+[FAIL] Circuit of the Americas t5: packaged offset matches the driver input
+[FAIL] Circuit of the Americas t6: packaged offset matches the driver input
+[FAIL] Circuit of the Americas t7: packaged offset matches the driver input
+[FAIL] Circuit of the Americas t8: packaged offset matches the driver input
+[FAIL] Circuit of the Americas t9: packaged offset matches the driver input
+[FAIL] Circuit of the Americas t11: packaged offset matches the driver input
+[FAIL] Circuit of the Americas t12: packaged offset matches the driver input
+[FAIL] Circuit of the Americas t13: packaged of

@@ -1,0 +1,13 @@
+lap-telemetry status:
+ M work/active/turn-label-editor/PLAN.md
+?? coach-race.log
+?? work/active/turn-label-editor/10-cota-placement/
+
+tinypedal status:
+?? .venv/
+?? var/
+
+tinypedal diff vs HEAD~1:
+ tests/test_shipped_placements.py                   |  6 +++--
+ .../turn_labels/Circuit of the Americas.turns.json | 31 +++++++++++-----------
+ 2 files changed, 20 insertions(+), 17 deletions(-)
