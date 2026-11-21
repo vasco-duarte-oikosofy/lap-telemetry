@@ -30,6 +30,8 @@ function ok(value, label) {
 const SHIPPED = [
   { slice: '06-barcelona-placement', slug: 'circuit-de-barcelona',
     map: 'Circuit de Barcelona', turns: 14 },
+  { slice: '07-interlagos-placement', slug: 'autodromo-jose-carlos-pace',
+    map: 'Autódromo José Carlos Pace', turns: 15 },
 ];
 const presets = JSON.parse(fs.readFileSync(path.join(ROOT, 'dev/tools/turn-label-presets.json'), 'utf8'));
 
