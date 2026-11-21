@@ -30,7 +30,7 @@ function ok(value, label) {
 const SHIPPED = [
   { slice: '06-barcelona-placement', slug: 'circuit-de-barcelona',
     map: 'Circuit de Barcelona', turns: 14 },
-  { slice: '07-interlagos-placement', slug: 'autodromo-jose-carlos-pace',
+  { slice: '09-interlagos-retune', slug: 'autodromo-jose-carlos-pace',
     map: 'Autódromo José Carlos Pace', turns: 15 },
   { slice: '08-fuji-placement', slug: 'fuji-speedway_outline',
     map: 'Fuji Speedway', turns: 11 },

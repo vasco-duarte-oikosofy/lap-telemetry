@@ -283,19 +283,19 @@
     "font_px": 13,
     "zoom": 100,
     "version": 3,
-    "source": "driver placement: turn-labels-autodromo-jose-carlos-pace.json",
+    "source": "driver re-tune: turn-labels-autodromo-jose-carlos-pace (1).json",
     "labels": {
       "t1": {
-        "dx_m": -98.9,
-        "dy_m": 34.7
+        "dx_m": -137.6,
+        "dy_m": -7.8
       },
       "t2": {
-        "dx_m": 44.4,
-        "dy_m": -54.4
+        "dx_m": 41.9,
+        "dy_m": 56.9
       },
       "t3": {
-        "dx_m": 155.5,
-        "dy_m": -15.5
+        "dx_m": 90.5,
+        "dy_m": -18
       },
       "t4": {
         "dx_m": 131.5,
@@ -306,12 +306,12 @@
         "dy_m": 38.9
       },
       "t6": {
-        "dx_m": 174.4,
-        "dy_m": 20.3
+        "dx_m": 210.6,
+        "dy_m": 19
       },
       "t7": {
-        "dx_m": -18.5,
-        "dy_m": -43.2
+        "dx_m": -14.7,
+        "dy_m": -55.7
       },
       "t8": {
         "dx_m": -106.4,
@@ -322,12 +322,12 @@
         "dy_m": 35.4
       },
       "t10": {
-        "dx_m": 48.7,
-        "dy_m": 29.6
+        "dx_m": 69.9,
+        "dy_m": 42.1
       },
       "t11": {
         "dx_m": 33.4,
-        "dy_m": -21.9
+        "dy_m": -35.7
       },
       "t12": {
         "dx_m": 119.1,
