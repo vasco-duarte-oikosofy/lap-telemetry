@@ -346,5 +346,59 @@
         "dy_m": -46.1
       }
     }
+  },
+  "fuji-speedway_outline": {
+    "display_orientation": 0,
+    "label_text": "number-name",
+    "font_px": 13,
+    "zoom": 100,
+    "version": 3,
+    "source": "driver placement: turn-labels-fuji-speedway_outline.json",
+    "labels": {
+      "1": {
+        "dx_m": -17,
+        "dy_m": 39.8
+      },
+      "3": {
+        "dx_m": 190.9,
+        "dy_m": 15.5
+      },
+      "11": {
+        "dx_m": -121.4,
+        "dy_m": -65.2
+      },
+      "12": {
+        "dx_m": -119.5,
+        "dy_m": -30.4
+      },
+      "100r": {
+        "dx_m": 181.6,
+        "dy_m": -42.8
+      },
+      "hairpin": {
+        "dx_m": -100.1,
+        "dy_m": 29.6
+      },
+      "dunlop_bypass": {
+        "dx_m": 194.1,
+        "dy_m": 4.9
+      },
+      "13th_corner": {
+        "dx_m": -173.7,
+        "dy_m": 18.3
+      },
+      "netz": {
+        "dx_m": 124.6,
+        "dy_m": 0.3
+      },
+      "netz_hairpin": {
+        "dx_m": 141.2,
+        "dy_m": 49.1
+      },
+      "panasonic": {
+        "dx_m": -99.3,
+        "dy_m": 169.7
+      }
+    }
   }
 }

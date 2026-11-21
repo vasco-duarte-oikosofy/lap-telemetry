@@ -32,6 +32,8 @@ const SHIPPED = [
     map: 'Circuit de Barcelona', turns: 14 },
   { slice: '07-interlagos-placement', slug: 'autodromo-jose-carlos-pace',
     map: 'Autódromo José Carlos Pace', turns: 15 },
+  { slice: '08-fuji-placement', slug: 'fuji-speedway_outline',
+    map: 'Fuji Speedway', turns: 11 },
 ];
 const presets = JSON.parse(fs.readFileSync(path.join(ROOT, 'dev/tools/turn-label-presets.json'), 'utf8'));
 
