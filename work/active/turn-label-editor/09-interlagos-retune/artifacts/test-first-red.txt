@@ -1,0 +1,10 @@
+Re-running: dev/scripts/test_shipped_turn_label_placements.js
+FAIL — dev/scripts/test_shipped_turn_label_placements.js (8 failures)
+[FAIL] Autódromo José Carlos Pace preset preserves every driver offset exactly
+[FAIL] Autódromo José Carlos Pace t1: packaged offset matches the driver input
+[FAIL] Autódromo José Carlos Pace t2: packaged offset matches the driver input
+[FAIL] Autódromo José Carlos Pace t3: packaged offset matches the driver input
+[FAIL] Autódromo José Carlos Pace t6: packaged offset matches the driver input
+[FAIL] Autódromo José Carlos Pace t7: packaged offset matches the driver input
+[FAIL] Autódromo José Carlos Pace t10: packaged offset matches the driver input
+[FAIL] Autódromo José Carlos Pace t11: packaged offset matches the driver input
