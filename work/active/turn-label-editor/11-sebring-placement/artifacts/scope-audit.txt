@@ -1,0 +1,14 @@
+lap-telemetry (tracked changes):
+ M dev/scripts/test_shipped_turn_label_placements.js
+ M dev/tools/turn-label-data.js
+ M dev/tools/turn-label-presets.json
+
+TinyPedal (tracked changes):
+ M tests/test_shipped_placements.py
+ M "tinypedal/data/turn_labels/Sebring International Raceway.turns.json"
+
+Untracked here:
+?? coach-race.log
+?? work/active/turn-label-editor/11-sebring-placement/
+
+dist/compare.html:

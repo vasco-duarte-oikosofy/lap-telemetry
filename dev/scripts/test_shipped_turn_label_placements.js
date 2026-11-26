@@ -36,6 +36,8 @@ const SHIPPED = [
     map: 'Fuji Speedway', turns: 11 },
   { slice: '10-cota-placement', slug: 'circuit-of-the-americas',
     map: 'Circuit of the Americas', turns: 14 },
+  { slice: '11-sebring-placement', slug: 'sebring-international-raceway',
+    map: 'Sebring International Raceway', turns: 10 },
 ];
 const presets = JSON.parse(fs.readFileSync(path.join(ROOT, 'dev/tools/turn-label-presets.json'), 'utf8'));
 

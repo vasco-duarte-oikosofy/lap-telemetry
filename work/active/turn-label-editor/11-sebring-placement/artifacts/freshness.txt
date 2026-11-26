@@ -1,0 +1,10 @@
+exporter --check (all tracks):
+up to date: 20 turn-label files
+
+editor generator --check:
+ok dev\tools\turn-label-data.js: 20 tracks, 9 preset(s)
+
+outline bake --check (sebring):
+ok    sebring-international-raceway: 10 turns (sebring-international-raceway_logitech-g-challenge-9-lgc.json (8/10 named))
+
+1 track(s) with turns, 0 skipped

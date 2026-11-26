@@ -1,0 +1,44 @@
+-- 400 px: 10 placed
+   T1   target=( 266.5, 252.6)  15.0x15.0 inside=True
+   T2   target=( 273.4, 137.4)  92.0x15.0 inside=True
+   T3   target=( 231.7, 115.1)  15.0x15.0 inside=True
+   T4   target=(  45.7, 184.0)  71.0x15.0 inside=True
+   T5   target=( 148.5,  53.6)  92.0x15.0 inside=True
+   T6   target=( 308.7,  72.9)  57.0x15.0 inside=True
+   T7   target=( 338.8, 271.7)  85.0x15.0 inside=False
+   T8   target=( 329.3, 337.5)  70.0x15.0 inside=True
+   T9   target=(   3.0, 318.3)  63.0x15.0 inside=True
+   T10  target=(  18.9, 257.7)  70.0x15.0 inside=True
+-- 600 px: 10 placed
+   T1   target=( 412.1, 388.1)  16.3x19.3 inside=True
+   T2   target=( 441.9, 200.8) 104.3x19.3 inside=True
+   T3   target=( 355.0, 164.6)  17.3x19.3 inside=True
+   T4   target=(  66.8, 276.6)  80.3x19.3 inside=True
+   T5   target=( 238.3,  64.7) 105.3x19.3 inside=True
+   T6   target=( 490.9,  96.1)  64.3x19.3 inside=True
+   T7   target=( 546.6, 419.1)  96.3x19.3 inside=False
+   T8   target=( 526.8, 526.0)  80.3x19.3 inside=False
+   T9   target=(  -5.0, 494.8)  72.3x19.3 inside=False
+   T10  target=(  22.5, 396.3)  80.3x19.3 inside=True
+-- 400 px (10 placed, 0 dropped)
+   T1   stretch x=1.00 y=1.00
+   T2   stretch x=1.00 y=1.00
+   T3   stretch x=1.00 y=1.00
+   T4   stretch x=1.00 y=1.00
+   T5   stretch x=1.00 y=1.00
+   T6   stretch x=1.00 y=1.00
+   T7   stretch x=-2.43 y=-4.33
+   T8   stretch x=1.00 y=1.00
+   T9   stretch x=1.00 y=1.00
+   T10  stretch x=1.00 y=1.00
+-- 600 px (10 placed, 0 dropped)
+   T1   stretch x=1.00 y=1.00
+   T2   stretch x=1.00 y=1.00
+   T3   stretch x=1.00 y=1.00
+   T4   stretch x=1.00 y=1.00
+   T5   stretch x=1.00 y=1.00
+   T6   stretch x=1.00 y=1.00
+   T7   stretch x=-1.62 y=15.92
+   T8   stretch x=-1.17 y=-0.78
+   T9   stretch x=0.74 y=0.29
+   T10  stretch x=1.00 y=1.00

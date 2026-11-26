@@ -1,0 +1,19 @@
+Re-running: dev/scripts/test_shipped_turn_label_placements.js
+FAIL — dev/scripts/test_shipped_turn_label_placements.js (17 failures)
+[FAIL] Sebring International Raceway preset preserves every driver offset exactly
+[FAIL] Sebring International Raceway preset preserves the driver rotation
+[FAIL] Sebring International Raceway packaged rotation matches the driver input
+[FAIL] Sebring International Raceway 1: packaged offset matches the driver input
+[FAIL] Sebring International Raceway 3: packaged offset matches the driver input
+[FAIL] Sebring International Raceway 5: packaged offset matches the driver input
+[FAIL] Sebring International Raceway 7: packaged offset matches the driver input
+[FAIL] Sebring International Raceway 10: packaged offset matches the driver input
+[FAIL] Sebring International Raceway 13: packaged offset matches the driver input
+[FAIL] Sebring International Raceway 15: packaged offset matches the driver input
+[FAIL] Sebring International Raceway 16: packaged offset matches the driver input
+[FAIL] Sebring International Raceway 17a: packaged offset matches the driver input
+[FAIL] Sebring International Raceway 17b: packaged offset matches the driver input
+  [FAIL] Sebring International Raceway: carries driver placements — 0/10 turns
+  [FAIL] Sebring International Raceway: packages a display_orientation — None
+  [FAIL] Sebring International Raceway: widget adopts the packaged orientation — 0 vs None
+[FAIL] shipped turn-label placements reach the TinyPedal widget

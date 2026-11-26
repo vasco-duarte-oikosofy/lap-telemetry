@@ -1,0 +1,178 @@
+
+-- Autodromo Enzo e Dino Ferrari --
+  [PASS] Autodromo Enzo e Dino Ferrari: carries driver placements — 11/11 turns
+  [PASS] Autodromo Enzo e Dino Ferrari: packages a display_orientation — 271
+  [PASS] Autodromo Enzo e Dino Ferrari: widget adopts the packaged orientation — 271 vs 271
+  [PASS] Autodromo Enzo e Dino Ferrari: a user orientation still overrides it — 90
+  [PASS] Autodromo Enzo e Dino Ferrari: the override can be switched off — 0
+  [PASS] 400px: actual widget size
+  [PASS] 400px: every corner got a label — 11 placed, 0 dropped
+  [PASS] 400px: no overlapping labels
+  [PASS] 400px: all labels inside the widget
+  [PASS] 600px: actual widget size
+  [PASS] 600px: every corner got a label — 11 placed, 0 dropped
+  [PASS] 600px: no overlapping labels
+  [PASS] 600px: all labels inside the widget
+
+-- Paul Ricard - ELMS --
+  [PASS] Paul Ricard - ELMS: carries driver placements — 16/16 turns
+  [PASS] Paul Ricard - ELMS: packages a display_orientation — 0
+  [PASS] Paul Ricard - ELMS: widget adopts the packaged orientation — 0 vs 0
+  [PASS] Paul Ricard - ELMS: a user orientation still overrides it — 90
+  [PASS] Paul Ricard - ELMS: the override can be switched off — 0
+  [PASS] 400px: actual widget size
+  [PASS] 400px: every corner got a label — 16 placed, 0 dropped
+  [PASS] 400px: no overlapping labels
+  [PASS] 400px: all labels inside the widget
+  [PASS] 600px: actual widget size
+  [PASS] 600px: every corner got a label — 16 placed, 0 dropped
+  [PASS] 600px: no overlapping labels
+  [PASS] 600px: all labels inside the widget
+
+-- Silverstone National Circuit --
+  [PASS] Silverstone National Circuit: carries driver placements — 6/6 turns
+  [PASS] Silverstone National Circuit: packages a display_orientation — 35
+  [PASS] Silverstone National Circuit: widget adopts the packaged orientation — 35 vs 35
+  [PASS] Silverstone National Circuit: a user orientation still overrides it — 90
+  [PASS] Silverstone National Circuit: the override can be switched off — 0
+  [PASS] 400px: actual widget size
+  [PASS] 400px: every corner got a label — 6 placed, 0 dropped
+  [PASS] 400px: no overlapping labels
+  [PASS] 400px: all labels inside the widget
+  [PASS] 600px: actual widget size
+  [PASS] 600px: every corner got a label — 6 placed, 0 dropped
+  [PASS] 600px: no overlapping labels
+  [PASS] 600px: all labels inside the widget
+
+-- Monza Curva Grande Circuit --
+  [PASS] Monza Curva Grande Circuit: carries driver placements — 10/10 turns
+  [PASS] Monza Curva Grande Circuit: packages a display_orientation — 0
+  [PASS] Monza Curva Grande Circuit: widget adopts the packaged orientation — 0 vs 0
+  [PASS] Monza Curva Grande Circuit: a user orientation still overrides it — 90
+  [PASS] Monza Curva Grande Circuit: the override can be switched off — 0
+  [PASS] 400px: actual widget size
+  [PASS] 400px: every corner got a label — 10 placed, 0 dropped
+  [PASS] 400px: no overlapping labels
+  [PASS] 400px: all labels inside the widget
+  [PASS] 600px: actual widget size
+  [PASS] 600px: every corner got a label — 10 placed, 0 dropped
+  [PASS] 600px: no overlapping labels
+  [PASS] 600px: all labels inside the widget
+
+-- Circuit de Barcelona --
+  [PASS] Circuit de Barcelona: carries driver placements — 14/14 turns
+  [PASS] Circuit de Barcelona: packages a display_orientation — 0
+  [PASS] Circuit de Barcelona: widget adopts the packaged orientation — 0 vs 0
+  [PASS] Circuit de Barcelona: a user orientation still overrides it — 90
+  [PASS] Circuit de Barcelona: the override can be switched off — 0
+  [PASS] 400px: actual widget size
+  [PASS] 400px: all 14 Circuit de Barcelona labels rendered, none dropped
+  [PASS] 400px: Circuit de Barcelona rotation is the driver's zero degrees
+  [PASS] 400px: Circuit de Barcelona labels have painted ink
+  [PASS] 400px: Circuit de Barcelona review image saved
+  [PASS] 400px: every corner got a label — 14 placed, 0 dropped
+  [PASS] 400px: no overlapping labels
+  [PASS] 400px: all labels inside the widget
+  [PASS] 600px: actual widget size
+  [PASS] 600px: all 14 Circuit de Barcelona labels rendered, none dropped
+  [PASS] 600px: Circuit de Barcelona rotation is the driver's zero degrees
+  [PASS] 600px: Circuit de Barcelona labels have painted ink
+  [PASS] 600px: Circuit de Barcelona review image saved
+  [PASS] 600px: every corner got a label — 14 placed, 0 dropped
+  [PASS] 600px: no overlapping labels
+  [PASS] 600px: all labels inside the widget
+
+-- Autódromo José Carlos Pace --
+  [PASS] Autódromo José Carlos Pace: carries driver placements — 15/15 turns
+  [PASS] Autódromo José Carlos Pace: packages a display_orientation — 0
+  [PASS] Autódromo José Carlos Pace: widget adopts the packaged orientation — 0 vs 0
+  [PASS] Autódromo José Carlos Pace: a user orientation still overrides it — 90
+  [PASS] Autódromo José Carlos Pace: the override can be switched off — 0
+  [PASS] 400px: actual widget size
+  [PASS] 400px: all 15 Autódromo José Carlos Pace labels rendered, none dropped
+  [PASS] 400px: Autódromo José Carlos Pace rotation is the driver's zero degrees
+  [PASS] 400px: Autódromo José Carlos Pace labels have painted ink
+  [PASS] 400px: Autódromo José Carlos Pace review image saved
+  [PASS] 400px: every corner got a label — 15 placed, 0 dropped
+  [PASS] 400px: no overlapping labels
+  [PASS] 400px: all labels inside the widget
+  [PASS] 600px: actual widget size
+  [PASS] 600px: all 15 Autódromo José Carlos Pace labels rendered, none dropped
+  [PASS] 600px: Autódromo José Carlos Pace rotation is the driver's zero degrees
+  [PASS] 600px: Autódromo José Carlos Pace labels have painted ink
+  [PASS] 600px: Autódromo José Carlos Pace review image saved
+  [PASS] 600px: every corner got a label — 15 placed, 0 dropped
+  [PASS] 600px: no overlapping labels
+  [PASS] 600px: all labels inside the widget
+
+-- Fuji Speedway --
+  [PASS] Fuji Speedway: carries driver placements — 11/11 turns
+  [PASS] Fuji Speedway: packages a display_orientation — 0
+  [PASS] Fuji Speedway: widget adopts the packaged orientation — 0 vs 0
+  [PASS] Fuji Speedway: a user orientation still overrides it — 90
+  [PASS] Fuji Speedway: the override can be switched off — 0
+  [PASS] 400px: actual widget size
+  [PASS] 400px: all 11 Fuji Speedway labels rendered, none dropped
+  [PASS] 400px: Fuji Speedway rotation is the driver's zero degrees
+  [PASS] 400px: Fuji Speedway labels have painted ink
+  [PASS] 400px: Fuji Speedway review image saved
+  [PASS] 400px: every corner got a label — 11 placed, 0 dropped
+  [PASS] 400px: no overlapping labels
+  [PASS] 400px: all labels inside the widget
+  [PASS] 600px: actual widget size
+  [PASS] 600px: all 11 Fuji Speedway labels rendered, none dropped
+  [PASS] 600px: Fuji Speedway rotation is the driver's zero degrees
+  [PASS] 600px: Fuji Speedway labels have painted ink
+  [PASS] 600px: Fuji Speedway review image saved
+  [PASS] 600px: every corner got a label — 11 placed, 0 dropped
+  [PASS] 600px: no overlapping labels
+  [PASS] 600px: all labels inside the widget
+
+-- Circuit of the Americas --
+  [PASS] Circuit of the Americas: carries driver placements — 14/14 turns
+  [PASS] Circuit of the Americas: packages a display_orientation — 0
+  [PASS] Circuit of the Americas: widget adopts the packaged orientation — 0 vs 0
+  [PASS] Circuit of the Americas: a user orientation still overrides it — 90
+  [PASS] Circuit of the Americas: the override can be switched off — 0
+  [PASS] 400px: actual widget size
+  [PASS] 400px: all 14 Circuit of the Americas labels rendered, none dropped
+  [PASS] 400px: Circuit of the Americas rotation is the driver's zero degrees
+  [PASS] 400px: Circuit of the Americas labels have painted ink
+  [PASS] 400px: Circuit of the Americas review image saved
+  [PASS] 400px: every corner got a label — 14 placed, 0 dropped
+  [PASS] 400px: no overlapping labels
+  [PASS] 400px: all labels inside the widget
+  [PASS] 600px: actual widget size
+  [PASS] 600px: all 14 Circuit of the Americas labels rendered, none dropped
+  [PASS] 600px: Circuit of the Americas rotation is the driver's zero degrees
+  [PASS] 600px: Circuit of the Americas labels have painted ink
+  [PASS] 600px: Circuit of the Americas review image saved
+  [PASS] 600px: every corner got a label — 14 placed, 0 dropped
+  [PASS] 600px: no overlapping labels
+  [PASS] 600px: all labels inside the widget
+
+-- Sebring International Raceway --
+  [PASS] Sebring International Raceway: carries driver placements — 10/10 turns
+  [PASS] Sebring International Raceway: packages a display_orientation — 0
+  [PASS] Sebring International Raceway: widget adopts the packaged orientation — 0 vs 0
+  [PASS] Sebring International Raceway: a user orientation still overrides it — 90
+  [PASS] Sebring International Raceway: the override can be switched off — 0
+  [PASS] 400px: actual widget size
+  [PASS] 400px: all 10 Sebring International Raceway labels rendered, none dropped
+  [PASS] 400px: Sebring International Raceway rotation is the driver's zero degrees
+  [PASS] 400px: Sebring International Raceway labels have painted ink
+  [PASS] 400px: Sebring International Raceway review image saved
+  [PASS] 400px: every corner got a label — 10 placed, 0 dropped
+  [PASS] 400px: no overlapping labels
+  [PASS] 400px: all labels inside the widget
+  [PASS] 600px: actual widget size
+  [PASS] 600px: all 10 Sebring International Raceway labels rendered, none dropped
+  [PASS] 600px: Sebring International Raceway rotation is the driver's zero degrees
+  [PASS] 600px: Sebring International Raceway labels have painted ink
+  [PASS] 600px: Sebring International Raceway review image saved
+  [PASS] 600px: every corner got a label — 10 placed, 0 dropped
+  [PASS] 600px: no overlapping labels
+  [PASS] 600px: all labels inside the widget
+  [PASS] a negative packaged orientation is not clamped to 0 — -89
+
+RESULT: PASS

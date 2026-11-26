@@ -1,0 +1,53 @@
+{
+  "tool": "turn-label-editor",
+  "version": 3,
+  "track": "sebring-international-raceway",
+  "track_name": "Sebring International Raceway",
+  "layout": "default",
+  "lap_length_m": 5788.2,
+  "display_orientation": 0,
+  "label_text": "number-name",
+  "font_px": 13,
+  "labels": {
+    "1": {
+      "dx_m": -58.6,
+      "dy_m": 6
+    },
+    "3": {
+      "dx_m": 138.4,
+      "dy_m": 11.6
+    },
+    "5": {
+      "dx_m": -3.2,
+      "dy_m": 41.1
+    },
+    "7": {
+      "dx_m": 153.2,
+      "dy_m": 22.2
+    },
+    "10": {
+      "dx_m": -4.8,
+      "dy_m": 28.2
+    },
+    "13": {
+      "dx_m": 89.9,
+      "dy_m": 21.5
+    },
+    "15": {
+      "dx_m": 85.8,
+      "dy_m": 2.1
+    },
+    "16": {
+      "dx_m": 93.4,
+      "dy_m": -62
+    },
+    "17a": {
+      "dx_m": -93,
+      "dy_m": -47.3
+    },
+    "17b": {
+      "dx_m": -12.2,
+      "dy_m": 104.8
+    }
+  }
+}
