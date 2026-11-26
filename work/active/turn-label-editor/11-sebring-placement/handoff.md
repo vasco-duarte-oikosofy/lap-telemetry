@@ -53,7 +53,9 @@ restart TinyPedal or reload the track-map widget. Live confirmation pending.
 
 ## Note for the next agent
 
-The Sebring map still numbers turns positionally (1…10, so `T2` is officially
-T3). Official numbering is blocked on Sunset Bend's two apexes (17a/17b) and the
-unique/increasing-number contract; see the mission's Sebring naming commit
-`dff1170`.
+The Sebring map numbers turns **officially** (1, 3, 5, 7, 10, 13, 15, 16, 17, 17):
+both coaching models now declare `number`, so the bake no longer falls back to
+positional order. Sunset Bend's two apexes share 17 — the only duplicated number
+in the corpus — which the `turns` contract allows for a contiguous run of
+sibling ids (`17a`/`17b`). Labels read `T3 Kristensen`, `T7 Hairpin`,
+`T10 Cunningham`, `T13 Tower`, `T15 Gendebien`, `T16 Le Mans`, `T17 Sunset` ×2.

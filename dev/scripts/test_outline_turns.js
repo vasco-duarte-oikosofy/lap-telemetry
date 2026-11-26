@@ -135,8 +135,6 @@ function validateTurns(outline, slug) {
   for (const t of turns) {
     assert(typeof t.id === 'string' && t.id.length, `${slug}: bad id`);
     assert(Number.isInteger(t.number) && t.number >= 1, `${slug}: bad number ${t.number}`);
-    assert(!seenNumbers.has(t.number), `${slug}: duplicate number ${t.number}`);
-    seenNumbers.add(t.number);
     assert(t.name === null || (typeof t.name === 'string' && !PLACEHOLDER.test(t.name)),
       `${slug}: placeholder leaked into name for T${t.number}`);
     assert(t.short_name === null || typeof t.short_name === 'string',
@@ -161,11 +159,26 @@ function validateTurns(outline, slug) {
     assert(Math.abs(dot) < 0.05, `${slug}: outward/tangent not perpendicular (${dot})`);
   }
   // Map labels read `T<number>`. A track may keep its official numbering (COTA
-  // brakes for 1, 4, 5, 6, 7, 8, 9, 11, ...), so the guard is that numbers are
-  // positive, unique (checked above) and increasing along the lap -- not 1..n.
+  // brakes for 1, 4, 5, 6, 7, 8, 9, 11, ...), so numbers are positive (checked
+  // above) and never go backwards along the lap -- not necessarily 1..n.
+  //
+  // One official turn may have two apexes (Sebring's Sunset Bend is T17a/T17b),
+  // and the map must say `T17` at both. That repeat is allowed only inside a
+  // contiguous run of sibling ids sharing one number base (`17a`, `17b`), so a
+  // duplicated number can never mean two different corners.
+  const base = (id) => (/^\d+/.exec(id) || [id])[0];
   const numbers = turns.map(t => t.number);
   numbers.forEach((n, i) => {
-    if (i > 0) assert(n > numbers[i - 1], `${slug}: numbers not increasing along the lap`);
+    if (i === 0) return;
+    const previous = turns[i - 1];
+    if (n === previous.number) {
+      assert(base(turns[i].id) === base(previous.id) && turns[i].id !== previous.id,
+        `${slug}: T${n} repeats but ${previous.id}/${turns[i].id} are not sibling apexes`);
+      return;
+    }
+    assert(n > numbers[i - 1], `${slug}: numbers not increasing along the lap`);
+    assert(!seenNumbers.has(n), `${slug}: duplicate number ${n}`);
+    seenNumbers.add(n);
   });
   return turns;
 }
@@ -210,13 +223,14 @@ const BAKED_SHORT_NAMES = {
 };
 
 // Sebring names come from the track's own 2026 event map (17 turns, read from
-// sebringraceway.com/track-maps). The model only brakes for ten of them; the
-// officially unnamed corners keep the `Turn N` placeholder and bake to a bare
-// `T<number>` label. Positions are the bake order along the lap, not the
-// official numbers — Sebring keeps positional numbering like Silverstone.
+// sebringraceway.com/track-maps). The model only brakes for ten of them, and
+// the map keeps the official numbers (COTA-style: 1, 3, 5, 7, 10, 13, ...); the
+// two Sunset Bend apexes both belong to official turn 17. The officially
+// unnamed corners keep the `Turn N` placeholder and bake to a bare `T<number>`.
 const SEBRING_OFFICIAL_NAMES = [null, 'Kristensen Corner', null, 'Hairpin',
   'Cunningham Corner', 'Tower Turn', 'Gendebien Bend', 'Le Mans Curve',
   'Sunset Bend', 'Sunset Bend'];
+const SEBRING_OFFICIAL_NUMBERS = [1, 3, 5, 7, 10, 13, 15, 16, 17, 17];
 check('sebring turn names follow the official track map', () => {
   const outline = JSON.parse(fs.readFileSync(
     path.join(OUTLINES_DIR, 'sebring-international-raceway.json'), 'utf8'));
@@ -224,6 +238,7 @@ check('sebring turn names follow the official track map', () => {
     `expected ${SEBRING_OFFICIAL_NAMES.length} turns, found ${outline.turns.length}`);
   outline.turns.forEach((t, i) => {
     assert.strictEqual(t.name, SEBRING_OFFICIAL_NAMES[i], `T${t.number} name mismatch`);
+    assert.strictEqual(t.number, SEBRING_OFFICIAL_NUMBERS[i], `turn ${i + 1} number mismatch`);
   });
 });
 

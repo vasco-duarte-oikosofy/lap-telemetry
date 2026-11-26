@@ -26,3 +26,14 @@
   turn names, commit `dff1170`), so the payload's `s_frac`, names and anchors had
   to stay byte-identical through the placement export — the export script does
   that by construction, and the contract test pins it.
+
+- **One official turn can have two apexes.** Sunset Bend is T17a/T17b and both
+  map labels must read `T17`; the `turns` contract now permits a repeated
+  number only for a contiguous run of sibling ids sharing a number base, so a
+  duplicate can never mean two different corners. Neither renderer keys labels
+  by number (they keep a list), so the repeat is safe in the widget and on the
+  compare page.
+- **Models, not the bake, own the numbers.** `number` is copied from the
+  coaching model when present; without it the bake writes positional order. So
+  "official numbering" is a per-model data decision (COTA already did it), and
+  it only reaches the map through a bake + export + editor rebuild chain.

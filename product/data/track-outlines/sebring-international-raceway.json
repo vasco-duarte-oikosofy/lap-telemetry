@@ -6058,7 +6058,7 @@
     },
     {
       "id": "3",
-      "number": 2,
+      "number": 3,
       "name": "Kristensen Corner",
       "short_name": "Kristensen",
       "apex_s_m": 939.0,
@@ -6075,7 +6075,7 @@
     },
     {
       "id": "5",
-      "number": 3,
+      "number": 5,
       "name": null,
       "short_name": null,
       "apex_s_m": 1109.0,
@@ -6092,7 +6092,7 @@
     },
     {
       "id": "7",
-      "number": 4,
+      "number": 7,
       "name": "Hairpin",
       "short_name": null,
       "apex_s_m": 1971.0,
@@ -6109,7 +6109,7 @@
     },
     {
       "id": "10",
-      "number": 5,
+      "number": 10,
       "name": "Cunningham Corner",
       "short_name": "Cunningham",
       "apex_s_m": 2762.0,
@@ -6126,7 +6126,7 @@
     },
     {
       "id": "13",
-      "number": 6,
+      "number": 13,
       "name": "Tower Turn",
       "short_name": "Tower",
       "apex_s_m": 3254.0,
@@ -6143,7 +6143,7 @@
     },
     {
       "id": "15",
-      "number": 7,
+      "number": 15,
       "name": "Gendebien Bend",
       "short_name": "Gendebien",
       "apex_s_m": 4034.0,
@@ -6160,7 +6160,7 @@
     },
     {
       "id": "16",
-      "number": 8,
+      "number": 16,
       "name": "Le Mans Curve",
       "short_name": "Le Mans",
       "apex_s_m": 4234.0,
@@ -6177,7 +6177,7 @@
     },
     {
       "id": "17a",
-      "number": 9,
+      "number": 17,
       "name": "Sunset Bend",
       "short_name": "Sunset",
       "apex_s_m": 5301.0,
@@ -6194,7 +6194,7 @@
     },
     {
       "id": "17b",
-      "number": 10,
+      "number": 17,
       "name": "Sunset Bend",
       "short_name": "Sunset",
       "apex_s_m": 5378.0,
