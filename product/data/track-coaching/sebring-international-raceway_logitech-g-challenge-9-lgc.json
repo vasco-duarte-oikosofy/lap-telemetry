@@ -22,8 +22,8 @@
     },
     {
       "id": "3",
-      "name": "Turn 3",
-      "short_name": "3",
+      "name": "Kristensen Corner",
+      "short_name": "Kristensen",
       "s_start_m": 817.0,
       "apex_s_m": 939.0,
       "s_end_m": 957.0,
@@ -51,8 +51,8 @@
     },
     {
       "id": "10",
-      "name": "Turn 10",
-      "short_name": "Ten",
+      "name": "Cunningham Corner",
+      "short_name": "Cunningham",
       "s_start_m": 2624.0,
       "apex_s_m": 2762.0,
       "s_end_m": 2777.0,
@@ -61,7 +61,8 @@
     },
     {
       "id": "13",
-      "name": "Tower",
+      "name": "Tower Turn",
+      "short_name": "Tower",
       "s_start_m": 3136.0,
       "apex_s_m": 3254.0,
       "s_end_m": 3264.0,
@@ -70,8 +71,8 @@
     },
     {
       "id": "15",
-      "name": "Turn 15",
-      "short_name": "Fifteen",
+      "name": "Gendebien Bend",
+      "short_name": "Gendebien",
       "s_start_m": 3884.0,
       "apex_s_m": 4034.0,
       "s_end_m": 4041.0,
@@ -80,7 +81,7 @@
     },
     {
       "id": "16",
-      "name": "Le Mans",
+      "name": "Le Mans Curve",
       "short_name": "Le Mans",
       "s_start_m": 4161.0,
       "apex_s_m": 4234.0,

@@ -141,6 +141,11 @@ function validateTurns(outline, slug) {
       `${slug}: placeholder leaked into name for T${t.number}`);
     assert(t.short_name === null || typeof t.short_name === 'string',
       `${slug}: bad short_name for T${t.number}`);
+    // A placeholder-named corner has no alias worth drawing: the model's
+    // short_name is the spoken turn number (`Turn 5` -> `5`) and shipping it
+    // would label the map `T3 5`. The number alone is the label.
+    assert(!(t.name === null && /^\d+[A-Za-z]?$/.test(t.short_name || '')),
+      `${slug}: T${t.number} has no name but the numeric alias '${t.short_name}'`);
     assert(Number.isFinite(t.apex_s_m) && t.apex_s_m > 0, `${slug}: bad apex_s_m`);
     assert(Number.isFinite(t.x) && Number.isFinite(t.y), `${slug}: non-finite anchor`);
     assert(t.x >= minX - slackX && t.x <= maxX + slackX, `${slug}: T${t.number} x outside bbox`);
@@ -198,11 +203,29 @@ const BAKED_SHORT_NAMES = {
   'monza-curva-grande-circuit': [null, 'Roggia 1', 'Roggia 2', null, null, 'Serraglio', 'Ascari 1', 'Ascari 2', 'Ascari 3', 'Parabolica'],
   'paul-ricard---1a-v2-short': ['Verrerie 1', 'Verrerie 2', "l'Hotel 1", "l'Hotel 2", 'Camp', 'Ste-Beaume', null, null, null, 'Bendor', null, 'la Tour', 'Pont'],
   'paul-ricard---3a': [null, null, null, null, null, 'Bendor', null, 'la Tour', 'Pont'],
-  'sebring-international-raceway': Array(10).fill(null),
+  'sebring-international-raceway': [null, 'Kristensen', null, null, 'Cunningham', 'Tower', 'Gendebien', 'Le Mans', 'Sunset', 'Sunset'],
   'silverstone-grand-prix-circuit---elms': Array(18).fill(null),
   'silverstone-international-circuit': Array(8).fill(null),
   'weathertech-raceway-laguna-seca': [null, null, null, null, null, null, null, 'Corkscrew', null, 'Rainey', null, null],
 };
+
+// Sebring names come from the track's own 2026 event map (17 turns, read from
+// sebringraceway.com/track-maps). The model only brakes for ten of them; the
+// officially unnamed corners keep the `Turn N` placeholder and bake to a bare
+// `T<number>` label. Positions are the bake order along the lap, not the
+// official numbers — Sebring keeps positional numbering like Silverstone.
+const SEBRING_OFFICIAL_NAMES = [null, 'Kristensen Corner', null, 'Hairpin',
+  'Cunningham Corner', 'Tower Turn', 'Gendebien Bend', 'Le Mans Curve',
+  'Sunset Bend', 'Sunset Bend'];
+check('sebring turn names follow the official track map', () => {
+  const outline = JSON.parse(fs.readFileSync(
+    path.join(OUTLINES_DIR, 'sebring-international-raceway.json'), 'utf8'));
+  assert.strictEqual(outline.turns.length, SEBRING_OFFICIAL_NAMES.length,
+    `expected ${SEBRING_OFFICIAL_NAMES.length} turns, found ${outline.turns.length}`);
+  outline.turns.forEach((t, i) => {
+    assert.strictEqual(t.name, SEBRING_OFFICIAL_NAMES[i], `T${t.number} name mismatch`);
+  });
+});
 
 // One entry per backfilled track (slice 04). The model named here is the one
 // the bake selects (most curated names, then most corners, then filename).

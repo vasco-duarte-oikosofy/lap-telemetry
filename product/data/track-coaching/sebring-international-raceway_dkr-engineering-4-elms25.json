@@ -11,8 +11,9 @@
   "lap_length_m": 5817.1,
   "corners": [
     {
-      "id": "t1",
-      "name": "turn 1",
+      "id": "1",
+      "name": "Turn 1",
+      "short_name": "1",
       "s_start_m": 306.0,
       "apex_s_m": 493.0,
       "s_end_m": 507.0,
@@ -20,8 +21,9 @@
       "apex_side_source": "default_cli_option"
     },
     {
-      "id": "t2",
-      "name": "turn 2",
+      "id": "3",
+      "name": "Kristensen Corner",
+      "short_name": "Kristensen",
       "s_start_m": 794.0,
       "apex_s_m": 941.0,
       "s_end_m": 975.0,
@@ -29,8 +31,9 @@
       "apex_side_source": "default_cli_option"
     },
     {
-      "id": "t3",
-      "name": "turn 3",
+      "id": "5",
+      "name": "Turn 5",
+      "short_name": "5",
       "s_start_m": 1037.0,
       "apex_s_m": 1111.0,
       "s_end_m": 1159.0,
@@ -38,8 +41,8 @@
       "apex_side_source": "default_cli_option"
     },
     {
-      "id": "t4",
-      "name": "turn 4",
+      "id": "7",
+      "name": "Hairpin",
       "s_start_m": 1788.0,
       "apex_s_m": 1990.0,
       "s_end_m": 2005.0,
@@ -47,8 +50,9 @@
       "apex_side_source": "default_cli_option"
     },
     {
-      "id": "t5",
-      "name": "turn 5",
+      "id": "10",
+      "name": "Cunningham Corner",
+      "short_name": "Cunningham",
       "s_start_m": 2586.0,
       "apex_s_m": 2768.0,
       "s_end_m": 2789.0,
@@ -56,8 +60,9 @@
       "apex_side_source": "default_cli_option"
     },
     {
-      "id": "t6",
-      "name": "turn 6",
+      "id": "13",
+      "name": "Tower Turn",
+      "short_name": "Tower",
       "s_start_m": 3116.0,
       "apex_s_m": 3260.0,
       "s_end_m": 3275.0,
@@ -65,8 +70,9 @@
       "apex_side_source": "default_cli_option"
     },
     {
-      "id": "t7",
-      "name": "turn 7",
+      "id": "15-16",
+      "name": "Turn 15-16 — Gendebien and Le Mans",
+      "short_name": "Le Mans",
       "s_start_m": 3859.0,
       "apex_s_m": 4207.0,
       "s_end_m": 4278.0,
@@ -74,8 +80,9 @@
       "apex_side_source": "default_cli_option"
     },
     {
-      "id": "t8",
-      "name": "turn 8",
+      "id": "17",
+      "name": "Sunset Bend",
+      "short_name": "Sunset",
       "s_start_m": 5143.0,
       "apex_s_m": 5353.0,
       "s_end_m": 5420.0,

@@ -196,6 +196,11 @@ def bake_turns(slug: str, outline: dict, model_info: dict, ref_path: Path) -> li
         raw_name = corner.get("name")
         name = None if (not raw_name or PLACEHOLDER_NAME.match(str(raw_name))) else str(raw_name)
         short = corner.get("short_name")
+        # A placeholder-named corner carries the spoken turn number as its
+        # alias (`Turn 5` -> `5`). Shipping that would draw `T3 5` on the map,
+        # so a corner with no name ships no alias; the number alone labels it.
+        if name is None:
+            short = None
         turns.append({
             "id": str(corner.get("id", number)),
             # The map label is `T<number>`; a curated `number` lets a track keep
