@@ -1,6 +1,6 @@
 # Handoff — Sebring placement
 
-Commits: lap-telemetry `<filled at commit>`; TinyPedal `<filled at commit>`.
+Commits: lap-telemetry `bf9ef40`; TinyPedal `482ef012`.
 
 ## Delivered
 
