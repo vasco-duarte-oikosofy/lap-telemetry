@@ -169,12 +169,18 @@ mLastLapTime (which lags a lap on some tracks) and over max(lap_time_s)
     if not candidates:
         return []
 
-    # Drop outliers below 95 % of median row count (catches partial laps)
-    row_counts = sorted(end - start for _, _, start, end in candidates)
-    median_rows = row_counts[len(row_counts) // 2]
-    threshold = median_rows * 0.95
+    # Drop truncated laps: a shard gap keeps a plausible authoritative time but
+    # ships far fewer samples. Normalise by rows-per-second, never by raw row
+    # count — a genuinely FASTER lap legitimately has fewer rows (Barcelona
+    # 2026-11-27: a clean 1:43.901 lap with 5179 rows lost to a 1:54 gravel lap
+    # with 5685 rows because the row count was compared with the median).
+    rates = sorted((end - start) / lap_time for _, lap_time, start, end in candidates)
+    median_rate = rates[len(rates) // 2]
 
-    return [c for c in candidates if (c[3] - c[2]) >= threshold]
+    return [
+        c for c in candidates
+        if (c[3] - c[2]) >= median_rate * c[1] * 0.95
+    ]
 
 
 def collect_session_files(targets: list[Path]) -> list[Path]:

@@ -17,6 +17,7 @@ exporter uses (session_time_s / lap_time_s / lap_distance_m consistency).
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import subprocess
 import sys
@@ -30,6 +31,12 @@ import pyarrow.parquet as pq
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / '.agents/skills/update-coach/scripts/find_candidate_session.py'
 SAMPLES_PER_LAP = 200
+
+_spec = importlib.util.spec_from_file_location(
+    'export_fastest_reference_laps', ROOT / 'dev/scripts/export_fastest_reference_laps.py')
+_exporter = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_exporter)
+find_complete_laps = _exporter.find_complete_laps
 passed = failed = 0
 
 
@@ -195,6 +202,43 @@ with tempfile.TemporaryDirectory() as tmp:
     code_short, out_short, _ = run('--sessions-dir', str(short), '--car', 'Ginetta', '--json')
     ok(code_short == 2 and 'NO_LAPS' in out_short,
        f'laps under the 60 s guard ask instead of winning → exit {code_short}')
+
+    # 8. A faster lap is not a partial lap: sample count must be normalised by
+    #    lap duration. The Barcelona 296 recording (2026-11-27) held a clean
+    #    1:43.901 lap with 5179 rows next to a 1:54 gravel lap with 5685 rows;
+    #    a raw median-row filter discarded the faster lap and the gate then
+    #    offered a 10 s-slower reference.
+    def sampled_table(laps: list[tuple[int, float, int]]) -> pa.Table:
+        """Laps sampled at a real 50 Hz, so a faster lap has fewer rows."""
+        lap_numbers, lap_times, session_times, distances = [], [], [], []
+        et = 0.0
+        for lap_number, duration, samples in laps:
+            for i in range(samples):
+                fraction = i / (samples - 1)
+                lap_numbers.append(lap_number)
+                lap_times.append(duration * fraction)
+                session_times.append(et + duration * fraction)
+                distances.append(5000.0 * fraction)
+            et += duration
+        return pa.table({
+            'lap_number': pa.array(lap_numbers, pa.int32()),
+            'lap_time_s': pa.array(lap_times, pa.float32()),
+            'session_time_s': pa.array(session_times, pa.float64()),
+            'lap_distance_m': pa.array(distances, pa.float32()),
+        })
+
+    mixed = sampled_table([
+        (1, 109.5, 5475),   # representative pace
+        (2, 103.9, 5195),   # genuinely faster -> legitimately fewer rows
+        (3, 114.1, 5705),
+        (4, 108.0, 400),    # shard gap: plausible time, almost no samples
+    ])
+    picked = find_complete_laps(mixed)
+    times = sorted(round(t, 3) for _, t, _, _ in picked)
+    ok(times and min(times) == 103.9,
+       f'faster lap with fewer rows survives the partial-lap guard -> {times}')
+    ok(108.0 not in times,
+       f'truncated lap with a plausible duration is rejected -> {times}')
 
 print(f'\n  {passed}/{passed + failed} assertions passed')
 sys.exit(1 if failed else 0)
