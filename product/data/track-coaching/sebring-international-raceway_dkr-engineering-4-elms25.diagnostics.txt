@@ -1,10 +1,10 @@
 detection_method=throttle_brake_v1
-t1 apex=499m start=325m end=501m min=162.7kph entry=252.1kph exit=162.7kph drop=36.1kph recovery=16.7kph prominence=16.7kph accepted
-t2 apex=936m start=805m end=974m min=99.5kph entry=220.2kph exit=110.5kph drop=72.7kph recovery=36.8kph prominence=36.8kph accepted
-t3 apex=1114m start=1040m end=1167m min=109.6kph entry=110.2kph exit=127.0kph drop=36.2kph recovery=32.0kph prominence=32.0kph accepted
-t4 apex=1987m start=1806m end=2005m min=68.6kph entry=246.8kph exit=76.7kph drop=69.1kph recovery=61.8kph prominence=61.8kph accepted
-t5 apex=2761m start=2613m end=2802m min=82.0kph entry=240.3kph exit=104.0kph drop=88.4kph recovery=50.4kph prominence=50.4kph accepted
-t6 apex=3255m start=3124m end=3271m min=98.8kph entry=209.9kph exit=105.0kph drop=73.9kph recovery=45.1kph prominence=45.1kph accepted
-t7 apex=4021m start=3863m end=4041m min=131.1kph entry=240.6kph exit=137.1kph drop=53.5kph recovery=30.3kph prominence=30.3kph accepted
-t8 apex=4246m start=4148m end=4277m min=123.2kph entry=123.2kph exit=131.4kph drop=48.4kph recovery=28.9kph prominence=28.9kph accepted
-t9 apex=5359m start=5156m end=5410m min=122.5kph entry=260.4kph exit=129.9kph drop=49.6kph recovery=21.2kph prominence=21.2kph accepted
+t1 apex=486m start=327m end=490m min=160.8kph entry=251.9kph exit=161.0kph drop=36.9kph recovery=16.3kph prominence=16.3kph accepted
+t2 apex=950m start=809m end=968m min=99.9kph entry=221.1kph exit=106.7kph drop=59.0kph recovery=40.9kph prominence=40.9kph accepted
+t3 apex=1110m start=1043m end=1162m min=104.0kph entry=145.7kph exit=104.0kph drop=41.8kph recovery=36.8kph prominence=36.8kph accepted
+t4 apex=1989m start=1805m end=1999m min=67.8kph entry=247.9kph exit=72.0kph drop=75.5kph recovery=62.5kph prominence=62.5kph accepted
+t5 apex=2773m start=2618m end=2797m min=82.0kph entry=241.6kph exit=92.8kph drop=84.2kph recovery=51.7kph prominence=51.7kph accepted
+t6 apex=3257m start=3128m end=3272m min=104.9kph entry=210.0kph exit=111.5kph drop=62.4kph recovery=40.0kph prominence=40.0kph accepted
+t7 apex=4012m start=3864m end=4042m min=136.5kph entry=241.4kph exit=141.7kph drop=51.6kph recovery=24.1kph prominence=24.1kph accepted
+t8 apex=4239m start=4152m end=4245m min=113.6kph entry=177.0kph exit=115.5kph drop=63.8kph recovery=33.0kph prominence=33.0kph accepted
+t9 apex=5350m start=5137m end=5434m min=132.3kph entry=262.0kph exit=143.6kph drop=33.0kph recovery=10.1kph prominence=10.1kph accepted
