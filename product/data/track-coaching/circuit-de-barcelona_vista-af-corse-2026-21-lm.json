@@ -1,0 +1,125 @@
+{
+  "schema_version": "1",
+  "track_id": "circuit-de-barcelona",
+  "layout_id": "lmu-default",
+  "reference_lap": {
+    "path": "product\\data\\reference-laps\\circuit-de-barcelona_vista-af-corse-2026-21-lm_time_01.43.901.parquet",
+    "car_id": "vista-af-corse-2026-21-lm",
+    "lap_time_s": 103.901,
+    "detection_method": "throttle_brake_v1"
+  },
+  "lap_length_m": 4653.8,
+  "corners": [
+    {
+      "id": "t1",
+      "name": "Turn 1 — Elf",
+      "s_start_m": 686.0,
+      "apex_s_m": 859.0,
+      "s_end_m": 867.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "Elf"
+    },
+    {
+      "id": "t2",
+      "name": "Turn 2",
+      "s_start_m": 901.0,
+      "apex_s_m": 945.0,
+      "s_end_m": 951.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "2"
+    },
+    {
+      "id": "t3",
+      "name": "Turn 3 — Renault",
+      "s_start_m": 1065.0,
+      "apex_s_m": 1163.0,
+      "s_end_m": 1170.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "Renault"
+    },
+    {
+      "id": "t4",
+      "name": "Turn 4 — Repsol",
+      "s_start_m": 1580.0,
+      "apex_s_m": 1731.0,
+      "s_end_m": 1809.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "Repsol"
+    },
+    {
+      "id": "t5",
+      "name": "Turn 5 — Seat",
+      "s_start_m": 2014.0,
+      "apex_s_m": 2131.0,
+      "s_end_m": 2153.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "Seat"
+    },
+    {
+      "id": "t6",
+      "name": "Turn 7",
+      "s_start_m": 2434.0,
+      "apex_s_m": 2564.0,
+      "s_end_m": 2570.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "7"
+    },
+    {
+      "id": "t7",
+      "name": "Turn 9 — Campsa",
+      "s_start_m": 2797.0,
+      "apex_s_m": 2921.0,
+      "s_end_m": 2934.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "Campsa"
+    },
+    {
+      "id": "t8",
+      "name": "Turn 10 — La Caixa",
+      "s_start_m": 3349.0,
+      "apex_s_m": 3514.0,
+      "s_end_m": 3538.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "La Caixa"
+    },
+    {
+      "id": "t9",
+      "name": "Turn 12",
+      "s_start_m": 3675.0,
+      "apex_s_m": 3790.0,
+      "s_end_m": 3841.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "Twelve"
+    },
+    {
+      "id": "t10",
+      "name": "Turn 13",
+      "s_start_m": 4015.0,
+      "apex_s_m": 4067.0,
+      "s_end_m": 4129.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "Thirteen"
+    },
+    {
+      "id": "t11",
+      "name": "Turn 14",
+      "s_start_m": 4228.0,
+      "apex_s_m": 4385.0,
+      "s_end_m": 4388.0,
+      "apex_side": "right",
+      "apex_side_source": "default_cli_option",
+      "short_name": "Fourteen"
+    }
+  ],
+  "straight_zones": []
+}
