@@ -60,10 +60,14 @@ explicitly requested; it is not required before committing. See step 3 in
 Long or interrupted recording sessions produce many `.part0.parquet`, `.part1.parquet`, … shard files instead of a single `.parquet`. The extraction scripts require a single merged file. Merge first:
 
 ```python
-import pyarrow.parquet as pq, pyarrow as pa, glob, os
+import pyarrow.parquet as pq, pyarrow as pa, glob, os, re
 
 slug = "lusail-international-circuit"  # or any session slug
-parts = sorted(glob.glob(f"sessions/session_*{slug}*.part*.parquet"))
+# Shards are named .part0 … .part53 (unpadded): sort NUMERICALLY, or part10
+# lands before part2 and the laps that straddle a shard boundary get shredded
+# (bug 37 — it invented an 81.749 s lap in a session whose best was 83.889 s).
+parts = sorted(glob.glob(f"sessions/session_*{slug}*.part*.parquet"),
+               key=lambda p: int(re.search(r"\.part(\d+)\.parquet$", p).group(1)))
 merged = pa.concat_tables([pq.read_table(p) for p in parts])
 os.makedirs("dev/sessions", exist_ok=True)
 pq.write_table(merged, f"dev/sessions/{slug}_merged.parquet")

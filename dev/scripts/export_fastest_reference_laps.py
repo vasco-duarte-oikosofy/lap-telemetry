@@ -39,6 +39,7 @@ MIN_LAP_TIME_S = 60.0
 MIN_LAP_POINTS = 100
 
 TIME_SUFFIX_RE = re.compile(r"_time_(\d+)\.(\d+)\.(\d+)\.parquet$")
+PART_SUFFIX_RE = re.compile(r"\.part(\d+)$")
 
 
 def format_lap_time(seconds: float) -> str:
@@ -183,11 +184,26 @@ mLastLapTime (which lags a lap on some tracks) and over max(lap_time_s)
     ]
 
 
+def natural_key(path: Path) -> tuple[str, int]:
+    """Sort key for recordings: shard numbers compare numerically.
+
+    The recorder names shards ``.part0`` … ``.part53`` — unpadded — so a plain
+    ``sorted()`` puts ``part10`` before ``part2``. Concatenating shards in that
+    order interleaves the laps that straddle a shard boundary and fabricates lap
+    times (the 2026-11-28 Laguna Seca practice "found" an 81.749 s lap where the
+    real best complete lap was 83.889 s).
+    """
+    match = PART_SUFFIX_RE.search(path.stem)
+    if match is None:
+        return (path.stem, 0)
+    return (PART_SUFFIX_RE.sub("", path.stem), int(match.group(1)))
+
+
 def collect_session_files(targets: list[Path]) -> list[Path]:
     files: list[Path] = []
     for t in targets:
         if t.is_dir():
-            files.extend(sorted(t.glob("session_*.parquet")))
+            files.extend(sorted(t.glob("session_*.parquet"), key=natural_key))
         elif t.is_file():
             files.append(t)
         else:

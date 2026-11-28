@@ -111,10 +111,21 @@ def explicit_recording(files: list[Path]) -> dict:
     return recording(SHARD_RE.sub("", files[0].stem), files)
 
 
+def shard_key(root: Path):
+    """Sort key for `.partN` shards, from the guarded exporter (one rule, one place).
+
+    The recorder writes unpadded `.part0` … `.part53`, and a plain `sorted()`
+    puts `part10` before `part2`, shredding the laps that straddle a shard
+    boundary.
+    """
+    return load_guarded_export(root).natural_key
+
+
 def collect_sessions(sessions_dir: Path) -> list[dict]:
     """Every recording in the directory; `.partN` shards of one stay together."""
     groups: dict[str, list[Path]] = {}
-    for path in sorted(sessions_dir.glob("session_*.parquet")):
+    key = shard_key(repo_root())
+    for path in sorted(sessions_dir.glob("session_*.parquet"), key=key):
         if SNAP_RE.search(path.stem):
             continue  # per-lap snapshots are not sessions
         groups.setdefault(SHARD_RE.sub("", path.stem), []).append(path)

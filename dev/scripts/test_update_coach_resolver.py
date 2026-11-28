@@ -68,7 +68,7 @@ def lap_table(laps: list[tuple[int, float]]) -> pa.Table:
 
 
 def write_session(directory: Path, stem: str, laps, track: str, vehicle: str,
-                  started: datetime, shards: int = 1) -> None:
+                  started: datetime, shards: int = 1, shard_width: int = 2) -> None:
     if shards == 1:
         pq.write_table(lap_table(laps), directory / f'{stem}.parquet')
     else:
@@ -76,7 +76,20 @@ def write_session(directory: Path, stem: str, laps, track: str, vehicle: str,
         for index in range(shards):
             chunk = laps[index * per_shard:(index + 1) * per_shard]
             if chunk:
-                pq.write_table(lap_table(chunk), directory / f'{stem}.part{index + 1:02d}.parquet')
+                number = f'{index + 1:0{shard_width}d}' if shard_width else str(index + 1)
+                pq.write_table(lap_table(chunk), directory / f'{stem}.part{number}.parquet')
+    stamp = started.strftime('%Y-%m-%dT%H:%M:%SZ')
+    sidecar = {'schema_version': '2', 'track': track, 'vehicle_name': vehicle,
+               'session_type_label': 'practice', 'started_utc': stamp, 'ended_utc': stamp}
+    (directory / f'{stem}.json').write_text(json.dumps(sidecar), encoding='utf-8')
+
+
+def write_sliced_session(directory: Path, stem: str, laps, track: str, vehicle: str,
+                         started: datetime, slice_rows: int) -> None:
+    """Write one recording as unpadded `.partN` shards sliced across lap ends."""
+    table = lap_table(laps)
+    for index, start in enumerate(range(0, table.num_rows, slice_rows)):
+        pq.write_table(table.slice(start, slice_rows), directory / f'{stem}.part{index + 1}.parquet')
     stamp = started.strftime('%Y-%m-%dT%H:%M:%SZ')
     sidecar = {'schema_version': '2', 'track': track, 'vehicle_name': vehicle,
                'session_type_label': 'practice', 'started_utc': stamp, 'ended_utc': stamp}
@@ -239,6 +252,34 @@ with tempfile.TemporaryDirectory() as tmp:
        f'faster lap with fewer rows survives the partial-lap guard -> {times}')
     ok(108.0 not in times,
        f'truncated lap with a plausible duration is rejected -> {times}')
+
+    # 9. Shard order is numeric, not lexicographic. The recorder writes
+    #    `.part0` ... `.part53` unpadded, so a plain sorted() puts `part10`
+    #    before `part2` and the concatenated table interleaves laps. Read that
+    #    way, the 2026-11-28 Laguna Seca practice "found" an 81.749 s lap in a
+    #    session whose real best complete lap was 83.889 s: three seconds of
+    #    fiction that would have replaced a good reference lap on disk.
+    ordered = base / 'ordered'
+    ordered.mkdir()
+    ordered_refs = base / 'ordered-refs'
+    ordered_refs.mkdir()
+    sharded = 'session_20261128T112031Z_circuit-de-barcelona_lmu_practice'
+    # Shards cut mid-lap, exactly like the recorder: the boundaries fall inside
+    # laps, so a wrong order does not merely reorder laps, it shreds them.
+    write_sliced_session(ordered, sharded, [(n, 100.0 - n) for n in range(1, 13)],
+                         BARCELONA, GINETTA, NOW, slice_rows=150)
+    code_ord, out_ord, json_ord = run('--sessions-dir', str(ordered), '--car', 'Ginetta',
+                                     '--refs-dir', str(ordered_refs), '--json')
+    ok(json_ord and json_ord['fastest']['lap'] == 12
+       and abs(json_ord['fastest']['time_s'] - 88.0) < 0.01,
+       f'12 unpadded shards keep lap order → {json_ord and json_ord["fastest"]}')
+    listed = [f.name for f in _exporter.collect_session_files([ordered])]
+    expected = sorted((f.name for f in ordered.glob('*.part*.parquet')),
+                      key=lambda name: int(name.rsplit('.part', 1)[1].split('.')[0]))
+    ok(listed == expected and len(listed) > 9,
+       f'exporter lists {len(listed)} shards numerically → {listed[:3]}')
+    ok(json_ord and json_ord['fastest']['lap'] == 12,
+       f'shards cut mid-lap do not fabricate a winner → {json_ord and json_ord["fastest"]}')
 
 print(f'\n  {passed}/{passed + failed} assertions passed')
 sys.exit(1 if failed else 0)
