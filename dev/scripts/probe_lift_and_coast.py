@@ -82,6 +82,21 @@ def pattern_text(indexes, glyphs):
     return "".join(glyphs.get(index, "?") for index in indexes)
 
 
+def read_vehicle(shared):
+    """Which car publishes this channel matters: it is not every car/class."""
+    from pyLMUSharedMemory import lmu_enum
+
+    index = shared.LMUData.telemetry.playerVehicleIdx
+    vehicle = shared.LMUData.telemetry.telemInfo[index]
+    scoring = shared.LMUData.scoring.vehScoringInfo[index]
+    try:
+        vehicle_class = lmu_enum.LMUVehicleClass(vehicle.mVehicleClass).name
+    except ValueError:
+        vehicle_class = str(vehicle.mVehicleClass)
+    return (vehicle.mVehicleModel.decode("utf-8", "replace"), vehicle_class,
+            scoring.mDriverName.decode("utf-8", "replace"))
+
+
 def read_player(shared):
     """Plain values only.
 
@@ -135,6 +150,10 @@ def main() -> int:
                   "(Settings -> Gameplay -> Enable Plugins)?")
             return 1
 
+    if shared is not None:
+        model, vehicle_class, driver = read_vehicle(shared)
+        print(f"Car: {model} ({vehicle_class}), driver {driver}")
+
     print(SEPARATOR)
     print(f"Watching mLiftAndCoastProgress for {args.seconds:.0f}s at {args.hz:.0f} Hz")
     print(f"Bar: {bar.led_count} LEDs, lift and coast reserved = #{first}-#{first + span - 1}"
@@ -142,7 +161,9 @@ def main() -> int:
     print(SEPARATOR)
 
     interval = 1.0 / max(args.hz, 1.0)
-    deadline = time.monotonic() + args.seconds
+    start = time.monotonic()
+    deadline = start + args.seconds
+    buckets = [0] * 5  # 0, 1-63, 64-127, 128-191, 192-255
     frames = lit_frames = 0
     highest = 0
     steps = set()
@@ -170,6 +191,7 @@ def main() -> int:
 
             frames += 1
             highest = max(highest, raw)
+            buckets[0 if raw == 0 else min(4, 1 + (raw - 1) // 63)] += 1
             lit_frames += raw > 0
             if any(brush >= 3 for brush in indexes):
                 telltale_frames += 1
@@ -180,7 +202,9 @@ def main() -> int:
             now = time.monotonic()
             if state != last_state or now - last_print >= 2.0:
                 last_state, last_print = state, now
-                print(f"  raw {raw:3d}/255  lico {bar.lico:0.2f}  "
+                elapsed = now - start
+                print(f"  t+{int(elapsed // 60)}:{int(elapsed % 60):02d}  "
+                      f"raw {raw:3d}/255  lico {bar.lico:0.2f}  "
                       f"middle {pattern_text(reserved, glyphs)}  "
                       f"bar {pattern_text(indexes, glyphs)}  "
                       f"fuel {fuel:5.1f}L  VE {virtual_energy:0.3f}")
@@ -198,6 +222,9 @@ def main() -> int:
     print(SEPARATOR)
     print(f"frames {frames}  with demand {lit_frames}  telltale outside {telltale_frames}"
           f"  highest raw {highest}  middle steps seen {sorted(steps) or 'none'}")
+    print("raw spread: " + " | ".join(
+        f"{label} {count}"
+        for label, count in zip(("0", "1-63", "64-127", "128-191", "192-255"), buckets)))
     if highest <= 0:
         print("RESULT: INCONCLUSIVE — the game never asked for lift and coast.")
         print("  Set a fuel/NRG target below what the stint needs, then drive a lap.")
