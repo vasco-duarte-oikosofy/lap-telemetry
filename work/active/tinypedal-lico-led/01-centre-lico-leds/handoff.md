@@ -55,11 +55,34 @@ npm run build                                                                   
 Not run, per `AGENTS.md` TinyPedal-only rule: lap-telemetry feature suites, the
 full `--pw` suite, and the unrelated Playwright checks.
 
+## Real-input check (run this in the car)
+
+`dev/scripts/probe_lift_and_coast.py` answers the one question the pixmap test
+cannot: is the game feeding `mLiftAndCoastProgress` while *you* drive? It reads
+LMU shared memory through TinyPedal's own library, loads a real preset, and asks
+the widget's own `led_brush_indexes()` / `telltale_brush()` what the bar would
+paint — no second copy of the rule lives in the probe.
+
+```bash
+# from the lap-telemetry root, with LMU running and the car on track
+../tinypedal/.venv/Scripts/python.exe dev/scripts/probe_lift_and_coast.py --seconds 90
+# no game needed, checks the report itself:
+../tinypedal/.venv/Scripts/python.exe dev/scripts/probe_lift_and_coast.py --simulate
+```
+
+Per state change it prints `raw 210/255  lico 0.82  middle !!!  bar ooo!!!oooo`
+(`o` off, `*` lift and coast, `!` critical, `#` telltale), and ends with
+`RESULT: PASS` (demand reached the widget), `INCONCLUSIVE` (the game never asked —
+exit 2) or `FAIL` (demand arrived but the middle LEDs did not follow). It needs a
+saving stint to be meaningful: set a fuel/NRG target below what the stint burns at
+your normal pace. Verified paths: shared memory read (LMU running, byte 0 →
+INCONCLUSIVE, exit 2) and `--simulate` (PASS, exit 0).
+
 ## Deferred / open
 
-- **Live confirmation is the user's**: eyeball the widget in LMU during a stint
-  that actually asks for saving (a fuel/NRG target below natural consumption).
-  Until then the behaviour is proven only against a grabbed pixmap.
+- **Live confirmation is the user's**: run the probe above during a saving stint,
+  then eyeball the widget next to it. Until then the behaviour is proven against
+  a grabbed pixmap and against `--simulate`, not against a real demand.
 - **Lift and coast now has 3 steps, not 10.** That is the point of the slice, but
   if it turns out too coarse in the car, the fix is a separate widget instance or
   a configurable reserved count — a new slice, not a hotfix. TinyPedal widgets are
