@@ -38,6 +38,8 @@ const SHIPPED = [
     map: 'Circuit of the Americas', turns: 14 },
   { slice: '11-sebring-placement', slug: 'sebring-international-raceway',
     map: 'Sebring International Raceway', turns: 10 },
+  { slice: '12-laguna-seca-placement', slug: 'weathertech-raceway-laguna-seca',
+    map: 'WeatherTech Raceway Laguna Seca', turns: 12 },
 ];
 const presets = JSON.parse(fs.readFileSync(path.join(ROOT, 'dev/tools/turn-label-presets.json'), 'utf8'));
 

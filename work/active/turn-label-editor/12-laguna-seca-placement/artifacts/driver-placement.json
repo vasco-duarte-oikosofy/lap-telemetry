@@ -1,0 +1,61 @@
+{
+  "tool": "turn-label-editor",
+  "version": 3,
+  "track": "weathertech-raceway-laguna-seca",
+  "track_name": "WeatherTech Raceway Laguna Seca",
+  "layout": "default",
+  "lap_length_m": 3552.1,
+  "display_orientation": 0,
+  "label_text": "number-name",
+  "font_px": 13,
+  "labels": {
+    "t1": {
+      "dx_m": -74,
+      "dy_m": 14.2
+    },
+    "andretti": {
+      "dx_m": -19.8,
+      "dy_m": -82.4
+    },
+    "t3": {
+      "dx_m": 54,
+      "dy_m": 69.6
+    },
+    "t4": {
+      "dx_m": 38.7,
+      "dy_m": 20
+    },
+    "t5": {
+      "dx_m": -82.5,
+      "dy_m": -31
+    },
+    "t6": {
+      "dx_m": 36.3,
+      "dy_m": -60.9
+    },
+    "t7": {
+      "dx_m": 37.4,
+      "dy_m": -1.4
+    },
+    "t8": {
+      "dx_m": -105.9,
+      "dy_m": -43.1
+    },
+    "t8a": {
+      "dx_m": 88.4,
+      "dy_m": 49
+    },
+    "rainey": {
+      "dx_m": 18.7,
+      "dy_m": 36.2
+    },
+    "t10": {
+      "dx_m": -7.9,
+      "dy_m": -40.9
+    },
+    "t11": {
+      "dx_m": 94.6,
+      "dy_m": -9.6
+    }
+  }
+}
