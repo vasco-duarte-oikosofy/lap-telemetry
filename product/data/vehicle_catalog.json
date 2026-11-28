@@ -78,6 +78,12 @@
     "car_class": "LMGT3",
     "slug": "ferrari-296-gt3"
   },
+  "AF Corse #21:LM": {
+    "brand": "Ferrari",
+    "model": "488 GTE Evo",
+    "car_class": "LMGTE",
+    "slug": "ferrari-488-gte-evo"
+  },
   "Ferrari AF Corse 2026 #50:LM": {
     "brand": "Ferrari",
     "model": "499P",
