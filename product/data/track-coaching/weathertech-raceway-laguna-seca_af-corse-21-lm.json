@@ -1,0 +1,105 @@
+{
+  "schema_version": "1",
+  "track_id": "weathertech-raceway-laguna-seca",
+  "layout_id": "lmu-default",
+  "reference_lap": {
+    "path": "product\\data\\reference-laps\\weathertech-raceway-laguna-seca_af-corse-21-lm_time_01.24.825.parquet",
+    "car_id": "af-corse-21-lm",
+    "lap_time_s": 84.825,
+    "detection_method": "throttle_brake_v1"
+  },
+  "lap_length_m": 3597.0,
+  "corners": [
+    {
+      "id": "andretti",
+      "name": "Andretti Hairpin",
+      "short_name": "Andretti",
+      "s_start_m": 313.0,
+      "apex_s_m": 486.0,
+      "s_end_m": 578.0,
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t3",
+      "name": "Turn 3",
+      "short_name": "3",
+      "s_start_m": 691.0,
+      "apex_s_m": 794.0,
+      "s_end_m": 808.0,
+      "apex_side": "right",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t4",
+      "name": "Turn 4",
+      "short_name": "4",
+      "s_start_m": 967.0,
+      "apex_s_m": 1059.0,
+      "s_end_m": 1063.0,
+      "apex_side": "right",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t5",
+      "name": "Turn 5",
+      "short_name": "5",
+      "s_start_m": 1389.0,
+      "apex_s_m": 1544.0,
+      "s_end_m": 1569.0,
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t6",
+      "name": "Turn 6",
+      "short_name": "6",
+      "s_start_m": 1846.0,
+      "apex_s_m": 1954.0,
+      "s_end_m": 1956.0,
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t8",
+      "name": "Corkscrew (Turns 8 and 8A)",
+      "short_name": "Corkscrew",
+      "s_start_m": 2301.0,
+      "apex_s_m": 2474.0,
+      "s_end_m": 2507.0,
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "rainey",
+      "name": "Rainey Curve (Turn 9)",
+      "short_name": "Rainey",
+      "s_start_m": 2630.0,
+      "apex_s_m": 2728.0,
+      "s_end_m": 2732.0,
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t10",
+      "name": "Turn 10",
+      "short_name": "Ten",
+      "s_start_m": 2887.0,
+      "apex_s_m": 3002.0,
+      "s_end_m": 3007.0,
+      "apex_side": "right",
+      "apex_side_source": "manual"
+    },
+    {
+      "id": "t11",
+      "name": "Turn 11",
+      "short_name": "Eleven",
+      "s_start_m": 3168.0,
+      "apex_s_m": 3279.0,
+      "s_end_m": 3293.0,
+      "apex_side": "left",
+      "apex_side_source": "manual"
+    }
+  ],
+  "straight_zones": []
+}
