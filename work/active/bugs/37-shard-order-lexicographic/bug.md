@@ -47,3 +47,8 @@ sorts numerically.
 `dev/scripts/test_update_coach_resolver.py` case 9: a recording written as
 shards **sliced mid-lap** must keep its lap order. Before the fix it reported a
 69.633 s lap in a session whose true best was 88.0 s.
+## Status
+
+✅ Fixed in `dc9758b` (regression test green in the `update-coach` suite).
+Folder moves to `work/completed/bugs/` only after the user confirms a live run
+against the fixed gate.
