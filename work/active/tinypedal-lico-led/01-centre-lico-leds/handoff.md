@@ -78,11 +78,35 @@ saving stint to be meaningful: set a fuel/NRG target below what the stint burns 
 your normal pace. Verified paths: shared memory read (LMU running, byte 0 →
 INCONCLUSIVE, exit 2) and `--simulate` (PASS, exit 0).
 
+## Real-input result — the channel is silent (2026-11-28)
+
+Ran the probe live in two underfueled stints, with the widget confirmed rendering
+by eye (telltales work):
+
+| Run | Car | Samples | Demand frames | Highest raw | Telltale samples |
+|---|---|---|---|---|---|
+| 12.8 min, 5 Hz | Ferrari 296 LMGT3 (GT3) | 3839 | **0** | 0 | 191 |
+| 7 min, 5 Hz | Ferrari 499P (Hypercar) | 271 | **0** | 0 | 43 |
+| 3 min, 20 Hz | Ferrari 499P (Hypercar) | 259 | **0** | 0 | 93 |
+
+Both stints ended with the car almost dry (0.4 L fuel, 0.5 % VE) and green-flag,
+and `mLiftAndCoastProgress` never left 0 — not one frame, at 5 or 20 Hz, so this
+is not a short pulse being aliased. The game's own REST API at the same moment
+reported an empty pit plan (`pitRecommendations` all 0), which is the only
+remaining candidate trigger: LMU may need a deliberate short fuel/VE target in
+the pit menu before it computes a saving demand at all.
+
+Conclusion for the widget: the middle LEDs are **correct and undriven**. The slice
+fixed what the bar shows; the channel behind it is not populated in this build, so
+the widget cannot be a lift-and-coast aid. Do not re-open the layout to chase this.
+
 ## Deferred / open
 
-- **Live confirmation is the user's**: run the probe above during a saving stint,
-  then eyeball the widget next to it. Until then the behaviour is proven against
-  a grabbed pixmap and against `--simulate`, not against a real demand.
+- **Optional last experiment**: set the pit-menu/MFD VE and fuel deliberately short
+  (so the game itself computes a saving target) and re-run the probe. If the byte
+  is still 0, treat the channel as dead in this build and stop investing in it.
+- **Better use of the same question**: a saving indicator that works in every class
+  has to come from our own fuel/VE-per-lap data, not from this byte.
 - **Lift and coast now has 3 steps, not 10.** That is the point of the slice, but
   if it turns out too coarse in the car, the fix is a separate widget instance or
   a configurable reserved count — a new slice, not a hotfix. TinyPedal widgets are

@@ -35,6 +35,23 @@
   stayed at "telltales paint fewer LEDs" — no accidental reordering of
   lock > ABS > slip > TC.
 
+- **`mLiftAndCoastProgress` is dead in LMU (2026-11-28).** 3839 live samples in a
+  GT3 (Ferrari 296) and 530 in a Hypercar (Ferrari 499P), two underfueled stints
+  ending at 0.4 L fuel / 0.5 % VE, at 5 Hz and again at 20 Hz: the byte never left
+  0. The widget's middle LEDs were therefore correct and permanently dark. The
+  game's REST API showed an empty pit plan at the same moment, so the only
+  untested trigger is a deliberate short fuel/VE target in the pit menu. Everything
+  LMU has shipped about "lift and coast lights" is per-car dash hardware, which is
+  consistent with a channel that is not wired up as generic telemetry.
+
+- **Probe at one rate only and you learn nothing about aliasing.** The 5 Hz run
+  alone left "maybe it is a 100 ms pulse" open; the 20 Hz run closed it. For a
+  per-frame indicator, sample faster than the widget repaints before concluding.
+
+- **A probe must name the car.** "The byte is 0" and "this class never publishes the
+  byte" are indistinguishable without it; the first run's verdict was ambiguous
+  until the model/class were printed (`1577c60`).
+
 - **Cosmetic, not a bug:** the Windows console prints the `check()` detail
   separator `—` as `?` when capturing the sibling test's output without UTF-8
   mode; the wrapper passes `-X utf8`/`PYTHONUTF8=1`, which fixes it.

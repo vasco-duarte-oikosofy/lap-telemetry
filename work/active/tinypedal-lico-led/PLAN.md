@@ -26,7 +26,7 @@ outer LEDs carry the telltales, so both signals are visible at once.
 
 | Slice | Status | Vertical outcome |
 |---|---|---|
-| [`01-centre-lico-leds`](01-centre-lico-leds/prompt.md) | ✅ Done — TinyPedal `e82adfa0` + `a8741031`; lap-telemetry `ce80abc` | The three central LEDs show lift-and-coast progress only (`ceil(lico × 3)`, low then critical); wheel lock / ABS / wheel slip / TC paint the outer LEDs only, with the priority chain unchanged. Both signals visible in the same frame, no new settings. 26 sibling assertions sample the grabbed widget pixel by pixel; live LMU confirmation pending |
+| [`01-centre-lico-leds`](01-centre-lico-leds/prompt.md) | ✅ Done — TinyPedal `e82adfa0` + `a8741031`; lap-telemetry `ce80abc` | The three central LEDs show lift-and-coast progress only (`ceil(lico × 3)`, low then critical); wheel lock / ABS / wheel slip / TC paint the outer LEDs only, with the priority chain unchanged. Both signals visible in the same frame, no new settings. 26 sibling assertions sample the grabbed widget pixel by pixel. Live probe result: the game never writes `mLiftAndCoastProgress` (3839 samples GT3 + 530 Hypercar, 0 demand, down to 0.4 L / 0.5 % VE), so the middle LEDs are correct but undriven — see the slice's handoff |
 
 **TinyPedal-only work.** Per `AGENTS.md`, a TinyPedal update runs only TinyPedal
 tests: the mission's own wrapper plus sibling widget tests that touch the same
