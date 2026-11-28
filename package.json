@@ -13,6 +13,11 @@
     "validate": "node dev/scripts/validate-build.js"
   },
   "testFeatures": {
+    "tinypedal-lico-led": [
+      "dev/scripts/test_runner_self_test.js",
+      "dev/scripts/test_protocol_enforcement.js",
+      "dev/scripts/test_lico_led_layout.js"
+    ],
     "track-outline": [
       "dev/scripts/test_paul_ricard_1a.js",
       "dev/scripts/test_paul_ricard_1a_ui.js",
