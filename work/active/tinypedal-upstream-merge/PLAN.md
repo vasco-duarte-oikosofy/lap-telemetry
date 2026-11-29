@@ -37,7 +37,7 @@ lap-telemetry feature or full suites for this mission.
 | Slice | Status | Vertical outcome |
 |---|---|---|
 | [`01-assess-merge-v2.53`](01-assess-merge-v2.53/prompt.md) | ✅ Done — assessment only, no merge (`e7a49a6`) | Measured the upstream delta (351 commits, 235 files, +21,962/−11,720), the fork delta (33 commits, 45 files), ran a throwaway `git merge-tree` + trial merge, and recorded exactly what breaks: 3 textual conflicts and 5/5 turn-label test scripts failing on removed modules. Proposal: **merge is worth it, as one dedicated slice, before the next upstream restructure** |
-| `02-merge-v2.53` | 📋 Planned — blocked on the user accepting the proposal in `01/artifacts/proposal.md` | Upstream merged into the fork with the label feature re-integrated, all `tinypedal/tests/` scripts green, placements re-rendered and checked, fork docs (submodules, test layout) updated |
+| [`02-merge-v2.53`](02-merge-v2.53/prompt.md) | ✅ Done — sibling TinyPedal `87ac70c9` (merge) + `6b98f3d0` (tests) | Upstream `v2.53.0` merged, label feature re-integrated onto the sector-aware map path, fork docs updated. Test-first: 10/10 scripts green before the merge, 11/11 after; all 20 shipped placements render pixel-identically; 73/73 widgets construct from the driver's real preset |
 
 ---
 
