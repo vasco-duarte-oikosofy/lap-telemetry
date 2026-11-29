@@ -1,0 +1,437 @@
+﻿python : lap-telemetry: [coach] mode=lap top=1 utterance=template
+At line:1 char:1
++ python record_with_coach.py --coach-mode lap --coach-top 1 --fuel-cal ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (lap-telemetry: ...erance=template:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+lap-telemetry: recovering 287 orphaned shards -> session_20261102T174436Z_autodromo-jose-carlos-pace_lmu_race.parquet
+lap-telemetry: recovered  398081 rows, laps [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+lap-telemetry: waiting for active sim (LMU or rF2)...
+lap-telemetry: connected to lmu (Ctrl+C to stop)
+lap-telemetry: writing sessions to C:\Users\duart\lap-telemetry\sessions
+lap-telemetry: track=Daytona International Speedway Road Course vehicle=Vista AF Corse 2026 #21:LM
+lap-telemetry: lap boundary -> lap 0
+lap-telemetry: [coach] new lap: lap 0, track=Daytona International Speedway Road Course
+lap-telemetry: lap boundary -> lap 1
+lap-telemetry: [coach] lap completed: lap 0, track=Daytona International Speedway Road Course, frames=8275, 
+lap_time=279.20s
+lap-telemetry: [coach] new lap: lap 1, track=Daytona International Speedway Road Course
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 0 (track=Daytona International Speedway 
+Road Course): lap duration 279.2s is 257% of reference 108.8s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 2
+lap-telemetry: [coach] new lap: lap 2, track=Daytona International Speedway Road Course
+lap-telemetry: [coach] lap completed: lap 1, track=Daytona International Speedway Road Course, frames=5473, 
+lap_time=109.71s
+lap-telemetry: [coach] timing-from-parquet lap=1 parquet_read=594ms compare=594ms llm=0ms total=594ms
+lap-telemetry: [coach] utterance (enqueue +594ms): You lost three tenths at the apex of Horseshoe.
+lap-telemetry: [coach] speech-cpu utterance=1 status=ok cpu_s=8.703 wall_s=17.346 synthesis_cpu_s=8.562 
+synthesis_wall_s=14.237 scope=process text="You lost three tenths at the apex of Horseshoe."
+lap-telemetry: lap boundary -> lap 3
+lap-telemetry: [coach] new lap: lap 3, track=Daytona International Speedway Road Course
+lap-telemetry: [coach] lap completed: lap 2, track=Daytona International Speedway Road Course, frames=5335, 
+lap_time=108.18s
+lap-telemetry: [coach] timing-from-parquet lap=2 parquet_read=234ms compare=234ms llm=0ms total=234ms
+lap-telemetry: [coach] utterance (enqueue +234ms): You gained four tenths at the apex of Bus Stop 2. You lost just 
+over a tenth at the apex of 6. You carried five kilometres per hour less, and hit the apex three metres later.
+lap-telemetry: [coach] speech-cpu utterance=2 status=ok cpu_s=20.688 wall_s=30.569 synthesis_cpu_s=20.625 
+synthesis_wall_s=20.632 scope=process text="You gained four tenths at the apex of Bus Stop 2. You lost just over a 
+tenth at the apex of 6. You carried five kilometres per hour less, and hit the apex three metres later."
+lap-telemetry: lap boundary -> lap 4
+lap-telemetry: [coach] new lap: lap 4, track=Daytona International Speedway Road Course
+lap-telemetry: [coach] lap completed: lap 3, track=Daytona International Speedway Road Course, frames=10006, 
+lap_time=200.46s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 3 (track=Daytona International Speedway 
+Road Course): lap duration 200.5s is 184% of reference 108.8s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 5
+lap-telemetry: [coach] new lap: lap 5, track=Daytona International Speedway Road Course
+lap-telemetry: [coach] lap completed: lap 4, track=Daytona International Speedway Road Course, frames=609, 
+lap_time=12.18s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 4 (track=Daytona International Speedway 
+Road Course): lap ends at 471m ù head-partial or session-end (threshold 4587m)
+lap-telemetry: lap boundary -> lap 6
+lap-telemetry: [coach] new lap: lap 6, track=Daytona International Speedway Road Course
+lap-telemetry: [coach] lap completed: lap 5, track=Daytona International Speedway Road Course, frames=7687, 
+lap_time=154.01s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 5 (track=Daytona International Speedway 
+Road Course): lap duration 154.0s is 142% of reference 108.8s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 7
+lap-telemetry: [coach] new lap: lap 7, track=Daytona International Speedway Road Course
+lap-telemetry: [coach] lap completed: lap 6, track=Daytona International Speedway Road Course, frames=4272, 
+lap_time=85.52s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 6 (track=Daytona International Speedway 
+Road Course): lap ends at 3958m ù head-partial or session-end (threshold 4587m)
+lap-telemetry: session closed (idle) -> sessions\session_20261104T165626Z_daytona-international-speedway-road-course_lmu_practice.parquet
+lap-telemetry:                          sessions\session_20261104T165626Z_daytona-international-speedway-road-course_lmu_practice.json
+lap-telemetry: track=Daytona International Speedway Road Course vehicle=Vista AF Corse 2026 #21:LM
+lap-telemetry: lap boundary -> lap 0
+lap-telemetry: [coach] new lap: lap 0, track=Daytona International Speedway Road Course
+lap-telemetry: session closed (idle) -> sessions\session_20261104T171407Z_daytona-international-speedway-road-course_lmu_practice.parquet
+lap-telemetry:                          sessions\session_20261104T171407Z_daytona-international-speedway-road-course_lmu_practice.json
+lap-telemetry: track=Michelin Raceway Road Atlanta vehicle=DKR Engineering #4:ELMS25
+lap-telemetry: lap boundary -> lap 0
+lap-telemetry: [coach] new lap: lap 0, track=Michelin Raceway Road Atlanta
+lap-telemetry: lap boundary -> lap 1
+lap-telemetry: [coach] new lap: lap 1, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 0, track=Michelin Raceway Road Atlanta, frames=5779, lap_time=6307.60s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 0 (track=Michelin Raceway Road Atlanta): 
+lap duration 6307.6s is 8266% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 2
+lap-telemetry: [coach] new lap: lap 2, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 1, track=Michelin Raceway Road Atlanta, frames=4235, lap_time=84.72s
+lap-telemetry: [coach] timing-from-parquet lap=1 parquet_read=453ms compare=453ms llm=0ms total=453ms
+lap-telemetry: [coach] utterance (enqueue +453ms): You lost five seconds at the apex of 7.
+lap-telemetry: [coach] speech-cpu utterance=3 status=ok cpu_s=7.000 wall_s=9.822 synthesis_cpu_s=6.922 
+synthesis_wall_s=6.938 scope=process text="You lost five seconds at the apex of 7."
+lap-telemetry: lap boundary -> lap 3
+lap-telemetry: [coach] new lap: lap 3, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 2, track=Michelin Raceway Road Atlanta, frames=3962, lap_time=79.25s
+lap-telemetry: [coach] timing-from-parquet lap=2 parquet_read=203ms compare=203ms llm=0ms total=203ms
+lap-telemetry: [coach] utterance (enqueue +203ms): You lost six tenths at the apex of 7.
+lap-telemetry: [coach] speech-cpu utterance=4 status=ok cpu_s=6.562 wall_s=9.276 synthesis_cpu_s=6.500 
+synthesis_wall_s=6.511 scope=process text="You lost six tenths at the apex of 7."
+lap-telemetry: lap boundary -> lap 4
+lap-telemetry: [coach] new lap: lap 4, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 3, track=Michelin Raceway Road Atlanta, frames=3913, lap_time=78.22s
+lap-telemetry: [coach] timing-from-parquet lap=3 parquet_read=234ms compare=234ms llm=0ms total=234ms
+lap-telemetry: [coach] utterance (enqueue +234ms): You lost four tenths at the apex of 1.
+lap-telemetry: [coach] speech-cpu utterance=5 status=ok cpu_s=6.484 wall_s=9.278 synthesis_cpu_s=6.484 
+synthesis_wall_s=6.493 scope=process text="You lost four tenths at the apex of 1."
+lap-telemetry: lap boundary -> lap 5
+lap-telemetry: [coach] new lap: lap 5, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 4, track=Michelin Raceway Road Atlanta, frames=3969, lap_time=79.40s
+lap-telemetry: [coach] timing-from-parquet lap=4 parquet_read=218ms compare=218ms llm=0ms total=218ms
+lap-telemetry: [coach] utterance (enqueue +218ms): You lost one point 0 seconds at the apex of 3.
+lap-telemetry: [coach] speech-cpu utterance=6 status=ok cpu_s=8.125 wall_s=11.575 synthesis_cpu_s=8.078 
+synthesis_wall_s=8.139 scope=process text="You lost one point 0 seconds at the apex of 3."
+lap-telemetry: lap boundary -> lap 6
+lap-telemetry: [coach] new lap: lap 6, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 5, track=Michelin Raceway Road Atlanta, frames=3864, lap_time=77.42s
+lap-telemetry: [coach] timing-from-parquet lap=5 parquet_read=219ms compare=219ms llm=0ms total=219ms
+lap-telemetry: [coach] utterance (enqueue +219ms): You lost four tenths at the apex of 7.
+lap-telemetry: [coach] speech-cpu utterance=7 status=ok cpu_s=6.953 wall_s=9.875 synthesis_cpu_s=6.953 
+synthesis_wall_s=6.963 scope=process text="You lost four tenths at the apex of 7."
+lap-telemetry: lap boundary -> lap 7
+lap-telemetry: [coach] new lap: lap 7, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 6, track=Michelin Raceway Road Atlanta, frames=2324, lap_time=46.51s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 6 (track=Michelin Raceway Road Atlanta): 
+lap ends at 2139m ù head-partial or session-end (threshold 3266m)
+lap-telemetry: lap boundary -> lap 8
+lap-telemetry: [coach] new lap: lap 8, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 7, track=Michelin Raceway Road Atlanta, frames=5125, lap_time=102.64s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 7 (track=Michelin Raceway Road Atlanta): 
+lap duration 102.6s is 135% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 9
+lap-telemetry: [coach] new lap: lap 9, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 8, track=Michelin Raceway Road Atlanta, frames=3890, lap_time=78.11s
+lap-telemetry: [coach] timing-from-parquet lap=8 parquet_read=234ms compare=234ms llm=0ms total=234ms
+lap-telemetry: [coach] utterance (enqueue +234ms): You lost nine tenths at the apex of Eleven. You carried 22 
+kilometres per hour less.
+phonemizer: words count mismatch on 100.0% of the lines (1/1)
+lap-telemetry: [coach] speech-cpu utterance=8 status=ok cpu_s=12.172 wall_s=17.387 synthesis_cpu_s=12.078 
+synthesis_wall_s=12.120 scope=process text="You lost nine tenths at the apex of Eleven. You carried 22 kilometres per 
+hour less."
+lap-telemetry: lap boundary -> lap 10
+lap-telemetry: [coach] new lap: lap 10, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 9, track=Michelin Raceway Road Atlanta, frames=4581, lap_time=91.80s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 9 (track=Michelin Raceway Road Atlanta): 
+lap duration 91.8s is 120% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 11
+lap-telemetry: [coach] new lap: lap 11, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 10, track=Michelin Raceway Road Atlanta, frames=988, lap_time=19.69s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 10 (track=Michelin Raceway Road Atlanta): 
+lap ends at 854m ù head-partial or session-end (threshold 3266m)
+lap-telemetry: lap boundary -> lap 12
+lap-telemetry: [coach] new lap: lap 12, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 11, track=Michelin Raceway Road Atlanta, frames=5281, lap_time=105.71s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 11 (track=Michelin Raceway Road Atlanta): 
+lap duration 105.7s is 139% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 13
+lap-telemetry: [coach] new lap: lap 13, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 12, track=Michelin Raceway Road Atlanta, frames=3960, lap_time=79.46s
+lap-telemetry: [coach] timing-from-parquet lap=12 parquet_read=219ms compare=219ms llm=0ms total=219ms
+lap-telemetry: [coach] utterance (enqueue +219ms): You lost seven tenths at the apex of Esses. You carried 13 
+kilometres per hour less.
+lap-telemetry: [coach] speech-cpu utterance=9 status=ok cpu_s=12.516 wall_s=17.672 synthesis_cpu_s=12.438 
+synthesis_wall_s=12.447 scope=process text="You lost seven tenths at the apex of Esses. You carried 13 kilometres per 
+hour less."
+lap-telemetry: session closed (idle) -> sessions\session_20261104T172426Z_michelin-raceway-road-atlanta_lmu_practice.parquet
+lap-telemetry:                          sessions\session_20261104T172426Z_michelin-raceway-road-atlanta_lmu_practice.json
+lap-telemetry: track=Michelin Raceway Road Atlanta vehicle=DKR Engineering #4:ELMS25
+lap-telemetry: lap boundary -> lap 0
+lap-telemetry: [coach] new lap: lap 0, track=Michelin Raceway Road Atlanta
+lap-telemetry: lap boundary -> lap 1
+lap-telemetry: [coach] new lap: lap 1, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 0, track=Michelin Raceway Road Atlanta, frames=5429, lap_time=3917.60s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 0 (track=Michelin Raceway Road Atlanta): 
+lap duration 3917.6s is 5134% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 2
+lap-telemetry: [coach] new lap: lap 2, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 1, track=Michelin Raceway Road Atlanta, frames=3956, lap_time=79.23s
+lap-telemetry: [coach] timing-from-parquet lap=1 parquet_read=235ms compare=235ms llm=0ms total=235ms
+lap-telemetry: [coach] utterance (enqueue +235ms): You lost half a second at the apex of Esses. You carried 14 
+kilometres per hour less.
+lap-telemetry: [coach] speech-cpu utterance=10 status=ok cpu_s=11.750 wall_s=16.913 synthesis_cpu_s=11.672 
+synthesis_wall_s=11.712 scope=process text="You lost half a second at the apex of Esses. You carried 14 kilometres per 
+hour less."
+lap-telemetry: lap boundary -> lap 3
+lap-telemetry: [coach] new lap: lap 3, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 2, track=Michelin Raceway Road Atlanta, frames=3853, lap_time=77.19s
+lap-telemetry: [coach] timing-from-parquet lap=2 parquet_read=218ms compare=218ms llm=0ms total=218ms
+lap-telemetry: [coach] utterance (enqueue +218ms): You lost two tenths at the apex of 1.
+lap-telemetry: [coach] speech-cpu utterance=11 status=ok cpu_s=6.125 wall_s=8.706 synthesis_cpu_s=6.062 
+synthesis_wall_s=6.074 scope=process text="You lost two tenths at the apex of 1."
+lap-telemetry: lap boundary -> lap 4
+lap-telemetry: [coach] new lap: lap 4, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 3, track=Michelin Raceway Road Atlanta, frames=3889, lap_time=77.97s
+lap-telemetry: [coach] timing-from-parquet lap=3 parquet_read=218ms compare=218ms llm=0ms total=218ms
+lap-telemetry: [coach] utterance (enqueue +218ms): You lost six tenths at the apex of Esses. You carried ten 
+kilometres per hour less.
+lap-telemetry: [coach] speech-cpu utterance=12 status=ok cpu_s=10.766 wall_s=15.623 synthesis_cpu_s=10.734 
+synthesis_wall_s=10.763 scope=process text="You lost six tenths at the apex of Esses. You carried ten kilometres per 
+hour less."
+lap-telemetry: lap boundary -> lap 5
+lap-telemetry: [coach] new lap: lap 5, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 4, track=Michelin Raceway Road Atlanta, frames=4380, lap_time=87.76s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 4 (track=Michelin Raceway Road Atlanta): 
+lap duration 87.8s is 115% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 6
+lap-telemetry: [coach] new lap: lap 6, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 5, track=Michelin Raceway Road Atlanta, frames=3368, lap_time=67.34s
+lap-telemetry: [coach] timing-from-parquet lap=5 parquet_read=172ms compare=172ms llm=0ms total=172ms
+lap-telemetry: [coach] utterance (enqueue +172ms): You gained five seconds at the apex of Twelve. You carried 188 
+kilometres per hour more. You lost six tenths at the apex of 5. You carried 15 kilometres per hour less, and hit the 
+apex 19 metres later.
+phonemizer: words count mismatch on 100.0% of the lines (1/1)
+lap-telemetry: [coach] speech-cpu utterance=13 status=ok cpu_s=21.031 wall_s=33.257 synthesis_cpu_s=20.938 
+synthesis_wall_s=21.150 scope=process text="You gained five seconds at the apex of Twelve. You carried 188 kilometres 
+per hour more. You lost six tenths at the apex of 5. You carried 15 kilometres per hour less, and hit the apex 19 
+metres later."
+lap-telemetry: session closed (idle) -> sessions\session_20261104T174334Z_michelin-raceway-road-atlanta_lmu_practice.parquet
+lap-telemetry:                          sessions\session_20261104T174334Z_michelin-raceway-road-atlanta_lmu_practice.json
+lap-telemetry: track=Michelin Raceway Road Atlanta vehicle=DKR Engineering #4:ELMS25
+lap-telemetry: lap boundary -> lap 0
+lap-telemetry: [coach] new lap: lap 0, track=Michelin Raceway Road Atlanta
+lap-telemetry: lap boundary -> lap 1
+lap-telemetry: [coach] new lap: lap 1, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 0, track=Michelin Raceway Road Atlanta, frames=9434, lap_time=215.00s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 0 (track=Michelin Raceway Road Atlanta): 
+lap duration 215.0s is 282% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 2
+lap-telemetry: [coach] new lap: lap 2, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 1, track=Michelin Raceway Road Atlanta, frames=4456, lap_time=89.22s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 1 (track=Michelin Raceway Road Atlanta): 
+lap duration 89.2s is 117% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 3
+lap-telemetry: [coach] new lap: lap 3, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 2, track=Michelin Raceway Road Atlanta, frames=3932, lap_time=78.72s
+lap-telemetry: [coach] timing-from-parquet lap=2 parquet_read=266ms compare=266ms llm=0ms total=266ms
+lap-telemetry: [coach] utterance (enqueue +266ms): You lost six tenths at the apex of Esses. You carried 17 kilometres 
+per hour less.
+lap-telemetry: [coach] speech-cpu utterance=14 status=ok cpu_s=11.859 wall_s=17.015 synthesis_cpu_s=11.781 
+synthesis_wall_s=11.807 scope=process text="You lost six tenths at the apex of Esses. You carried 17 kilometres per 
+hour less."
+lap-telemetry: lap boundary -> lap 4
+lap-telemetry: [coach] new lap: lap 4, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 3, track=Michelin Raceway Road Atlanta, frames=3914, lap_time=78.42s
+lap-telemetry: [coach] timing-from-parquet lap=3 parquet_read=453ms compare=453ms llm=0ms total=453ms
+lap-telemetry: [coach] utterance (enqueue +453ms): You lost four tenths at the apex of Esses. You carried 12 
+kilometres per hour less.
+lap-telemetry: lap boundary -> lap 5
+lap-telemetry: [coach] new lap: lap 5, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 4, track=Michelin Raceway Road Atlanta, frames=768, lap_time=15.54s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 4 (track=Michelin Raceway Road Atlanta): 
+lap ends at 639m ù head-partial or session-end (threshold 3266m)
+lap-telemetry: [coach] speech-cpu utterance=15 status=ok cpu_s=11.312 wall_s=16.120 synthesis_cpu_s=11.141 
+synthesis_wall_s=11.148 scope=process text="You lost four tenths at the apex of Esses. You carried 12 kilometres per 
+hour less."
+lap-telemetry: lap boundary -> lap 6
+lap-telemetry: [coach] new lap: lap 6, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 5, track=Michelin Raceway Road Atlanta, frames=4222, lap_time=84.64s
+lap-telemetry: [coach] timing-from-parquet lap=5 parquet_read=219ms compare=219ms llm=0ms total=219ms
+lap-telemetry: [coach] utterance (enqueue +219ms): You lost seven seconds at the apex of 1.
+lap-telemetry: [coach] speech-cpu utterance=16 status=ok cpu_s=6.891 wall_s=9.833 synthesis_cpu_s=6.859 
+synthesis_wall_s=6.859 scope=process text="You lost seven seconds at the apex of 1."
+lap-telemetry: lap boundary -> lap 7
+lap-telemetry: [coach] new lap: lap 7, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 6, track=Michelin Raceway Road Atlanta, frames=3859, lap_time=77.34s
+lap-telemetry: [coach] timing-from-parquet lap=6 parquet_read=234ms compare=234ms llm=0ms total=234ms
+lap-telemetry: [coach] utterance (enqueue +234ms): You lost three tenths at the apex of 7.
+lap-telemetry: [coach] speech-cpu utterance=17 status=ok cpu_s=6.562 wall_s=9.346 synthesis_cpu_s=6.516 
+synthesis_wall_s=6.511 scope=process text="You lost three tenths at the apex of 7."
+lap-telemetry: lap boundary -> lap 8
+lap-telemetry: [coach] new lap: lap 8, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 7, track=Michelin Raceway Road Atlanta, frames=3604, lap_time=71.72s
+lap-telemetry: [coach] timing-from-parquet lap=7 parquet_read=203ms compare=203ms llm=0ms total=203ms
+lap-telemetry: [coach] utterance (enqueue +203ms): You gained five seconds at the apex of Twelve. You carried 51 
+kilometres per hour more. You lost one point four seconds at the apex of Ten B. You carried 22 kilometres per hour 
+less, and hit the apex 72 metres later.
+phonemizer: words count mismatch on 300.0% of the lines (3/1)
+lap-telemetry: session closed (sim restart detected) -> sessions\session_20261104T175306Z_michelin-raceway-road-atlanta_lmu_quali.parquet
+lap-telemetry:                          sessions\session_20261104T175306Z_michelin-raceway-road-atlanta_lmu_quali.json
+lap-telemetry: track=Michelin Raceway Road Atlanta vehicle=DKR Engineering #4:ELMS25
+lap-telemetry: lap boundary -> lap 0
+lap-telemetry: [coach] new lap: lap 0, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] speech-cpu utterance=18 status=ok cpu_s=25.688 wall_s=37.852 synthesis_cpu_s=25.547 
+synthesis_wall_s=25.302 scope=process text="You gained five seconds at the apex of Twelve. You carried 51 kilometres 
+per hour more. You lost one point four seconds at the apex of Ten B. You carried 22 kilometres per hour less, and hit 
+the apex 72 metres later."
+lap-telemetry: lap boundary -> lap 1
+lap-telemetry: [coach] new lap: lap 1, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 0, track=Michelin Raceway Road Atlanta, frames=12590, lap_time=93.58s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 0 (track=Michelin Raceway Road Atlanta): 
+lap duration 163.0s is 214% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 2
+lap-telemetry: [coach] new lap: lap 2, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 1, track=Michelin Raceway Road Atlanta, frames=4014, lap_time=80.35s
+lap-telemetry: [coach] timing-from-parquet lap=1 parquet_read=219ms compare=219ms llm=0ms total=219ms
+lap-telemetry: [coach] utterance (enqueue +219ms): You lost one point three seconds at the apex of 3.
+lap-telemetry: [coach] speech-cpu utterance=19 status=ok cpu_s=8.031 wall_s=11.323 synthesis_cpu_s=8.000 
+synthesis_wall_s=8.001 scope=process text="You lost one point three seconds at the apex of 3."
+lap-telemetry: lap boundary -> lap 3
+lap-telemetry: [coach] new lap: lap 3, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 2, track=Michelin Raceway Road Atlanta, frames=3959, lap_time=79.21s
+lap-telemetry: [coach] timing-from-parquet lap=2 parquet_read=218ms compare=218ms llm=0ms total=218ms
+lap-telemetry: [coach] utterance (enqueue +218ms): You lost nine tenths at the apex of Esses.
+lap-telemetry: [coach] speech-cpu utterance=20 status=ok cpu_s=7.266 wall_s=10.179 synthesis_cpu_s=7.219 
+synthesis_wall_s=7.216 scope=process text="You lost nine tenths at the apex of Esses."
+lap-telemetry: lap boundary -> lap 4
+lap-telemetry: [coach] new lap: lap 4, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 3, track=Michelin Raceway Road Atlanta, frames=4134, lap_time=83.07s
+lap-telemetry: [coach] timing-from-parquet lap=3 parquet_read=235ms compare=235ms llm=0ms total=235ms
+lap-telemetry: [coach] utterance (enqueue +235ms): You lost three seconds braking for Ten B. You lifted 17 metres 
+earlier.
+lap-telemetry: [coach] speech-cpu utterance=21 status=ok cpu_s=11.062 wall_s=15.725 synthesis_cpu_s=11.000 
+synthesis_wall_s=11.032 scope=process text="You lost three seconds braking for Ten B. You lifted 17 metres earlier."
+lap-telemetry: lap boundary -> lap 5
+lap-telemetry: [coach] new lap: lap 5, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 4, track=Michelin Raceway Road Atlanta, frames=3943, lap_time=78.97s
+lap-telemetry: [coach] timing-from-parquet lap=4 parquet_read=234ms compare=234ms llm=0ms total=234ms
+lap-telemetry: [coach] utterance (enqueue +234ms): You lost four tenths at the apex of Esses. You carried two 
+kilometres per hour less.
+lap-telemetry: [coach] speech-cpu utterance=22 status=ok cpu_s=11.609 wall_s=16.370 synthesis_cpu_s=11.516 
+synthesis_wall_s=11.524 scope=process text="You lost four tenths at the apex of Esses. You carried two kilometres per 
+hour less."
+lap-telemetry: lap boundary -> lap 6
+lap-telemetry: [coach] new lap: lap 6, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 5, track=Michelin Raceway Road Atlanta, frames=4820, lap_time=96.50s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 5 (track=Michelin Raceway Road Atlanta): 
+lap duration 96.5s is 126% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 7
+lap-telemetry: [coach] new lap: lap 7, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 6, track=Michelin Raceway Road Atlanta, frames=4513, lap_time=90.41s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 6 (track=Michelin Raceway Road Atlanta): 
+lap duration 90.4s is 118% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 8
+lap-telemetry: [coach] new lap: lap 8, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 7, track=Michelin Raceway Road Atlanta, frames=3971, lap_time=79.62s
+lap-telemetry: [coach] timing-from-parquet lap=7 parquet_read=234ms compare=234ms llm=0ms total=234ms
+lap-telemetry: [coach] utterance (enqueue +234ms): You lost one point four seconds at the apex of Esses. You carried 
+eight kilometres per hour less.
+lap-telemetry: [coach] speech-cpu utterance=23 status=ok cpu_s=12.828 wall_s=18.278 synthesis_cpu_s=12.766 
+synthesis_wall_s=12.760 scope=process text="You lost one point four seconds at the apex of Esses. You carried eight 
+kilometres per hour less."
+lap-telemetry: lap boundary -> lap 9
+lap-telemetry: [coach] new lap: lap 9, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 8, track=Michelin Raceway Road Atlanta, frames=3935, lap_time=78.94s
+lap-telemetry: [coach] timing-from-parquet lap=8 parquet_read=234ms compare=234ms llm=0ms total=234ms
+lap-telemetry: [coach] utterance (enqueue +234ms): You lost seven tenths at the apex of Esses. You carried 23 
+kilometres per hour less.
+phonemizer: words count mismatch on 100.0% of the lines (1/1)
+lap-telemetry: [coach] speech-cpu utterance=24 status=ok cpu_s=12.500 wall_s=17.855 synthesis_cpu_s=12.422 
+synthesis_wall_s=12.431 scope=process text="You lost seven tenths at the apex of Esses. You carried 23 kilometres per 
+hour less."
+lap-telemetry: lap boundary -> lap 10
+lap-telemetry: [coach] new lap: lap 10, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 9, track=Michelin Raceway Road Atlanta, frames=7410, lap_time=148.55s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 9 (track=Michelin Raceway Road Atlanta): 
+lap duration 148.5s is 195% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 11
+lap-telemetry: [coach] new lap: lap 11, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 10, track=Michelin Raceway Road Atlanta, frames=8750, lap_time=175.37s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 10 (track=Michelin Raceway Road Atlanta): 
+lap duration 175.4s is 230% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 12
+lap-telemetry: [coach] new lap: lap 12, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 11, track=Michelin Raceway Road Atlanta, frames=5511, lap_time=110.61s
+lap_telemetry.coach.live_fact_generator: Skipping coaching for partial lap 11 (track=Michelin Raceway Road Atlanta): 
+lap duration 110.6s is 145% of reference 76.3s ù likely pitstop or safety-car lap
+lap-telemetry: lap boundary -> lap 13
+lap-telemetry: [coach] new lap: lap 13, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 12, track=Michelin Raceway Road Atlanta, frames=3917, lap_time=78.66s
+lap-telemetry: [coach] timing-from-parquet lap=12 parquet_read=219ms compare=219ms llm=0ms total=219ms
+lap-telemetry: [coach] utterance (enqueue +219ms): You lost six tenths at the apex of 3.
+lap-telemetry: [coach] speech-cpu utterance=25 status=ok cpu_s=6.594 wall_s=9.247 synthesis_cpu_s=6.547 
+synthesis_wall_s=6.526 scope=process text="You lost six tenths at the apex of 3."
+lap-telemetry: lap boundary -> lap 14
+lap-telemetry: [coach] new lap: lap 14, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 13, track=Michelin Raceway Road Atlanta, frames=3831, lap_time=76.90s
+lap-telemetry: [coach] timing-from-parquet lap=13 parquet_read=219ms compare=219ms llm=0ms total=219ms
+lap-telemetry: [coach] utterance (enqueue +219ms): You lost five tenths at the apex of Esses. You carried 21 
+kilometres per hour less.
+phonemizer: words count mismatch on 100.0% of the lines (1/1)
+lap-telemetry: [coach] speech-cpu utterance=26 status=ok cpu_s=12.312 wall_s=17.547 synthesis_cpu_s=12.203 
+synthesis_wall_s=12.212 scope=process text="You lost five tenths at the apex of Esses. You carried 21 kilometres per 
+hour less."
+lap-telemetry: lap boundary -> lap 15
+lap-telemetry: [coach] new lap: lap 15, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 14, track=Michelin Raceway Road Atlanta, frames=3818, lap_time=76.70s
+lap-telemetry: [coach] timing-from-parquet lap=14 parquet_read=235ms compare=235ms llm=0ms total=235ms
+lap-telemetry: [coach] utterance (enqueue +235ms): You lost just over a tenth at the apex of 5. You carried five 
+kilometres per hour less.
+lap-telemetry: [coach] speech-cpu utterance=27 status=ok cpu_s=12.141 wall_s=17.277 synthesis_cpu_s=12.078 
+synthesis_wall_s=12.057 scope=process text="You lost just over a tenth at the apex of 5. You carried five kilometres 
+per hour less."
+lap-telemetry: lap boundary -> lap 16
+lap-telemetry: [coach] new lap: lap 16, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 15, track=Michelin Raceway Road Atlanta, frames=3786, lap_time=76.13s
+lap-telemetry: [coach] timing-from-parquet lap=15 parquet_read=218ms compare=218ms llm=0ms total=218ms
+lap-telemetry: [coach] utterance (enqueue +218ms): You gained just over a tenth exiting 2. You lost just over a tenth 
+exiting 7.
+lap-telemetry: [coach] speech-cpu utterance=28 status=ok cpu_s=11.781 wall_s=16.704 synthesis_cpu_s=11.703 
+synthesis_wall_s=11.721 scope=process text="You gained just over a tenth exiting 2. You lost just over a tenth exiting 
+7."
+lap-telemetry: lap boundary -> lap 17
+lap-telemetry: [coach] new lap: lap 17, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 16, track=Michelin Raceway Road Atlanta, frames=3795, lap_time=76.20s
+lap-telemetry: [coach] timing-from-parquet lap=16 parquet_read=203ms compare=203ms llm=0ms total=203ms
+lap-telemetry: [coach] utterance (enqueue +203ms): You gained a tenth exiting 2. You lost just over a tenth at the 
+apex of Esses.
+lap-telemetry: [coach] speech-cpu utterance=29 status=ok cpu_s=11.188 wall_s=15.902 synthesis_cpu_s=11.109 
+synthesis_wall_s=11.109 scope=process text="You gained a tenth exiting 2. You lost just over a tenth at the apex of 
+Esses."
+lap-telemetry: lap boundary -> lap 18
+lap-telemetry: [coach] new lap: lap 18, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 17, track=Michelin Raceway Road Atlanta, frames=3767, lap_time=75.66s
+lap-telemetry: [coach] timing-from-parquet lap=17 parquet_read=234ms compare=234ms llm=0ms total=234ms
+lap-telemetry: [coach] utterance (enqueue +234ms): You gained just over a tenth exiting 2. You lost just over a tenth 
+getting on the power at 7.
+phonemizer: words count mismatch on 100.0% of the lines (1/1)
+lap-telemetry: [coach] speech-cpu utterance=30 status=ok cpu_s=12.719 wall_s=18.132 synthesis_cpu_s=12.641 
+synthesis_wall_s=12.635 scope=process text="You gained just over a tenth exiting 2. You lost just over a tenth getting 
+on the power at 7."
+lap-telemetry: lap boundary -> lap 19
+lap-telemetry: [coach] new lap: lap 19, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 18, track=Michelin Raceway Road Atlanta, frames=3973, lap_time=79.84s
+lap-telemetry: [coach] timing-from-parquet lap=18 parquet_read=235ms compare=235ms llm=0ms total=235ms
+lap-telemetry: [coach] utterance (enqueue +235ms): You lost one point eight seconds at the apex of 5.
+lap-telemetry: [coach] speech-cpu utterance=31 status=ok cpu_s=8.062 wall_s=11.313 synthesis_cpu_s=7.984 
+synthesis_wall_s=7.993 scope=process text="You lost one point eight seconds at the apex of 5."
+lap-telemetry: lap boundary -> lap 20
+lap-telemetry: [coach] new lap: lap 20, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 19, track=Michelin Raceway Road Atlanta, frames=3827, lap_time=76.91s
+lap-telemetry: [coach] timing-from-parquet lap=19 parquet_read=203ms compare=203ms llm=0ms total=203ms
+lap-telemetry: [coach] utterance (enqueue +203ms): You lost four tenths at the apex of Esses. You carried two 
+kilometres per hour less.
+lap-telemetry: [coach] speech-cpu utterance=32 status=ok cpu_s=11.906 wall_s=16.755 synthesis_cpu_s=11.875 
+synthesis_wall_s=11.890 scope=process text="You lost four tenths at the apex of Esses. You carried two kilometres per 
+hour less."
+lap-telemetry: lap boundary -> lap 21
+lap-telemetry: [coach] new lap: lap 21, track=Michelin Raceway Road Atlanta
+lap-telemetry: [coach] lap completed: lap 20, track=Michelin Raceway Road Atlanta, frames=3910, lap_time=78.67s
+lap-telemetry: [coach] timing-from-parquet lap=20 parquet_read=218ms compare=218ms llm=0ms total=218ms
+lap-telemetry: [coach] utterance (enqueue +218ms): You lost five tenths at the apex of Esses. You carried 14 
+kilometres per hour less.
+lap-telemetry: [coach] speech-cpu utterance=33 status=ok cpu_s=9.922 wall_s=15.076 synthesis_cpu_s=9.891 
+synthesis_wall_s=9.883 scope=process text="You lost five tenths at the apex of Esses. You carried 14 kilometres per 
+hour less."
