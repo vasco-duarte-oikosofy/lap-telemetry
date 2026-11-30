@@ -112,11 +112,27 @@ Our reader therefore opens an existing mapping only (`OpenFileMappingW` +
 The overlay appears by itself today: `overlay_control.__updating()` polls
 `api.read.state.active()` every 0.2 s and hides/shows on
 `cfg.overlay["auto_hide"] and not active`. RaceRoom support therefore needs no
-visibility code — it needs a truthful `State.active()`. R3E has dedicated fields
-for this, so no derivation is needed: `gameInMenus` and `gameInReplay` mean
-inactive, `gamePaused` means paused, and anything else with a valid `player`
-means active (pit lane included; `player.inPit` is "in the garage", not "not
-driving").
+visibility code — it needs a truthful `State.active()`. That single call gates
+far more than the overlay: ~31 reads across 12 files, and every data module
+(`module_mapping`'s track-map recorder, `module_fuel`, `module_hybrid`,
+`module_delta`, `module_sectors`, `module_stint`, …) only accumulates while it is
+true. `State.resets()` is the companion: modules discard accumulated data when
+it changes, which is how they survive a teleport to the pits.
+
+LMU gets this from the game (`mInRealtime || ignition > 0` with a valid player
+index). R3E has no `isActive`, so the rule comes from ReHUD, which already wrote
+it down in `rehud/Extensions/R3EDataExtensions.cs`:
+
+```
+IsInMenus = gameInMenus == 1 || (gamePaused == 1 && gameInReplay == 0) || sessionType == -1
+IsDriving = !IsInMenus && controlType == 0 && gameInReplay == 0
+```
+
+Note what that encodes: the ESC pause counts as menus, a replay does not, and
+`sessionType == -1` means no session at all. `controlType == 0` is the
+player-has-controls test — the R3E analogue of TinyPedal's player-index override
+(spectating). TinyPedal's `active()` should follow this rule, with
+`enable_active_state_override` / `active_state` kept as the manual escape hatch.
 
 ## Field mapping (section → R3E source)
 

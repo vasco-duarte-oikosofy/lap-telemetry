@@ -45,14 +45,27 @@ Two halves, and only one of them is missing today:
    silently hopping to a different sim mid-session. Decide and document what
    happens when two supported sims run at once (I expect: first detected wins,
    log a warning, never switch while `State.active()` is true).
-5. **R5 — `active()` is the overlay's only switch, so it must be right.** R3E
-   has dedicated fields, so this is a mapping, not a derivation: `gameInMenus`
-   and `gameInReplay` -> inactive, `gamePaused` -> paused, anything else with a
-   valid `player` -> active (`player.inPit` is "in the garage"; pit lane is
-   still driving). A wrong `active()` shows the overlay in the menus or hides it
-   while driving — the failure the driver will notice first. The existing
-   `enable_active_state_override` / `active_state` settings remain the manual
-   escape hatch.
+5. **R5 — `active()` is the master switch, not just the overlay's.** ~31 reads
+   across 12 files: visibility (`overlay_control`), the repaint timer, preset
+   auto-load, and every data module that accumulates only while active —
+   including `module_mapping`, i.e. **the track map does not record at all if
+   `active()` is false**. `resets()` matters too: modules discard accumulated
+   data when it changes (teleport to pits).
+
+   LMU reads `mInRealtime || ignition > 0` from the game; R3E has no such field.
+   Follow ReHUD's rule, which is already written down in
+   `rehud/Extensions/R3EDataExtensions.cs`:
+
+   ```
+   IsInMenus = gameInMenus == 1 || (gamePaused == 1 && gameInReplay == 0) || sessionType == -1
+   IsDriving = !IsInMenus && controlType == 0 && gameInReplay == 0
+   ```
+
+   So: ESC pause counts as menus, replay does not, `sessionType == -1` means no
+   session, `controlType == 0` means the player has the controls (the R3E
+   analogue of the player-index override / spectating). `paused()` maps to
+   `gamePaused`. The existing `enable_active_state_override` / `active_state`
+   settings remain the manual escape hatch.
 6. **R6 — no overlay code changes.** If a change to `overlay_control.py`,
    `state.py` or the widget visibility path looks necessary, stop and ask: that
    means `active()` or the connector contract is wrong.
