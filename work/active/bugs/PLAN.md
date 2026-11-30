@@ -2,6 +2,15 @@
 
 Active bug investigations. Each bug gets its own numbered slice folder.
 
+> **Currently in hand:** implementing the
+> [`tinypedal-raceroom`](../tinypedal-raceroom/PLAN.md) mission, and inside it
+> **bug 40 — the RaceRoom track map never redraws**
+> ([`40-r3e-track-map-not-recorded`](40-r3e-track-map-not-recorded/bug.md)).
+> Bug 40 is the live-acceptance feedback of that mission's slices 01–03, filed
+> separately because one of its fixes touches shared code
+> (`widget/track_map.py`), not only the R3E adapter. Everything else in this
+> table is parked.
+
 ---
 
 ## Bugs

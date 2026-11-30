@@ -1,5 +1,18 @@
 # Mission: RaceRoom (R3E) support in TinyPedal
 
+> **We are implementing this mission.** Branch `raceroom` in `../tinypedal`,
+> **not merged to `master`** until the batch gate passes.
+>
+> **In hand right now:** [bug 40 — the RaceRoom track map never redraws](../bugs/40-r3e-track-map-not-recorded/bug.md).
+> It is not a slice of its own; it is the live-acceptance feedback loop of slices
+> 01–03, and it blocks them: the mission cannot be called accepted while a map
+> shows only its circular frame. Six independent causes are fixed in code and
+> tests; the remaining step is a live run (out-lap → cross the line → one clean
+> lap → cross the line → map appears).
+>
+> Everything below is the plan as filed. Slice status lives in the table further
+> down; this block is the "where we are" marker and moves as work moves.
+
 **Goal:** RaceRoom becomes a first-class TinyPedal sim, and it starts itself.
 The driver starts RaceRoom, and the overlay appears — TinyPedal's own widgets,
 own architecture, no second HUD process, no sim to pick in settings.
