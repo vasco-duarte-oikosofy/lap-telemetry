@@ -24,7 +24,7 @@ Depends on slice 01 (`tinypedal/adapter/r3e_sharedmemory.py`).
    the `APIDataReader` NamedTuple declares. Implemented for real in this slice:
    `State`, `Engine`, `Inputs`, `Lap`, `Session`, `Switch`, `Timing`, and the
    parts of `Vehicle` the core widgets need. `Tyre` / `Wheel` may return
-   honest-empty values until slice 03; `Brake` / `ElectricMotor` stubs follow
+   honest-empty values until slice 04; `Brake` / `ElectricMotor` stubs follow
    LMU's shape.
 4. **R4 — unavailable is a state, not a zero.** No game / no mapping / unknown
    version / not in a session must surface as unavailable so widgets render
@@ -57,9 +57,10 @@ Then one live stint: RaceRoom in a practice session with the merged overlay.
 
 ## Non-goals
 
-- No tyre/wheel detail (slice 03), no energy/flags/relative (05), no track map
-  or delta wiring (04).
-- No auto-detection of the running game.
+- No tyre/wheel detail (slice 04), no energy/flags/relative (06), no track map
+  or delta wiring (05).
+- No auto-detection of the running game — that is slice 03, and it is the only
+  slice allowed to touch startup/selection.
 - No new widget, no new setting beyond the API block.
 - No edits to `module_*` files other than where an API name list is enumerated.
 

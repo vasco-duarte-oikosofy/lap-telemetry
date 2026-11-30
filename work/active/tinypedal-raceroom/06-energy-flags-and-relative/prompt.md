@@ -6,7 +6,7 @@ RaceRoom's race-engineering channels come alive: fuel and virtual energy to the
 end, Push-to-Pass, DRS, flags and penalties, and a relative that lists the cars
 around the player.
 
-Depends on slices 01–02 (and 04 for a sane lap identity).
+Depends on slices 01–02 (and 05 for a sane lap identity).
 
 ## Contract for this slice
 

@@ -59,6 +59,7 @@ New:
 | `tinypedal/adapter/r3e_sharedmemory.py` | The `$R3E` ctypes structs (mirroring `r3e.h` v3.4) + the named-mapping reader. No Qt, no widgets, no settings. |
 | `tinypedal/adapter/r3e_reader.py` | `R3EState`, `R3EEngine`, `R3EInputs`, `R3ELap`, `R3ESession`, `R3ESwitch`, `R3ETiming`, `R3ETyre`, `R3EVehicle`, `R3EWheel` (+ brake/emotor stubs) — one section each, implemented against the reader. |
 | `tinypedal/adapter/r3e_connector.py` | `SimR3E(Connector)` — owns the mapping, exposes `reader()`, handles game-not-running. |
+| `tinypedal/adapter/_process_watch.py` | Detects a running sim from the process list (`psutil.process_iter`) and drives attach/detach. Sim-agnostic: a name list in, a state change out. |
 
 Registration points (all existing, all mechanical):
 
@@ -70,10 +71,31 @@ Registration points (all existing, all mechanical):
 - `tinypedal/hotkey/command.py` — the API cycling list.
 - `tinypedal/setting/default_common.py` — leave the default as LMU.
 
-Selection stays **manual** in `common.json` (`api_name`), like every other sim.
-Auto-detecting `RRRE.exe` is explicitly out of scope for this mission; TinyPedal
-starts one API and the user picks it. (ReHUD's `RaceRoomObserver` is the
-reference if we ever want it — not now.)
+Selection is **manual by default** in `common.json` (`api_name`), like every
+other sim, plus an **automatic mode** (slice 03) that detects a running sim from
+the process list and attaches without user action. Either way TinyPedal runs one
+API at a time; automatic mode does not multiplex sims.
+
+### Attaching to `$R3E`: open, do not create
+
+The LMU/rF2/ACC adapters reuse
+`pyLMUSharedMemory._common.platform_mmap(name, size)`, which is
+`mmap.mmap(-1, size, name)` on Windows — that **creates** the named mapping when
+it does not exist. For `$R3E` that is a hazard: if TinyPedal starts first it
+would own `$R3E` at our size, and the game's own `CreateFileMapping` collides
+with a foreign size. ReHUD avoids exactly this with
+`MemoryMappedFile.OpenExisting("$R3E")` (`Services/SharedMemoryService.cs`).
+Our reader therefore opens an existing mapping only (`OpenFileMappingW` +
+`MapViewOfFile` via ctypes) and reports "not running" while it is absent.
+
+### Showing the overlay is already solved
+
+The overlay appears by itself today: `overlay_control.__updating()` polls
+`api.read.state.active()` every 0.2 s and hides/shows on
+`cfg.overlay["auto_hide"] and not active`. RaceRoom support therefore needs no
+visibility code — it needs a truthful `State.active()`, derived from R3E's
+`gameState` / `sessionPhase` / player presence (menu and garage inactive, on
+track and pit lane active).
 
 ## Field mapping (section → R3E source)
 
@@ -82,7 +104,7 @@ Exact field names and offsets are **derived from `rehud/Models/R3E.cs` in slice
 
 | Reader section | R3E fields |
 |---|---|
-| `State` | `gameMode`, `sessionType`, `sessionPhase`, `player.inPitlane`, `player.inPit`, `player.carSpeed`, `player.engineRps`, `player.maxEngineRps`, `player.lapDistance`, `player.trackSector`, `flags`, `player.currentLapValid` |
+| `State` | `gameState`, `gameMode`, `sessionType`, `sessionPhase`, `player.inPitlane`, `player.inPit`, `player.carSpeed`, `player.engineRps`, `player.maxEngineRps`, `player.lapDistance`, `player.trackSector`, `flags`, `player.currentLapValid` |
 | `Engine` | `player.engineRps`, `player.maxEngineRps`, `player.upshiftRps`, `player.gear`, `player.numGears`, `player.maxEngineRps`/`engineState` |
 | `Inputs` | `player.throttle`, `throttleRaw`, `brake`, `brakeRaw`, `clutch`, `clutchRaw`, `steerInputRaw`, `steerWheelRangeDegrees`, `steerLockDegrees` |
 | `Lap` | `player.lapDistance`, `lapDistanceFraction`, `completedLaps`, `currentLapValid`, `lapTimeCurrentSelf`, `lapTimePreviousSelf`, `lapTimeBestSelf`, `sectorTimeCurrent/Previous/BestSelf[3]`, `sectorStartFactors` (the `SectorStarts` struct gives per-sector lengths ⇒ our sector boundaries) |
@@ -123,6 +145,13 @@ TinyPedal's existing connector tests (`tests/test_lmu_connector.py`) attach to a
 - **Degenerate frames.** Not running, mapping absent, `numCars = 0`, stalled
   clock, `virtualEnergyLeft = -1.0` (N/A sentinel), session restart (`player`
   index / lap counter going backwards).
+- **Detection logic** (slice 03) is pure once the process list is injected: a
+  fake source that yields `RRRE.exe`, nothing, then `RRRE.exe` again must
+  produce exactly one attach, one detach, one re-attach. No game, no sleep in
+  the test.
+- **`active()` truth table.** Menu / garage / on track / pit lane / paused —
+  the overlay's visibility is driven entirely by this, so it is tested as a
+  table, not spot-checked.
 
 Per `lap-telemetry/AGENTS.md`, this is TinyPedal-only work: run the sibling
 headless scripts in `tinypedal/tests/` (`run_all.py`), **not** the

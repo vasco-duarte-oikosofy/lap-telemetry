@@ -5,7 +5,7 @@
 Make the accepted gaps explicit in code and on paper, prove the overlay never
 lies about a channel RaceRoom does not have, and close the mission.
 
-Depends on slices 01–05.
+Depends on slices 01–06.
 
 ## Contract for this slice
 

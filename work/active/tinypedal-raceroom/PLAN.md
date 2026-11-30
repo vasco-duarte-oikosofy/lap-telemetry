@@ -1,9 +1,8 @@
 # Mission: RaceRoom (R3E) support in TinyPedal
 
-**Goal:** RaceRoom becomes a first-class TinyPedal sim. The driver starts
-RaceRoom, starts TinyPedal, picks "RaceRoom" in the API setting, and every
-widget works off RaceRoom's own shared memory — TinyPedal's own UI, own
-architecture, no second HUD process.
+**Goal:** RaceRoom becomes a first-class TinyPedal sim, and it starts itself.
+The driver starts RaceRoom, and the overlay appears — TinyPedal's own widgets,
+own architecture, no second HUD process, no sim to pick in settings.
 
 **Spec:** [`docs/specs/raceroom-api.md`](../../../docs/specs/raceroom-api.md).
 
@@ -38,10 +37,12 @@ exception overrides that rule.
 Recorded here so the next agent does not re-litigate them; change only on the
 driver's word.
 
-1. **API selection is manual**, like every other sim (`common.json` →
-   `api_name`). Auto-detecting `RRRE.exe` and switching sims on the fly is out
-   of scope. Rationale: TinyPedal already starts exactly one API, and a
-   watcher is a new moving part that no other adapter needs.
+1. **The driver starts RaceRoom and the overlay appears, with no clicks.**
+   TinyPedal watches the process list for `RRRE` / `RRRE64`, opens `$R3E` when
+   it appears, and releases it when the game exits (slice 03). The overlay's
+   own show/hide already keys off `api.read.state.active()` in
+   `overlay_control.py`, so the visibility half needs no new code — only a
+   truthful R3E `active()`.
 2. **Track maps are recorded, not shipped.** `module_mapping.py` writes
    `<track_name>.svg` from one out-lap; RaceRoom tracks work that way from day
    one. Bulk map/turn-label coverage is its own later piece of work, not a
@@ -50,6 +51,9 @@ driver's word.
 3. **Version gate, not version tolerance.** We parse `$R3E` as v3.4 and refuse
    anything else, reporting "not available". A layout change must be a
    deliberate slice, not silent garbage.
+4. **The mapping is opened, never created.** `platform_mmap` creates a named
+   mapping when absent; doing that to `$R3E` would collide with the game's own
+   `CreateFileMapping`. ReHUD's `OpenExisting` is the model.
 
 ## Vertical slices
 
@@ -57,10 +61,11 @@ driver's word.
 |---|---|---|
 | [`01-read-r3e-shared-memory`](01-read-r3e-shared-memory/prompt.md) | 🔲 Not started | `tinypedal/adapter/r3e_sharedmemory.py` exists: ctypes structs mirroring `r3e.h` v3.4 plus a `$R3E` named-mapping reader, proved by a **synthetic mapping the test creates itself** and a golden offsets table. No app change yet; a throwaway CLI prints version/track/car/speed from a live game |
 | [`02-connector-and-core-readers`](02-connector-and-core-readers/prompt.md) | 🔲 Not started | `SimR3E` registered (`API.NAME_R3E`, defaults, `api_control`, hotkey list) with `State`/`Engine`/`Inputs`/`Lap`/`Session`/`Switch` readers. **Start RaceRoom + TinyPedal → dashboard, session, timing, fuel and relative widgets live** |
-| [`03-tyres-and-wheels`](03-tyres-and-wheels/prompt.md) | 🔲 Not started | `Tyre` + `Wheel` readers: temps (L/C/R current + optimal/cold/hot), pressure, wear, load, suspension deflection, ride height, camber, off-material, compounds, brake temps |
-| [`04-track-map-and-lap-timing`](04-track-map-and-lap-timing/prompt.md) | 🔲 Not started | Track map records and loads from `carCgLocation`, `track_name()` resolves from `trackName`/`layoutName`, and lap/sector times + delta come from the right R3E fields (R3E lags one lap like LMU — the bug-28 trap) |
-| [`05-energy-flags-and-relative`](05-energy-flags-and-relative/prompt.md) | 🔲 Not started | ERS/battery/virtual energy, Push-to-Pass, DRS, flags and penalties, per-lap fuel/VE derivation for the fuel-to-end widget, plus relative/radar support from `driverData[]` |
-| [`06-gap-table-and-docs`](06-gap-table-and-docs/prompt.md) | 🔲 Not started | The "what RaceRoom does not expose" table is enforced in code (widgets show N/A, never 0 or stale), README/GETTING_STARTED list RaceRoom, sibling changelog + fork docs updated, mission closed |
+| [`03-autodetect-and-attach`](03-autodetect-and-attach/prompt.md) | 🔲 Not started | **Start RaceRoom and the overlay appears, no clicks.** TinyPedal watches the process list for `RRRE`/`RRRE64`, opens `$R3E` (open-only, never create), attaches, releases on exit, re-attaches on relaunch. R3E's `active()` becomes truthful so the existing `auto_hide` show/hide does the rest |
+| [`04-tyres-and-wheels`](04-tyres-and-wheels/prompt.md) | 🔲 Not started | `Tyre` + `Wheel` readers: temps (L/C/R current + optimal/cold/hot), pressure, wear, load, suspension deflection, ride height, camber, off-material, compounds, brake temps |
+| [`05-track-map-and-lap-timing`](05-track-map-and-lap-timing/prompt.md) | 🔲 Not started | Track map records and loads from `carCgLocation`, `track_name()` resolves from `trackName`/`layoutName`, and lap/sector times + delta come from the right R3E fields (R3E lags one lap like LMU — the bug-28 trap) |
+| [`06-energy-flags-and-relative`](06-energy-flags-and-relative/prompt.md) | 🔲 Not started | ERS/battery/virtual energy, Push-to-Pass, DRS, flags and penalties, per-lap fuel/VE derivation for the fuel-to-end widget, plus relative/radar support from `driverData[]` |
+| [`07-gap-table-and-docs`](07-gap-table-and-docs/prompt.md) | 🔲 Not started | The "what RaceRoom does not expose" table is enforced in code (widgets show N/A, never 0 or stale), README/GETTING_STARTED list RaceRoom, sibling changelog + fork docs updated, mission closed |
 
 ---
 
@@ -70,9 +75,12 @@ driver's word.
   field or pack setting silently shifts every value, so slice 01's golden
   offsets table is the guard — not a live spot check.
 - **No game process watcher exists in TinyPedal today.** `psutil` there is used
-  for system load and the PID file only. If RaceRoom is closed while TinyPedal
-  runs, the mapping vanishes; the connector must handle that as "not running",
-  not crash.
+  for system load and the PID file only, so slice 03 writes the watcher from
+  scratch. Keep it a short poll with a state-change log line, not a busy loop —
+  the mission sits next to `coach-cpu-performance`.
+- **`auto_hide` is the whole visibility story.** If the overlay shows in the
+  menus or hides while driving, the fault is `State.active()`, not
+  `overlay_control.py`. Slice 03 forbids touching the overlay path.
 - **Session restarts.** RaceRoom restarts reset `player.completedLaps` and can
   duplicate rows — the same class of bug as
   [`work/active/bugs/19-session-restart-duplicate-lap-snapshot/`](../bugs/19-session-restart-duplicate-lap-snapshot/bug.md)
@@ -82,7 +90,7 @@ driver's word.
   `api.read.session.track_name()`. RaceRoom's `trackName` + `layoutName` will
   produce new slugs; existing SVGs will not match, and that is expected.
 - **Widgets that assume LMU-only channels** (lift-and-coast progress, weather,
-  brake wear, setup) must degrade visibly. Slice 06 is where that gets proven,
+  brake wear, setup) must degrade visibly. Slice 07 is where that gets proven,
   not hand-waved.
 
 ## References
