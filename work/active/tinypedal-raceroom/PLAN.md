@@ -77,15 +77,25 @@ driver's word.
 4. **The mapping is opened, never created.** `platform_mmap` creates a named
    mapping when absent; doing that to `$R3E` would collide with the game's own
    `CreateFileMapping`. ReHUD's `OpenExisting` is the model.
+5. **Auto-detect defaults ON, but never steals a session** (slice 03). The
+   prompt's R4 said default off; decision 1 says the overlay appears by itself.
+   Decision 1 wins, with a guard: if `realtime_state.active` is true the game is
+   ignored and logged once. The switch is `enable_auto_detect` in the `api_r3e`
+   block, read directly so it works while another API is selected.
+6. **Upstream footprint shrank to four files.** `hotkey/command.py` needs no
+   edit: the API cycle is derived from `api.available`, i.e. from
+   `_get_available_api()`. Recorded in `docs/FORK.md` so it is not re-added.
+7. **The reader is five files, not one.** The 437-line ceiling forced it, and the
+   split is load-bearing: `tostr` is rebound per module by the connector.
 
 ## Vertical slices
 
 | Slice | Status | Vertical outcome |
 |---|---|---|
 | [`00-repo-prep`](00-repo-prep/prompt.md) | ✅ Done — tinypedal `22794bb0`, `af60fe5d`, `bc213ff4`, `0865043c`; pushed to `private` | `docs/FORK.md` + `docs/fork-touchpoints.txt` + `docs/fork-baseline.txt` + `tests/test_fork_manifest.py`: the fork delta is *measured against the merged upstream tag and enforced in both directions*, the RaceRoom footprint is pre-registered (5 files, 6 edits), and the merge procedure is a command list. Suite 12/12 → 13/13. No product code |
-| [`01-read-r3e-shared-memory`](01-read-r3e-shared-memory/prompt.md) | 🔧 Code + headless tests done — tinypedal `3dba9f4c`; live dump pending the driver's RaceRoom session | `tinypedal/adapter/r3e_sharedmemory.py` exists: ctypes structs mirroring `r3e.h` v3.4 plus a `$R3E` named-mapping reader, proved by a **synthetic mapping the test creates itself** and a golden offsets table. No app change yet; a throwaway CLI prints version/track/car/speed from a live game |
-| [`02-connector-and-core-readers`](02-connector-and-core-readers/prompt.md) | 🔲 Not started | `SimR3E` registered (`API.NAME_R3E`, defaults, `api_control`, hotkey list) with `State`/`Engine`/`Inputs`/`Lap`/`Session`/`Switch` readers. **Start RaceRoom + TinyPedal → dashboard, session, timing, fuel and relative widgets live** |
-| [`03-autodetect-and-attach`](03-autodetect-and-attach/prompt.md) | 🔲 Not started | **Start RaceRoom and the overlay appears, no clicks.** TinyPedal watches the process list for `RRRE`/`RRRE64`, opens `$R3E` (open-only, never create), attaches, releases on exit, re-attaches on relaunch. R3E's `active()` becomes truthful so the existing `auto_hide` show/hide does the rest |
+| [`01-read-r3e-shared-memory`](01-read-r3e-shared-memory/prompt.md) | ✅ Done — tinypedal `3dba9f4c`; live dump bundled into the driver's acceptance run | `tinypedal/adapter/r3e_sharedmemory.py` exists: ctypes structs mirroring `r3e.h` v3.4 plus a `$R3E` named-mapping reader, proved by a **synthetic mapping the test creates itself** and a golden offsets table. No app change yet; a throwaway CLI prints version/track/car/speed from a live game |
+| [`02-connector-and-core-readers`](02-connector-and-core-readers/prompt.md) | ✅ Code + headless tests — tinypedal `2d2557ed`; widget-live half pending the driver's run | `SimR3E` registered (`API.NAME_R3E`, defaults, `api_control`, hotkey list) with `State`/`Engine`/`Inputs`/`Lap`/`Session`/`Switch` readers. **Start RaceRoom + TinyPedal → dashboard, session, timing, fuel and relative widgets live** |
+| [`03-autodetect-and-attach`](03-autodetect-and-attach/prompt.md) | ✅ Code + headless tests — tinypedal `07acb87d`; start-game-and-it-appears pending the driver's run | **Start RaceRoom and the overlay appears, no clicks.** TinyPedal watches the process list for `RRRE`/`RRRE64`, opens `$R3E` (open-only, never create), attaches, releases on exit, re-attaches on relaunch. R3E's `active()` becomes truthful so the existing `auto_hide` show/hide does the rest |
 | [`04-tyres-and-wheels`](04-tyres-and-wheels/prompt.md) | 🔲 Not started | `Tyre` + `Wheel` readers: temps (L/C/R current + optimal/cold/hot), pressure, wear, load, suspension deflection, ride height, camber, off-material, compounds, brake temps |
 | [`05-track-map-and-lap-timing`](05-track-map-and-lap-timing/prompt.md) | 🔲 Not started | Track map records and loads from `carCgLocation`, `track_name()` resolves from `trackName`/`layoutName`, and lap/sector times + delta come from the right R3E fields (R3E lags one lap like LMU — the bug-28 trap) |
 | [`06-energy-flags-and-relative`](06-energy-flags-and-relative/prompt.md) | 🔲 Not started | ERS/battery/virtual energy, Push-to-Pass, DRS, flags and penalties, per-lap fuel/VE derivation for the fuel-to-end widget, plus relative/radar support from `driverData[]` |
