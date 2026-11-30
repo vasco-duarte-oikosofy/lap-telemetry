@@ -35,7 +35,11 @@ REST API, no UDP). Unlike rFactor 2 there is nothing to install — which is why
   and refuse to parse a layout we do not know.
 - Cadence: the game writes continuously; we poll at ~60 Hz like ReHUD, through
   TinyPedal's own update loop (no new thread).
-- **Version.** `versionMajor` / `versionMinor` are the first two `Int32`s.
+- **Version.** `versionMajor` / `versionMinor` are the first two `Int32`s. The
+  installed build reports **3.6**, not ReHUD's 3.4, so the gate is an explicit
+  allowlist of *measured* layouts — `(3, 4)` and `(3, 6)` — not a range. 3.6 was
+  verified field by field on a live session (see below); 3.5 is still refused
+  because nobody measured it.
 - **Variable-length tail.** `allDriversOffset` and `driverDataSize` sit at the
 top of the struct (fields 3 and 4); `numCars` and the `driverData[128]` array sit
 at the tail. Read the game's own sizes, never a hardcoded car count — and note
@@ -58,6 +62,27 @@ the whole approach on this machine:
 That is why the synthetic-mapping test strategy below is not aspirational: a
 test can create the mapping itself, and the reader opens it exactly as it would
 open the game's.
+
+### Verified live: 3.6 is layout-identical for everything we read
+
+Measured on the driver's build with `artifacts/r3e_probe.py`:
+
+- the game's own header says `allDriversOffset` **2008** and `driverDataSize`
+  **328** — the same 43,996-byte total as the 3.4 struct, with no extra bytes;
+- every field the reader uses returned plausible, self-consistent data:
+  `trackName` `"Silverstone Circuit - Modern"` / `layoutName` `"Grand Prix"`,
+  `layoutLength` 5872.9 m, `playerName` `"Vasco Duarte"`, car
+  `"Ferrari 296 GT3 DTM"`, `gear` 3 of 6, `carSpeed` ≈ 0 when stationary,
+  `fuelLeft` 50 / `fuelCapacity` 105 L, tyre 180 kPa / 85 °C, brake 279 °C,
+  `numCars` 1 with a matching `driverData[0]`;
+- `maxEngineRps` 785 rad/s = **7500 rpm**, that car's redline — which also
+  settles the `engineRps` unit question: the header's "revolutions per second"
+  comment is wrong, the value is radians per second.
+
+The gate therefore has two independent halves, because they fail differently: an
+allowlist of versions someone actually measured, plus a **structural check** that
+trusts the game's own header over its version number — if `allDriversOffset` or
+`driverDataSize` move, the region is refused even on a known version.
 
 ## Architecture — three new files in the adapter seam
 

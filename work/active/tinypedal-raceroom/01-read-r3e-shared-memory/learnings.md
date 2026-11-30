@@ -69,3 +69,30 @@ goes away" (slice 03).
 - Windows `mmap.mmap(-1, size, "$R3E")` and `OpenFileMappingW` see the same
   session-local namespace, so the test and the reader agree without any prefix.
 - Suite: **13/13 → 14/14**.
+
+## The gate refused the real game — and that was the gate working
+
+The installed build publishes **3.6**, not the 3.4 ReHUD mirrors, so the reader
+refused it. Refusing was correct; being *silent* about it was not, and that cost
+a live session (see slice 03's learnings: the reader opened once, at attach, and
+TinyPedal is always started before the game, so the refusal never reached the
+log).
+
+Measuring the live region settled it in one run (`artifacts/r3e_probe.py`): the
+game's own header reports `allDriversOffset` 2008 and `driverDataSize` 328, i.e.
+exactly the 43,996-byte total of the 3.4 struct, and every field we read is
+plausible and self-consistent. So 3.6 is now an accepted layout — as a second
+entry in an explicit allowlist, not as a range, because 3.5 has never been
+measured.
+
+Two numbers that had been guesses are now measurements: `maxEngineRps` 785 rad/s
+= 7500 rpm on a Ferrari 296 GT3 DTM (so the value is radians/second and
+`RPS_TO_RPM` is right), and `virtualEnergyLeft` really is `-1.0` when the car has
+no VE, alongside a `-1.0` battery SoC.
+
+### Also learned: a "known version" is not a layout check
+
+`driverDataSize`/`allDriversOffset` are published by the game itself. Reading
+them costs four bytes and catches the case the version number cannot: a build
+that keeps `versionMinor` but moves the driver array. That structural gate is now
+the second half of the check.
