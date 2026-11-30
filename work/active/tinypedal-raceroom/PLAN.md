@@ -30,6 +30,29 @@ scripts as they land. Do **not** run the lap-telemetry feature or full suites,
 and do **not** add a `testFeatures` key for this mission — the TinyPedal
 exception overrides that rule.
 
+**Batching exception (driver decision, recorded).** Slices **01–03 land in one
+go** on a `raceroom` topic branch, merged to `master` once. One slice per
+commit and test-first are unchanged; only the merge is batched. The batch gate
+is `tests/run_all.py` fully green plus each prompt's live acceptance (read
+`$R3E` → widgets live → start-RaceRoom-and-it-appears). Slice 04 onward returns
+to one-at-a-time.
+
+**Fork isolation rules (binding on every slice).** `tinypedal/docs/FORK.md` is
+the contract and `tests/test_fork_manifest.py` enforces it:
+
+1. **New files by default.** All RaceRoom code lives in new files:
+   `adapter/r3e_sharedmemory.py`, `adapter/r3e_reader.py`,
+   `adapter/r3e_connector.py`, `adapter/_process_watch.py`, plus new tests.
+2. **Upstream edits only at the pre-registered points** — `adapter/__init__.py`,
+   `constant.py`, `setting/default_api.py`, `api_control.py`,
+   `hotkey/command.py`. A sixth file needs a written decision in `FORK.md`
+   first. `overlay_control.py` is forbidden: the overlay already shows/hides on
+   `api.read.state.active()`.
+3. **Mark every added block** with `# FORK(raceroom):`; never reformat around it,
+   never re-sort imports wholesale.
+4. **Nothing else may break** — `tests/run_all.py` green before and after. Only
+   the RaceRoom integration may need re-integration on the next upstream merge.
+
 ---
 
 ## Decisions taken when filing this mission
@@ -59,6 +82,7 @@ driver's word.
 
 | Slice | Status | Vertical outcome |
 |---|---|---|
+| [`00-repo-prep`](00-repo-prep/prompt.md) | 🔧 In progress — fork rails landed, remote pending driver's repo name | `docs/FORK.md` + `docs/fork-touchpoints.txt` + `docs/fork-baseline.txt` + `tests/test_fork_manifest.py`: the fork delta is *measured against the merged upstream tag and enforced in both directions*, the RaceRoom footprint is pre-registered (5 files, 6 edits), and the merge procedure is a command list. Suite 12/12 → 13/13. No product code |
 | [`01-read-r3e-shared-memory`](01-read-r3e-shared-memory/prompt.md) | 🔲 Not started | `tinypedal/adapter/r3e_sharedmemory.py` exists: ctypes structs mirroring `r3e.h` v3.4 plus a `$R3E` named-mapping reader, proved by a **synthetic mapping the test creates itself** and a golden offsets table. No app change yet; a throwaway CLI prints version/track/car/speed from a live game |
 | [`02-connector-and-core-readers`](02-connector-and-core-readers/prompt.md) | 🔲 Not started | `SimR3E` registered (`API.NAME_R3E`, defaults, `api_control`, hotkey list) with `State`/`Engine`/`Inputs`/`Lap`/`Session`/`Switch` readers. **Start RaceRoom + TinyPedal → dashboard, session, timing, fuel and relative widgets live** |
 | [`03-autodetect-and-attach`](03-autodetect-and-attach/prompt.md) | 🔲 Not started | **Start RaceRoom and the overlay appears, no clicks.** TinyPedal watches the process list for `RRRE`/`RRRE64`, opens `$R3E` (open-only, never create), attaches, releases on exit, re-attaches on relaunch. R3E's `active()` becomes truthful so the existing `auto_hide` show/hide does the rest |

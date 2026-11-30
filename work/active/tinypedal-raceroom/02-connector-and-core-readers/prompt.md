@@ -55,6 +55,14 @@ that are pure logic:
 
 Then one live stint: RaceRoom in a practice session with the merged overlay.
 
+## Fork isolation
+
+This is the slice that spends the pre-registered budget in
+`tinypedal/docs/FORK.md`: five upstream files, six edits, each block marked
+`# FORK(raceroom):`, no reformatting. Every edit must be reflected by a line in
+`docs/fork-touchpoints.txt` in the same commit — `tests/test_fork_manifest.py`
+fails otherwise, which is the point. `overlay_control.py` is not on the list.
+
 ## Non-goals
 
 - No tyre/wheel detail (slice 04), no energy/flags/relative (06), no track map

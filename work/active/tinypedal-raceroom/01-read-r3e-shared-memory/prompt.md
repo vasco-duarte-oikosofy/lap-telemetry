@@ -66,6 +66,12 @@ and prints `version`, `trackName`, `player.driverInfo` name/car, `gear`,
 pits. Paste the output into `learnings.md`. If the offsets are wrong, this is
 where it shows up — every value will look like noise.
 
+## Fork isolation
+
+New file only — this slice touches no upstream file. Mark the module's public
+entry points with `# FORK(raceroom):` per `tinypedal/docs/FORK.md`, and keep
+`tests/run_all.py` green (13/13 before this slice).
+
 ## Non-goals
 
 - No `Connector`, no `APIDataReader` sections, no `adapter/__init__.py` change.

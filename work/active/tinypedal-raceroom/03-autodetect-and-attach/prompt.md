@@ -77,6 +77,13 @@ Then the live check that is the whole point: start TinyPedal with RaceRoom
 closed, then start RaceRoom, load into a session, and confirm the overlay
 appears on its own — no clicks. Then quit RaceRoom and restart it.
 
+## Fork isolation
+
+The watcher is a new file (`adapter/_process_watch.py`) — no upstream edit should
+be needed at all. If attaching turns out to require touching `api_control.py`
+beyond the pre-registered single tuple entry, stop: that is a design problem in
+the connector, not a licence to expand the footprint (`tinypedal/docs/FORK.md`).
+
 ## Non-goals
 
 - No auto-detection for LMU / rF2 / ACC in this slice (the watcher should be
