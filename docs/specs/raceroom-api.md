@@ -1,0 +1,138 @@
+# RaceRoom (R3E) support in TinyPedal
+
+**Status:** proposed, not implemented. Mission: `work/active/tinypedal-raceroom/`.
+
+**Goal.** Start RaceRoom, start TinyPedal, and the overlay works — TinyPedal's own
+widgets, its own UI, its own settings, no external HUD process. RaceRoom support
+is a fourth sim adapter next to LMU, rFactor 2 and ACC.
+
+## Scope boundary — what we borrow and what we do not
+
+An existing RaceRoom HUD lives at `C:\Users\duart\rehud` (.NET 6 backend +
+Electron/TypeScript frontend). We consult it **only** as a map of the game's
+shared-memory contract:
+
+| Taken from ReHUD | Not taken |
+|---|---|
+| `Models/R3E.cs` — the authoritative `r3e.h` mirror (v3.4 struct, `Pack = 1`) | Its .NET/Electron application, process model, IPC |
+| Process names to watch (`RRRE`, `RRRE64`) — `Utils/RaceRoomObserver.cs` | Its SQLite lap store, its lap-selection logic |
+| Field semantics that are not obvious from the struct: virtual energy (MJ, `-1.0` = N/A, distinct from `batterySoC`), `tireOnMtrl`, `aidSettings` "5 = active" | Its HUD elements, layout, drawing, theming, settings |
+| How they poll the mapping (`Services/SharedMemoryService.cs`, ~60 fps) and derive per-lap fuel/VE deltas (`Services/R3EDataService.cs`) | Its virtual-energy HUD design (`Specs/001-virtual-energy-hud.md`) |
+
+No ReHUD code is copied. Nothing in TinyPedal may depend on the `rehud`
+checkout existing.
+
+## The data contract
+
+RaceRoom publishes **one named shared-memory region, `$R3E`** (no plugin, no
+REST API, no UDP). Unlike rFactor 2 there is nothing to install — which is why
+"start the game and it just works" is achievable.
+
+- Region name: `$R3E` (Windows named file mapping; `Constant.sharedMemoryName`
+  in ReHUD).
+- Layout: the `R3EData` struct in `rehud/Models/R3E.cs`, `StructLayout.Sequential,
+  Pack = 1`, `sharedMemoryVersion` **3.4**. We read `version.major/minor` first
+  and refuse to parse a layout we do not know.
+- Cadence: the game writes continuously; we poll at ~60 Hz like ReHUD, through
+  TinyPedal's own update loop (no new thread).
+- Variable-length tail: `numCars` / `allCarsOffset` / `driverDataSize` describe
+  the opponent array. The reader must use the game's own sizes, never a
+  hardcoded count.
+
+## Architecture — three new files in the adapter seam
+
+TinyPedal already has exactly the seam this needs:
+
+- `tinypedal/adapter/_connector.py` — `Connector` (`NAME`, `LEGACY`, `start()`,
+  `stop()`, `reader()`, `setup()`, `close()`) and the `APIDataReader` NamedTuple
+  of twelve section interfaces (`state`, `brake`, `emotor`, `engine`, `inputs`,
+  `lap`, `session`, `switch`, `timing`, `tyre`, `vehicle`, `wheel`).
+- `tinypedal/adapter/lmu_sharedmemory.py` — `MMapControl` / `MMapDataSet`, the
+  copy-vs-direct mapping pattern we follow.
+- `tinypedal/thirdparty/pyLMUSharedMemory/_common.py` — the `typedstruct(...)`
+  decorator and `enum_map` helper to reuse for `ctypes.Structure` definitions.
+
+New:
+
+| File | Job |
+|---|---|
+| `tinypedal/adapter/r3e_sharedmemory.py` | The `$R3E` ctypes structs (mirroring `r3e.h` v3.4) + the named-mapping reader. No Qt, no widgets, no settings. |
+| `tinypedal/adapter/r3e_reader.py` | `R3EState`, `R3EEngine`, `R3EInputs`, `R3ELap`, `R3ESession`, `R3ESwitch`, `R3ETiming`, `R3ETyre`, `R3EVehicle`, `R3EWheel` (+ brake/emotor stubs) — one section each, implemented against the reader. |
+| `tinypedal/adapter/r3e_connector.py` | `SimR3E(Connector)` — owns the mapping, exposes `reader()`, handles game-not-running. |
+
+Registration points (all existing, all mechanical):
+
+- `tinypedal/adapter/__init__.py` — export `SimR3E`.
+- `tinypedal/constant.py` — `API.NAME_R3E`, `ALIAS_R3E`, `CONFIG_R3E`, plus the
+  `MAP_ALIAS` / `MAP_CONFIG` entries.
+- `tinypedal/setting/default_api.py` — `API_DEFAULT[API.CONFIG_R3E]` block.
+- `tinypedal/api_control.py` — `_get_available_api()` tuple.
+- `tinypedal/hotkey/command.py` — the API cycling list.
+- `tinypedal/setting/default_common.py` — leave the default as LMU.
+
+Selection stays **manual** in `common.json` (`api_name`), like every other sim.
+Auto-detecting `RRRE.exe` is explicitly out of scope for this mission; TinyPedal
+starts one API and the user picks it. (ReHUD's `RaceRoomObserver` is the
+reference if we ever want it — not now.)
+
+## Field mapping (section → R3E source)
+
+Exact field names and offsets are **derived from `rehud/Models/R3E.cs` in slice
+01** and pinned in a golden offsets table. Representative mapping:
+
+| Reader section | R3E fields |
+|---|---|
+| `State` | `gameMode`, `sessionType`, `sessionPhase`, `player.inPitlane`, `player.inPit`, `player.carSpeed`, `player.engineRps`, `player.maxEngineRps`, `player.lapDistance`, `player.trackSector`, `flags`, `player.currentLapValid` |
+| `Engine` | `player.engineRps`, `player.maxEngineRps`, `player.upshiftRps`, `player.gear`, `player.numGears`, `player.maxEngineRps`/`engineState` |
+| `Inputs` | `player.throttle`, `throttleRaw`, `brake`, `brakeRaw`, `clutch`, `clutchRaw`, `steerInputRaw`, `steerWheelRangeDegrees`, `steerLockDegrees` |
+| `Lap` | `player.lapDistance`, `lapDistanceFraction`, `completedLaps`, `currentLapValid`, `lapTimeCurrentSelf`, `lapTimePreviousSelf`, `lapTimeBestSelf`, `sectorTimeCurrent/Previous/BestSelf[3]`, `sectorStartFactors` (the `SectorStarts` struct gives per-sector lengths ⇒ our sector boundaries) |
+| `Session` | `sessionType`, `sessionPhase`, `sessionTimeDuration`, `sessionTimeRemaining`, `numberOfLaps`, `startLights`, `tireWearActive`, `fuelUseActive`, `maxIncidentPoints`, `player.inPit`/`pitStopStatus` |
+| `Switch` | `aidSettings` (TC/ABS/ESC/speed-limiter; value "5" means active), `speedLimiter`, `player.inPitlane`, `pitMenu`, `drs.drsState`, `pushToPass.ptpState` |
+| `Timing` | `driverData[]` (size `driverDataSize`, count `numCars`): place, classId, lapDistance, completedLaps, carSpeed, lap times, finishStatus, inPitlane |
+| `Tyre` | `tireTypeFront/Rear`, `tireSubtypeFront/Rear`, `tirePressure[4]`, `tireTemperature[4]` (left/centre/right current + optimal/cold/hot), `tireWear[4]`, `tireLoad[4]`, `tireOnMtrl[4]`, `tireSurfaceType[4]`, `brakeTemp[4]` |
+| `Wheel` | `suspensionDeflection[4]`, `rideHeight*`, `camber*`, `tireSpeed[4]`, `localVelocity`, `carOrientation` |
+| `Brake` / `ElectricMotor` | brake bias where exposed; `batterySoC`, `virtualEnergy*`, `pushToPass`, `drs` |
+
+## What RaceRoom does not expose (accepted gaps)
+
+These must render as "not available", not as zero and not as a stale value:
+
+- Weather, air/track temperature, rain, wetness, grip state — no weather channel.
+- Brake wear and brake compound.
+- Setup data (no setup JSON/INI export equivalent to LMU's).
+- Tyre carcass temperature, tyre rotation, toe, tyre slip *angle* (longitudinal
+  slip is derivable from `tireSpeed` vs `player.carSpeed`; lateral is not).
+- Suspension force/damage detail, exhaust temperature.
+- Safety car state, `lift_and_coast_progress` (LMU only).
+- Fuel/energy *per lap* as a first-class channel: derive it across laps like
+  `R3EDataService` does, do not read it.
+
+## Testing strategy — no game required for most of it
+
+TinyPedal's existing connector tests (`tests/test_lmu_connector.py`) attach to a
+**running game**, which makes them unusable in CI. We do not repeat that for R3E:
+
+- **Synthetic mapping (the core trick).** The test creates its own named mapping
+  with the same name the reader expects, fills the struct through the same
+  ctypes definitions, and asserts every reader method. Runs headless, no game.
+- **Golden offsets table.** A committed table of `(field, offset, size)` for the
+  fields we read, derived from `r3e.h` v3.4. A mistaken `ctypes` layout shifts
+  every value, so this is the guard that matters most.
+- **Version refusal.** Feeding `version.major/minor` != 3.4 must yield "not
+  available" rather than garbage.
+- **Degenerate frames.** Not running, mapping absent, `numCars = 0`, stalled
+  clock, `virtualEnergyLeft = -1.0` (N/A sentinel), session restart (`player`
+  index / lap counter going backwards).
+
+Per `lap-telemetry/AGENTS.md`, this is TinyPedal-only work: run the sibling
+headless scripts in `tinypedal/tests/` (`run_all.py`), **not** the
+lap-telemetry feature or full suites. No `testFeatures` entry is added.
+
+## References
+
+- `rehud/Models/R3E.cs`, `rehud/Services/SharedMemoryService.cs`,
+  `rehud/Services/R3EDataService.cs`, `rehud/Utils/RaceRoomObserver.cs`
+- `tinypedal/adapter/_connector.py`, `_reader.py`, `lmu_sharedmemory.py`,
+  `lmu_connector.py`, `acc_connector.py`
+- `tinypedal/thirdparty/pyLMUSharedMemory/_common.py`
+- `docs/HOW_TO_UPDATE_TINYPEDAL_MAP.md` — track maps and turn labels
