@@ -23,6 +23,7 @@ switches while `realtime_state.active` is true.
 
 Log lines to look for (INFO):
 ```
+AUTODETECT: watching for rrre/rrre64 every 2s      <- printed once at startup
 AUTODETECT: RaceRoom Racing Experience started, attaching
 CONNECTING: RaceRoom Racing Experience API
 sharedmemory: ACTIVE: $R3E (Copy Access)
@@ -77,4 +78,8 @@ the correct reading is visible in its output.
 
 - `raceroom` is **not merged into `master`** yet: the batch gate includes the live
   acceptances above. Merge after the driver's run.
-- Not pushed to `private` yet, same reason.
+- Branch pushed to `private` (`d926cc62`); `master` untouched.
+- Whole live path was exercised *without the game* by starting a process renamed
+  `RRRE.exe` next to a running TinyPedal: attach, connect, `$R3E not found
+  (waiting for game)`, then detach on exit — all in the log, no traceback. What
+  that does not prove is the game's own data and `active()`.
