@@ -27,6 +27,13 @@ When several models exist for one track (one per car), the one with the most
 curated names wins; ties go to the model with more corners, then to the
 alphabetically first file so the choice is deterministic. Disagreement between
 the top two is reported.
+
+The outline's own slug is not always the slug its coaching model lives under:
+Spa's outline is `spa-francorchamps.json`, while its curated 17-corner model is
+`circuit-de-spa-francorchamps_<car>.json`. When every model of the outline's own
+slug is uncurated, the outline's `accepted_sim_track_names` aliases are searched
+too — an auto-named model of the same layout must not hide a curated one. A
+track that has a curated model of its own is unaffected.
 """
 from __future__ import annotations
 
@@ -45,7 +52,7 @@ OUTLINES_DIR = ROOT / "product" / "data" / "track-outlines"
 MODELS_DIR = ROOT / "product" / "data" / "track-coaching"
 REFS_DIR = ROOT / "product" / "data" / "reference-laps"
 
-PLACEHOLDER_NAME = re.compile(r"^turn\s*\d+$", re.IGNORECASE)
+PLACEHOLDER_NAME = re.compile(r"^t(?:urn)?\s*\d+$", re.IGNORECASE)
 PROBE_M = 25.0          # distance used to decide which normal points outward
 TANGENT_WINDOW_M = 2.0  # half-window for the along-track direction
 
@@ -143,15 +150,34 @@ def describe_model(model_path: Path, slug: str) -> dict:
     named = [c for c in corners if c.get("name") and not PLACEHOLDER_NAME.match(str(c["name"]))]
     return {
         "path": model_path,
+        # The slug the model was found under: its reference lap (the geometry
+        # source) lives under the same slug, which is not necessarily the
+        # outline's when the alias lookup found it.
+        "slug": slug,
         "car_id": car_id_of(model_path, slug),
         "corners": corners,
         "named": len(named),
     }
 
 
-def choose_model(slug: str) -> tuple[dict | None, str]:
+def alias_slugs(outline: dict) -> list[str]:
+    """Other manifest slugs for this outline's layout (`track_name_mapping`)."""
+    mapping = outline.get("track_name_mapping") or {}
+    names = mapping.get("accepted_sim_track_names") or []
+    return [name for name in names if isinstance(name, str)]
+
+
+def choose_model(slug: str, aliases: tuple[str, ...] = ()) -> tuple[dict | None, str]:
     """Pick the best model for a track. Returns (model_info | None, reason)."""
     described = [describe_model(p, slug) for p in model_files(slug)]
+    # An auto-named model of the outline's own slug must not hide a curated model
+    # of the same layout that lives under an accepted alias (Spa). Only then are
+    # aliases consulted, and only when the slug has models of its own: a slug with
+    # no model at all keeps being skipped, exactly as before.
+    if described and not any(d["named"] for d in described):
+        for alias in aliases:
+            if alias != slug:
+                described += [describe_model(p, alias) for p in model_files(alias)]
     if not described:
         return None, "no coaching model"
     ranked = sorted(described, key=lambda d: (-d["named"], -len(d["corners"]), str(d["path"])))
@@ -248,10 +274,10 @@ def process(slug: str, check_only: bool) -> str:
     if "centerline" not in outline:
         return f"skip  {slug}: not a track outline"
 
-    model_info, reason = choose_model(slug)
+    model_info, reason = choose_model(slug, tuple(alias_slugs(outline)))
     if model_info is None:
         return f"skip  {slug}: {reason}"
-    ref_path = pick_reference(slug, model_info["car_id"])
+    ref_path = pick_reference(model_info["slug"], model_info["car_id"])
     if ref_path is None:
         return f"skip  {slug}: no reference lap ({reason})"
 

@@ -108,7 +108,10 @@ check('python outline writer preserves turns: dev/scripts/average_trajectory_out
 
 // ── 3. baked turns are well-formed ───────────────────────────────────────────
 
-const PLACEHOLDER = /^turn\s*\d+$/i;
+// A name that is only the turn number (`Turn 5`, or Spa's `T5`) says nothing
+// the map number does not already say, and would render `T5 T5`. Same rule as
+// PLACEHOLDER_NAME in dev/scripts/bake_outline_turns.py.
+const PLACEHOLDER = /^t(?:urn)?\s*\d+$/i;
 
 function outlineFiles() {
   return fs.readdirSync(OUTLINES_DIR)
@@ -220,6 +223,13 @@ const BAKED_SHORT_NAMES = {
   'silverstone-grand-prix-circuit---elms': Array(18).fill(null),
   'silverstone-international-circuit': Array(8).fill(null),
   'weathertech-raceway-laguna-seca': [null, null, null, null, null, null, null, 'Corkscrew', null, 'Rainey', null, null],
+  // Spa's outline is spa-francorchamps.json, its curated model is
+  // circuit-de-spa-francorchamps_<car>.json. The bake follows the outline's
+  // accepted_sim_track_names alias, or it would pick the uncurated 69-corner
+  // model of the outline's own slug and ship `T1..T69` without names.
+  'spa-francorchamps': ['La Source', 'Eau Rouge', null, 'Les Combes', null, null, null,
+    "Speaker's", 'Pouhon', 'Pif-Paf 1', 'Pif-Paf 2', null, null, 'Paul-Frère', null,
+    'Bus Stop 1', 'Bus Stop 2'],
 };
 
 // Sebring names come from the track's own 2026 event map (17 turns, read from
@@ -260,6 +270,7 @@ const KNOWN = {
   'sebring-international-raceway': 'sebring-international-raceway_logitech-g-challenge-9-lgc.json',
   'silverstone-grand-prix-circuit---elms': 'silverstone-grand-prix-circuit---elms_dkr-engineering-4-elms25.json',
   'weathertech-raceway-laguna-seca': 'weathertech-raceway-laguna-seca_dkr-engineering-4-elms25.json',
+  'spa-francorchamps': 'circuit-de-spa-francorchamps_dkr-engineering-4-elms25.json',
 };
 // Legacy outlines whose file name does not match the manifest slug. Baking by
 // slug must still find them, or their turns never get baked at all (that is
