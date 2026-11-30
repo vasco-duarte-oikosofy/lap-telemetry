@@ -18,12 +18,13 @@ the app changes in this slice.
 
 1. **R1 — the mapping is named, not fixed.** The reader takes the region name as
    a parameter defaulting to `$R3E`, so tests can point it at their own mapping.
-2. **R2 — the layout is v3.4 or nothing.** Read `version.major`/`version.minor`
-   first. Anything other than 3.0–3.4 (ReHUD expects 3.4) reports "not
+2. **R2 — the layout is v3.4 or nothing.** `versionMajor` / `versionMinor` are
+   the first two `Int32`s of `R3EData`. Anything other than 3.4 reports "not
    available" — never parse fields we have not verified.
-3. **R3 — variable-length tail, game-owned sizes.** `numCars`,
-   `allCarsOffset`, `driverDataSize` come from the game. Never hardcode a car
-   count, never read past `allCarsOffset + numCars * driverDataSize`.
+3. **R3 — game-owned sizes on both ends.** `allDriversOffset` and
+   `driverDataSize` are fields 3 and 4 at the *top* of the struct; `numCars` and
+   the `driverData[]` tail are at the *bottom*. Never hardcode a car count, and
+   never read past `allDriversOffset + numCars * driverDataSize`.
 4. **R4 — copy mode by default.** Follow `lmu_sharedmemory.MMapControl`: copy
    the struct out of the mapping on update (access mode 0) so a torn read
    cannot outlive the frame; direct mode stays available but is not the default.

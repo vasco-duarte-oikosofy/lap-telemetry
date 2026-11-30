@@ -46,12 +46,13 @@ Two halves, and only one of them is missing today:
    happens when two supported sims run at once (I expect: first detected wins,
    log a warning, never switch while `State.active()` is true).
 5. **R5 — `active()` is the overlay's only switch, so it must be right.** R3E
-   has no `isActive`: derive it from `gameState` / `sessionPhase` / `player`
-   presence so that menu and garage are *inactive*, on-track and pit lane are
-   *active*, and a paused/replay state is *paused*. A wrong `active()` shows the
-   overlay in the menus or hides it while driving — the failure the driver will
-   notice first. The existing `enable_active_state_override` / `active_state`
-   settings remain the manual escape hatch.
+   has dedicated fields, so this is a mapping, not a derivation: `gameInMenus`
+   and `gameInReplay` -> inactive, `gamePaused` -> paused, anything else with a
+   valid `player` -> active (`player.inPit` is "in the garage"; pit lane is
+   still driving). A wrong `active()` shows the overlay in the menus or hides it
+   while driving — the failure the driver will notice first. The existing
+   `enable_active_state_override` / `active_state` settings remain the manual
+   escape hatch.
 6. **R6 — no overlay code changes.** If a change to `overlay_control.py`,
    `state.py` or the widget visibility path looks necessary, stop and ask: that
    means `active()` or the connector contract is wrong.

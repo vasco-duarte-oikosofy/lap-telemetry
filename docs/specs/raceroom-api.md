@@ -35,9 +35,29 @@ REST API, no UDP). Unlike rFactor 2 there is nothing to install — which is why
   and refuse to parse a layout we do not know.
 - Cadence: the game writes continuously; we poll at ~60 Hz like ReHUD, through
   TinyPedal's own update loop (no new thread).
-- Variable-length tail: `numCars` / `allCarsOffset` / `driverDataSize` describe
-  the opponent array. The reader must use the game's own sizes, never a
-  hardcoded count.
+- **Version.** `versionMajor` / `versionMinor` are the first two `Int32`s.
+- **Variable-length tail.** `allDriversOffset` and `driverDataSize` sit at the
+top of the struct (fields 3 and 4); `numCars` and the `driverData[128]` array sit
+at the tail. Read the game's own sizes, never a hardcoded car count — and note
+ReHUD hardcodes 128 driver slots, so the array is fixed in practice while the
+count is not.
+
+### Verified: the mapping can be opened without creating it
+
+A throwaway spike (Python 3.10, same `ctypes` route slice 01 will use) confirmed
+the whole approach on this machine:
+
+- `OpenFileMappingW` on a name that does not exist returns **NULL** with
+  `ERROR_FILE_NOT_FOUND` (2) — so "game not running" is a clean state, and
+  merely probing never creates `$R3E`;
+- opening a mapping created the way the game creates it
+  (`mmap.mmap(-1, size, name)`) succeeds, and `MapViewOfFile` reads it;
+- the opener can unmap and close without disturbing the owner, which keeps
+  writing to the same mapping.
+
+That is why the synthetic-mapping test strategy below is not aspirational: a
+test can create the mapping itself, and the reader opens it exactly as it would
+open the game's.
 
 ## Architecture — three new files in the adapter seam
 
@@ -87,15 +107,16 @@ with a foreign size. ReHUD avoids exactly this with
 `MemoryMappedFile.OpenExisting("$R3E")` (`Services/SharedMemoryService.cs`).
 Our reader therefore opens an existing mapping only (`OpenFileMappingW` +
 `MapViewOfFile` via ctypes) and reports "not running" while it is absent.
-
 ### Showing the overlay is already solved
 
 The overlay appears by itself today: `overlay_control.__updating()` polls
 `api.read.state.active()` every 0.2 s and hides/shows on
 `cfg.overlay["auto_hide"] and not active`. RaceRoom support therefore needs no
-visibility code — it needs a truthful `State.active()`, derived from R3E's
-`gameState` / `sessionPhase` / player presence (menu and garage inactive, on
-track and pit lane active).
+visibility code — it needs a truthful `State.active()`. R3E has dedicated fields
+for this, so no derivation is needed: `gameInMenus` and `gameInReplay` mean
+inactive, `gamePaused` means paused, and anything else with a valid `player`
+means active (pit lane included; `player.inPit` is "in the garage", not "not
+driving").
 
 ## Field mapping (section → R3E source)
 
@@ -104,7 +125,7 @@ Exact field names and offsets are **derived from `rehud/Models/R3E.cs` in slice
 
 | Reader section | R3E fields |
 |---|---|
-| `State` | `gameState`, `gameMode`, `sessionType`, `sessionPhase`, `player.inPitlane`, `player.inPit`, `player.carSpeed`, `player.engineRps`, `player.maxEngineRps`, `player.lapDistance`, `player.trackSector`, `flags`, `player.currentLapValid` |
+| `State` | `gameMode`, `gamePaused`, `gameInMenus`, `gameInReplay`, `sessionType`, `sessionPhase`, `player.inPitlane`, `player.inPit`, `player.carSpeed`, `player.engineRps`, `player.maxEngineRps`, `player.lapDistance`, `player.trackSector`, `flags`, `player.currentLapValid` |
 | `Engine` | `player.engineRps`, `player.maxEngineRps`, `player.upshiftRps`, `player.gear`, `player.numGears`, `player.maxEngineRps`/`engineState` |
 | `Inputs` | `player.throttle`, `throttleRaw`, `brake`, `brakeRaw`, `clutch`, `clutchRaw`, `steerInputRaw`, `steerWheelRangeDegrees`, `steerLockDegrees` |
 | `Lap` | `player.lapDistance`, `lapDistanceFraction`, `completedLaps`, `currentLapValid`, `lapTimeCurrentSelf`, `lapTimePreviousSelf`, `lapTimeBestSelf`, `sectorTimeCurrent/Previous/BestSelf[3]`, `sectorStartFactors` (the `SectorStarts` struct gives per-sector lengths ⇒ our sector boundaries) |
