@@ -67,28 +67,29 @@ every later fork feature) from turning the next upstream merge into archaeology:
 
 ## Remote setup
 
-`gh` is installed and authenticated (`vasco-duarte-oikosofy`, scopes `repo`,
-`workflow`). The existing `origin` is the **public** fork
-(`github.com/vasco-duarte-oikosofy/tinypedal`, visibility PUBLIC). The driver
-asked for a **private** integration repo, so one of:
+Decided by the driver: **keep `origin` public**, private integration repo as a
+second remote.
+
+| Remote | URL | Use |
+|---|---|---|
+| `upstream` | `TinyPedal/TinyPedal.git` | fetch releases/tags only, never push |
+| `private` | `vasco-duarte-oikosofy/tinypedal-private.git` (PRIVATE) | every fork commit; `master` tracks `private/master` |
+| `origin` | `vasco-duarte-oikosofy/tinypedal.git` (PUBLIC) | publication copy, deliberately lags (277 commits behind at slice 00) |
+
+Created and pushed:
 
 ```bash
-# (a) private repo as a new push remote, public fork kept for upstream-facing work
-gh repo create vasco-duarte-oikosofy/tinypedal-fork --private \
-  --description "TinyPedal fork: RaceRoom adapter + fork features"
-git remote add private git@github.com:vasco-duarte-oikosofy/tinypedal-fork.git
-git push -u private master
-
-# (b) private repo becomes origin; public fork renamed to `public`
-git remote rename origin public
-gh repo create vasco-duarte-oikosofy/tinypedal-fork --private
-git remote add origin ...
+gh repo create vasco-duarte-oikosofy/tinypedal-private --private --description ...
+git remote add private https://github.com/vasco-duarte-oikosofy/tinypedal-private.git
+git push -u private master      # 0865043c, verified private/master == master
 ```
 
-Decide (a) or (b) before pushing; do not configure both and let the two drift.
-
-**Pending:** the driver's repo name + which option. This is the one step of the
-slice that is not reversible by a test run.
+`origin` is a standalone repo, not a GitHub fork link (`isFork: false`,
+`parent: null`), owned by the driver with admin rights — so it can be flipped
+private later without fighting the fork network, and it was deliberately left
+alone. The documented rule (`docs/FORK.md`): push to `private` routinely, to
+`origin` only when the work is meant to be public; never let the two drift
+silently.
 
 ## Branch policy
 
