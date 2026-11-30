@@ -286,7 +286,7 @@ async function browserContract(expectedTracks) {
     const barcelona = await page.evaluate(() =>
       JSON.parse(document.getElementById('json').value));
     const driver = JSON.parse(fs.readFileSync(path.join(ROOT,
-      'work/active/turn-label-editor/06-barcelona-placement/artifacts/driver-placement.json'), 'utf8'));
+      'work/completed/turn-label-editor/06-barcelona-placement/artifacts/driver-placement.json'), 'utf8'));
     check(barcelona.display_orientation === driver.display_orientation &&
       JSON.stringify(barcelona.labels) === JSON.stringify(driver.labels),
       'Barcelona reset/export preserves the driver rotation and all 14 offsets');

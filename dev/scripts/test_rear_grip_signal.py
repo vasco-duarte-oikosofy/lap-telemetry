@@ -19,7 +19,7 @@ Two things are pinned here, both from measurements on committed recordings:
 
 The numeric interpretation of those new columns is deliberately NOT asserted
 here — the calibration gates in
-`work/active/rear-grip-signal/01-true-slip-angle/plan.md` phase B step 6 must
+`work/completed/rear-grip-signal/01-true-slip-angle/plan.md` phase B step 6 must
 pass on a real recording before any product surface reads them.
 """
 from __future__ import annotations

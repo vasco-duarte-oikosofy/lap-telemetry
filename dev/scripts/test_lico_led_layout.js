@@ -4,7 +4,7 @@
 
 /**
  * The Lift and coast LED widget must keep lift and coast readable under the
- * telltales (mission `work/active/tinypedal-lico-led`).
+ * telltales (mission `work/completed/tinypedal-lico-led`).
  *
  * Runs the sibling TinyPedal test `tests/test_lift_and_coast_led.py`, which
  * builds the real LED bar, grabs it and samples the painted colour of every LED:

@@ -45,4 +45,4 @@ A new driving stint is only needed to re-validate a future channel change.
 - [`product/python/lap_telemetry/recorder/connect.py`](../../product/python/lap_telemetry/recorder/connect.py) — `_slip_deg()` and the `Frame` fields feeding it
 - [`product/python/lap_telemetry/recorder/writer.py`](../../product/python/lap_telemetry/recorder/writer.py) — `_SCHEMA`
 - [`work/completed/session-debrief/04-extended-corner-facts/`](../completed/session-debrief/04-extended-corner-facts/) — where the refusal was introduced, and why
-- [`work/active/bugs/36-trail-depth-wrapped-distance/`](../bugs/36-trail-depth-wrapped-distance/bug.md) — open bug in the same module; do not build the new fact on `trail_brake_depth_m`
+- [`work/active/bugs/36-trail-depth-wrapped-distance/`](../../active/bugs/36-trail-depth-wrapped-distance/bug.md) — open bug in the same module; do not build the new fact on `trail_brake_depth_m`

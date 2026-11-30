@@ -45,7 +45,7 @@ const presets = JSON.parse(fs.readFileSync(path.join(ROOT, 'dev/tools/turn-label
 
 for (const ship of SHIPPED) {
   const label = ship.map;
-  const supplied = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/active/turn-label-editor',
+  const supplied = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/completed/turn-label-editor',
     ship.slice, 'artifacts/driver-placement.json'), 'utf8'));
   const preset = presets[ship.slug];
   ok(supplied.track === ship.slug && supplied.version === 3 &&

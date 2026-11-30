@@ -39,16 +39,17 @@ lap-telemetry feature or full suites for this mission.
 | [`01-assess-merge-v2.53`](01-assess-merge-v2.53/prompt.md) | ✅ Done — assessment only, no merge (`e7a49a6`) | Measured the upstream delta (351 commits, 235 files, +21,962/−11,720), the fork delta (33 commits, 45 files), ran a throwaway `git merge-tree` + trial merge, and recorded exactly what breaks: 3 textual conflicts and 5/5 turn-label test scripts failing on removed modules. Proposal: **merge is worth it, as one dedicated slice, before the next upstream restructure** |
 | [`02-merge-v2.53`](02-merge-v2.53/prompt.md) | ✅ Done — sibling TinyPedal `87ac70c9` (merge) + `6b98f3d0` (tests) | Upstream `v2.53.0` merged, label feature re-integrated onto the sector-aware map path, fork docs updated. Test-first: 10/10 scripts green before the merge, 11/11 after; all 20 shipped placements render pixel-identically; 73/73 widgets construct from the driver's real preset |
 
-**Mission status:** both slices are done, but the folder stays in `active/` until
-the driver has run one live stint with the merged overlay (the only layer the
-headless suite cannot cover: module threads, API polling, in-race behaviour).
-After that, move it to `work/completed/`.
+**Mission status:** ✅ Complete — moved to `work/completed/tinypedal-upstream-merge/`.
+Both slices are done and the driver confirmed the merged overlay in a live stint
+(the only layer the headless suite cannot cover: module threads, API polling,
+in-race behaviour). The fork now tracks upstream `v2.53.0` with the turn-label,
+Lift-and-Coast LED and data-loader work re-integrated on top.
 
 ---
 
 ## References
 
-- `work/active/tinypedal-lico-led/` — previous TinyPedal mission; same layout
+- `work/completed/tinypedal-lico-led/` — previous TinyPedal mission; same layout
   (planning here, code in the sibling repo)
 - Sibling `CLAUDE.md` — how the fork is set up and which tests exist
 - `docs/TESTING_LESSONS.md` — before touching any test script
