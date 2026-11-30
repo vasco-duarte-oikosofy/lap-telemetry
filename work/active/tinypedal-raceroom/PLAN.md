@@ -123,6 +123,15 @@ driver's word.
 - **Track naming.** TinyPedal keys maps and turn labels on
   `api.read.session.track_name()`. RaceRoom's `trackName` + `layoutName` will
   produce new slugs; existing SVGs will not match, and that is expected.
+  **Measured (live, 2026-11-30):** RaceRoom reports `trackName`
+  `"Silverstone Circuit - Modern"` / `layoutName` `"Grand Prix"`, while the
+  shipped label files are `Silverstone Grand Prix Circuit - ELMS.turns.json`,
+  `Silverstone International Circuit.turns.json` and `Silverstone National
+  Circuit.turns.json` - so **no label file matches any RaceRoom track today**.
+  Slice 05 must add the alias step (the same `accepted_sim_track_names` idea used
+  for the Spa outline in lap-telemetry), or every RaceRoom track silently shows
+  no turn names. A widget-side caching bug on top of this made a *previous*
+  track's labels persist (fixed in tinypedal `da00cdd8`).
 - **Widgets that assume LMU-only channels** (lift-and-coast progress, weather,
   brake wear, setup) must degrade visibly. Slice 07 is where that gets proven,
   not hand-waved.
